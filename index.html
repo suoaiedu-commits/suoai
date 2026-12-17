@@ -63,7 +63,7 @@
 
   /* ---------- fixed thin gauge ---------- */
   .gauge{position:fixed;top:0;left:0;right:0;height:3px;background:var(--line);z-index:40}
-  .gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .55s cubic-bezier(.2,.8,.2,1)}
+  .gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .55s cubic-bezier(.2,.8,.2,1)}
 
   .wrap{max-width:640px;margin:0 auto;padding:16px 18px 64px}
 
@@ -193,7 +193,7 @@
 
   /* ---------- result card ---------- */
   .card{
-    position:relative;margin:10px 0 0;padding:20px 20px 20px;background:var(--surface);
+    position:relative;margin:14px 0 0;padding:24px 22px 22px;background:var(--surface);
     border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);
     animation:pop .5s cubic-bezier(.2,.75,.3,1) both;overflow:hidden;
   }
@@ -202,8 +202,7 @@
     border-radius:calc(var(--r-card) - 7px);pointer-events:none;
   }
   .card::after{
-    content:"";position:absolute;top:0;left:0;right:0;height:4px;
-    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);
   }
   .card-top{display:flex;justify-content:space-between;gap:10px;margin:2px 0 18px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
   .card .label{margin:0 0 11px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink);font-weight:800}
@@ -662,7 +661,7 @@
     await api.say(D1R[a.key][2]);
 
     api.step(0.5);
-    await api.say("그김에 내가 하나 물어봤어.");
+    await api.say("그 김에 내가 하나 물어봤어.");
     api.ai({
       q: "후기 90%는 몇 명한테 물어본 거야?",
       a: "총 120명 중 108명이 만족한다고 응답했습니다.",
@@ -698,7 +697,7 @@
       label: "오늘 건진 한 마디",
       head: D1HEAD[c.key],
       fields: [
-        { k: "오늘 건진 한 마디", v: "“" + c.label + "”", q: true },
+        { k: "그래서 남긴 말", v: "“" + c.label + "”", q: true },
         { k: "내일 AI한테 바로 써먹을 질문", v: "“" + D1NEXT[c.key] + "”", q: true }
       ],
       recap: [
@@ -763,7 +762,7 @@
   };
 
   function day2Line(d) {
-    return "‘" + d + "’" + josa(d, "이", "가") + " 떠오르는 날은 계획표를 안 봤습니다. 그냥 했습니다.";
+    return "‘" + d + "’" + josa(d, "이", "가") + " 떠오르면 그날은 계획표를 안 봤습니다. 그냥 했습니다.";
   }
 
   async function runDay2(api) {
@@ -794,7 +793,7 @@
     preview({
       label: "초안 + 네 한 줄",
       before: "계획을 세워 꾸준히 실천하며 성장해 왔습니다.",
-      after: "“<mark>" + esc(b.label) + "</mark>”" + josa(b.label, "이", "가") + " 떠오르는 날은 계획표를 안 봤습니다. 그냥 했습니다."
+      after: "“<mark>" + esc(b.label) + "</mark>" + josa(b.label, "이", "가") + " 떠오르면 그날은 계획표를 안 봤습니다. 그냥 했습니다.”"
     });
 
     api.step(0.72);
@@ -813,7 +812,7 @@
       label: "오늘 내 걸로 만든 한 끗",
       head: "같은 초안도 **‘" + b.label + "’** 한 줄로 내 글이 됐다.",
       fields: [
-        { k: "AI가 못 쓴 한 줄", v: "“" + b.label + "”" + josa(b.label, "이", "가") + " 떠오르는 날은 계획표를 안 봤습니다.", q: true },
+        { k: "AI가 못 쓴 한 줄", v: day2Line(b.label), q: true },
         { k: "내일 AI한테 바로 써먹을 질문", v: "“" + D2NEXT[c.key] + "”", q: true }
       ],
       recap: [
@@ -865,6 +864,12 @@
     stress: "그거 은근 중요한데 말 안 하지.",
     custom: "그 단어, 좋다."
   };
+  var D3CARD = {
+    time: "시간은 다시 안 돌아오니까",
+    money: "돈은 숫자라서 안 흔들리니까",
+    stress: "은근한데 아무도 안 세는 기준",
+    custom: "내가 직접 쓴 기준"
+  };
 
   function d3Answer(bKey, crit) {
     var c = D3CRIT[crit.key] || D3CRIT.custom;
@@ -908,16 +913,16 @@
     api.card({
       tag: "DAY 3",
       label: "3일 완주 · 오늘 내 기준",
-      head: "‘상황에 맞게’를 **‘내 기준 " + a.label + "’**로 바꾼 사람.",
+      head: "‘상황에 맞게’ 대신 **‘내 기준: " + a.label + "’**" + josa(a.label, "을", "를") + " 먼저 정한 사람.",
       fields: [
-        { k: "오늘 내가 세운 기준", v: "‘" + a.label + "’ — " + (D3LINE[a.key] || D3LINE.custom), q: true },
+        { k: "오늘 내가 세운 기준", v: "‘" + a.label + "’ — " + (D3CARD[a.key] || D3CARD.custom), q: true },
         { k: "AI한테 다시 시킨 말", v: "“" + said + "”" },
         { k: "AI가 돌려준 답", v: ans }
       ],
       recap: [
-        ["1일차", "후기 90%보다 망한 10%를 먼저 물었다"],
-        ["2일차", "AI 초안에 내 경험 한 줄을 끼워 넣었다"],
-        ["3일차", "‘상황에 맞게’ 대신 내 기준 하나를 정했다"]
+        ["추천 뒤집기", "후기 90%보다 망한 10%를 먼저 물었다"],
+        ["초안 부리기", "AI 초안에 내 경험 한 줄을 끼워 넣었다"],
+        ["결정권", "‘상황에 맞게’ 대신 내 기준 하나를 정했다"]
       ],
       copyLabel: "3일 요약 복사해서 보내기",
       copyText: function () {
