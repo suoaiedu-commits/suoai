@@ -300,6 +300,7 @@
     }
   };
 
+  var tried = false;
   var quiz = document.getElementById("quiz");
   var result = document.getElementById("result");
   var hint = document.getElementById("hint");
@@ -337,7 +338,7 @@
           o.classList.remove("invalid");
         }
       });
-      if (hint.textContent) validate(true);
+      if (tried) validate(false);
     });
   });
 
@@ -366,13 +367,13 @@
   });
 
   // ---- validation ----
-  function validate(quiet) {
+  function validate(mark) {
     var missing = [];
     if (!state.q1) missing.push("Q1");
     if (!state.q3) missing.push("Q3");
     if (missing.length) {
-      if (!quiet) {
-        hint.textContent = missing.join(" · ") + " 문항을 먼저 골라 주세요.";
+      hint.textContent = missing.join(" · ") + " 문항을 먼저 골라 주세요.";
+      if (mark) {
         opts.forEach(function (o) {
           var key = o.getAttribute("data-q");
           if (!state[key]) o.classList.add("invalid");
@@ -412,7 +413,8 @@
     // pick up any text typed without an input event having fired
     state.q2 = reasonInput.value.trim();
     state.note = noteInput.value.trim();
-    if (!validate(false)) {
+    tried = true;
+    if (!validate(true)) {
       var first = document.querySelector(".opt.invalid") || hint;
       try { first.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { first.scrollIntoView(); }
       return;
@@ -480,6 +482,7 @@
   // ---- restart ----
   document.getElementById("againBtn").addEventListener("click", function () {
     state = { q1: null, q2: "", q3: null, note: "" };
+    tried = false;
     opts.forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("invalid"); });
     chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
     reasonInput.value = "";
