@@ -328,6 +328,7 @@
     return (c - 0xAC00) % 28 !== 0;
   }
   function josa(w, withB, without) { return w + (hasBatchim(w) ? withB : without); }
+  function ptc(w, withB, without) { return hasBatchim(w) ? withB : without; }
 
   function scrollDown() {
     requestAnimationFrame(function () {
@@ -762,7 +763,7 @@
   };
 
   function day2Line(d) {
-    return "‘" + d + "’" + josa(d, "이", "가") + " 떠오르면 그날은 계획표를 안 봤습니다. 그냥 했습니다.";
+    return "‘" + d + "’" + ptc(d, "이", "가") + " 떠오르면 그날은 계획표를 안 봤습니다. 그냥 했습니다.";
   }
 
   async function runDay2(api) {
@@ -793,7 +794,7 @@
     preview({
       label: "초안 + 네 한 줄",
       before: "계획을 세워 꾸준히 실천하며 성장해 왔습니다.",
-      after: "“<mark>" + esc(b.label) + "</mark>" + josa(b.label, "이", "가") + " 떠오르면 그날은 계획표를 안 봤습니다. 그냥 했습니다.”"
+      after: "“<mark>" + esc(b.label) + "</mark>" + ptc(b.label, "이", "가") + " 떠오르면 그날은 계획표를 안 봤습니다. 그냥 했습니다.”"
     });
 
     api.step(0.72);
@@ -913,7 +914,7 @@
     api.card({
       tag: "DAY 3",
       label: "3일 완주 · 오늘 내 기준",
-      head: "‘상황에 맞게’ 대신 **‘내 기준: " + a.label + "’**" + josa(a.label, "을", "를") + " 먼저 정한 사람.",
+      head: "‘상황에 맞게’ 대신 **‘내 기준: " + a.label + "’**" + ptc(a.label, "을", "를") + " 먼저 정한 사람.",
       fields: [
         { k: "오늘 내가 세운 기준", v: "‘" + a.label + "’ — " + (D3CARD[a.key] || D3CARD.custom), q: true },
         { k: "AI한테 다시 시킨 말", v: "“" + said + "”" },
