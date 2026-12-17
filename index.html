@@ -295,7 +295,7 @@
   <main class="log" id="log" aria-live="polite" aria-label="수오와의 대화"></main>
 
   <footer>
-    <p>수오 AI 교육연구소 · 1기 비공개 테스트 자료</p>
+    <p>© 2026 수오 AI 교육연구소 · 1기 비공개 테스트 자료</p>
     <p>고른 답은 이 기기(브라우저) 안에만 저장되고, 어디로도 보내지 않아요.</p>
   </footer>
 </div>
@@ -1037,7 +1037,7 @@
 
     var ans = d3Answer(b.key, a);
     var aiObj = { a: ans };
-    if (a.key === "custom") aiObj.fine = "※ 칸 수는 ‘" + a.label + "’를 떠올리게 하는 장면을 A·B에 각각 세어 본 값이야.";
+    if (a.key === "custom") aiObj.fine = "※ 칸 수는 ‘" + a.label + "’" + ptc(a.label, "을", "를") + " 떠올리게 하는 장면을 A·B에 각각 세어 본 값이야.";
     api.ai(aiObj);
     await api.say("봐. ‘상황에 맞게’가 숫자로 바뀌었어.");
     await api.say("AI는 답을 갖고 있었어. 기준을 안 줘서 안 꺼낸 거야.");
