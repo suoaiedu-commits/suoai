@@ -5,151 +5,217 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232e5c4f'/%3E%3Cpath d='M22 41c0-9 5.5-17 13-17 5.5 0 9 3.5 9 8.5 0 6-5 8.5-11 8.5h-3.5' fill='none' stroke='%23fffdf8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='45' r='4' fill='%23fffdf8'/%3E%3C/svg%3E">
-<title>수오 AI · 성인 생각 놀이터 1일차 (베타)</title>
-<meta name="description" content="하루 2~5분, 정답을 맞히는 시험이 아니라 AI 시대에 내 판단 기준을 세우는 연습. 1기 비공개 베타.">
-<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<title>수오 AI · AI 말만 믿다 손해 보지 않는 3분 훈련 (1일차 베타)</title>
+<meta name="description" content="정답 맞히는 퀴즈가 아닙니다. AI가 그럴듯하게 말할 때 슬쩍 숨긴 함정 1개를 내 눈으로 찾아내는 3분 연습. 수오 AI 교육연구소 1일차 비공개 베타.">
+<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
-    --bg:#f6f4ef; --surface:#fffdf8; --ink:#191814; --ink-soft:#5f5a50;
-    --line:#e3ddd1; --accent:#2e5c4f; --accent-ink:#234a3f; --accent-soft:#e6efe9;
-    --on-accent:#fffdf8; --warn:#a4482f;
+    --bg:#faf7f2; --surface:#fffdf9; --surface-2:#f3eee5; --ink:#1a1815; --ink-soft:#6a6357;
+    --line:#e4ddd1; --line-strong:#cfc6b6; --accent:#2c5648; --accent-ink:#24483c;
+    --accent-soft:#e7efe9; --on-accent:#fffdf9; --warn:#a4482f; --warn-soft:#f6e7e1;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#131210; --surface:#1b1a17; --ink:#f1eee6; --ink-soft:#a49e91;
-      --line:#31302a; --accent:#9ecbb6; --accent-ink:#cfe9dc; --accent-soft:#21302a;
-      --on-accent:#131210; --warn:#e08a70;
+      --bg:#131211; --surface:#1b1a18; --surface-2:#232220; --ink:#f2efe7; --ink-soft:#a79f92;
+      --line:#322f2a; --line-strong:#4a463f; --accent:#9dc9b4; --accent-ink:#cfe7da;
+      --accent-soft:#1f2d27; --on-accent:#131211; --warn:#e08a70; --warn-soft:#2e1f1a;
     }
   }
   :root[data-theme="dark"]{
-    --bg:#131210; --surface:#1b1a17; --ink:#f1eee6; --ink-soft:#a49e91;
-    --line:#31302a; --accent:#9ecbb6; --accent-ink:#cfe9dc; --accent-soft:#21302a;
-    --on-accent:#131210; --warn:#e08a70;
+    --bg:#131211; --surface:#1b1a18; --surface-2:#232220; --ink:#f2efe7; --ink-soft:#a79f92;
+    --line:#322f2a; --line-strong:#4a463f; --accent:#9dc9b4; --accent-ink:#cfe7da;
+    --accent-soft:#1f2d27; --on-accent:#131211; --warn:#e08a70; --warn-soft:#2e1f1a;
   }
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
-    font-size:16px; line-height:1.68; letter-spacing:-.01em;
+    font-size:16px; line-height:1.7; letter-spacing:-.012em;
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   }
-  .wrap{max-width:620px;margin:0 auto;padding:26px 20px 64px}
+  .wrap{max-width:640px;margin:0 auto;padding:24px 20px 72px}
 
-  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}
-  .brand{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  button{font:inherit;color:inherit}
+  button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+  .brand{font-size:11px;letter-spacing:.16em;color:var(--ink-soft);font-weight:700;line-height:1.5}
+  .brand b{color:var(--accent-ink);font-weight:700}
   .themebtn{
     appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-soft);
     width:38px;height:38px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
   }
   .themebtn:active{background:var(--accent-soft)}
 
   header h1{
-    margin:0 0 10px; font-size:clamp(27px,7.6vw,36px); line-height:1.24; font-weight:700; letter-spacing:-.035em;
+    margin:0; font-size:clamp(29px,8.6vw,40px); line-height:1.24; font-weight:800; letter-spacing:-.045em;
   }
-  header h1 .day{display:block;font-size:.52em;font-weight:600;letter-spacing:.02em;color:var(--accent-ink);margin-top:10px}
-  header h1 .day span{color:var(--ink-soft);font-weight:500}
-
-  .notice{
-    margin:22px 0 0; padding:16px 16px 16px 18px; background:var(--surface);
-    border:1px solid var(--line); border-left:3px solid var(--accent);
-    border-radius:4px 12px 12px 4px; font-size:14.5px; color:var(--ink-soft); line-height:1.7;
+  header h1 .hl{
+    background:linear-gradient(transparent 60%,var(--accent-soft) 60%);
+    box-decoration-break:clone; -webkit-box-decoration-break:clone;
+    padding:0 .06em;
   }
-  .notice strong{color:var(--ink);font-weight:600}
-  .rule{height:1px;background:var(--line);border:0;margin:30px 0 0}
-  .meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 0;font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em}
+  .sub{
+    margin:18px 0 0; font-size:15.5px; line-height:1.75; color:var(--ink-soft); letter-spacing:-.01em;
+  }
+  .sub b{color:var(--ink);font-weight:700}
 
-  article.q{padding:30px 0 4px;border-bottom:1px solid var(--line)}
-  article.q:last-of-type{border-bottom:0}
-  .qmeta{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
-  .qno{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--accent-ink)}
-  .qtype{font-size:12px;letter-spacing:.06em;color:var(--ink-soft)}
-  .qtext{margin:0 0 18px;font-size:17.5px;line-height:1.62;font-weight:600;letter-spacing:-.02em}
+  .preview{
+    list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    margin:24px 0 0; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .preview li{font-size:12px;line-height:1.45;color:var(--ink-soft);text-align:center;padding:0 4px;letter-spacing:.01em}
+  .preview li + li{border-left:1px solid var(--line)}
+  .preview b{display:block;font-size:15px;color:var(--accent-ink);font-weight:800;letter-spacing:.02em;margin-bottom:2px}
+
+  section.step{margin-top:38px}
+  .stephead{padding-top:18px;border-top:1px solid var(--line)}
+  .stepno{display:inline-block;font-size:10.5px;letter-spacing:.22em;font-weight:800;color:var(--accent-ink)}
+  .stephead h2{margin:7px 0 0;font-size:18.5px;line-height:1.5;font-weight:700;letter-spacing:-.03em}
+  .steptip{margin:9px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-soft)}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+  .field{
+    appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;
+    min-height:92px;padding:15px 14px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .06s;
+  }
+  .field:active{transform:scale(.99)}
+  .field .fico{font-size:22px;line-height:1}
+  .field .flabel{font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.45}
+  .field[aria-pressed="true"]{
+    background:var(--accent-soft); border-color:var(--accent);
+    box-shadow:inset 0 0 0 1px var(--accent);
+  }
+  .field[aria-pressed="true"] .flabel{color:var(--accent-ink)}
+  .field.invalid{border-color:var(--warn)}
+
+  .empty{
+    margin:18px 0 0;padding:22px 18px;border:1px dashed var(--line-strong);border-radius:14px;
+    background:var(--surface-2);color:var(--ink-soft);font-size:14.5px;text-align:center;line-height:1.7;
+  }
+  .empty[hidden],#step2Body[hidden]{display:none}
+
+  .quote{
+    margin:18px 0 0;padding:16px 16px 15px 18px;background:var(--surface);
+    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px 12px 12px 4px;
+  }
+  .qlabel{
+    display:flex;align-items:center;gap:7px;margin:0 0 9px;
+    font-size:10.5px;letter-spacing:.18em;font-weight:800;color:var(--ink-soft);
+  }
+  .qlabel .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+  .qscene{margin:0 0 8px;font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+  .qtext{margin:0;font-size:15.5px;line-height:1.75;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+
+  .ask{margin:22px 0 12px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+  .ask span{color:var(--ink-soft);font-weight:500}
 
   .opts{display:flex;flex-direction:column;gap:10px}
   .opt{
-    appearance:none;display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
-    padding:15px 16px;min-height:58px;background:var(--surface);color:var(--ink);
-    border:1px solid var(--line);border-radius:14px;font:inherit;font-size:15.5px;line-height:1.55;
+    appearance:none;display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;
+    padding:15px 16px;min-height:60px;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:14px;font-size:15px;line-height:1.62;
     cursor:pointer;transition:background .15s,border-color .15s,transform .06s;
   }
-  .opt .num{flex:0 0 auto;font-size:17px;line-height:1.4;color:var(--ink-soft);transition:color .15s}
-  .opt .txt{flex:1 1 auto}
   .opt:active{transform:scale(.995)}
+  .opt .num{flex:0 0 auto;font-size:16px;line-height:1.5;color:var(--ink-soft);transition:color .15s}
+  .opt .txt{flex:1 1 auto;min-width:0}
   .opt[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-  .opt[aria-pressed="true"] .num{color:var(--accent-ink);font-weight:700}
+  .opt[aria-pressed="true"] .num{color:var(--accent-ink);font-weight:800}
   .opt.invalid{border-color:var(--warn)}
-
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-  .chip{
-    appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
-    padding:9px 15px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;transition:.15s;
+  .badge{
+    display:inline-block;margin:0 0 0 6px;padding:1px 8px;border-radius:999px;
+    font-size:11px;font-weight:800;letter-spacing:.02em;vertical-align:2px;white-space:nowrap;
   }
-  .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+  .badge.is-trap{background:var(--accent);color:var(--on-accent)}
+  .badge.is-mine{background:transparent;border:1px solid var(--accent);color:var(--accent-ink)}
 
-  input[type="text"],textarea{
-    width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);
-    border-radius:12px;padding:14px 15px;font:inherit;font-size:16px;line-height:1.5;
+  .primary{
+    appearance:none;display:block;width:100%;margin:30px 0 0;padding:18px 20px;
+    background:var(--accent);color:var(--on-accent);border:0;border-radius:14px;
+    font-size:16.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
   }
-  input[type="text"]::placeholder,textarea::placeholder{color:var(--ink-soft);opacity:.75}
-  input[type="text"]:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  .answer{margin-top:12px}
-  textarea{resize:vertical;min-height:76px}
-  .fieldnote{margin:8px 0 0;font-size:12.5px;color:var(--ink-soft)}
-
-  .hint{margin:18px 0 0;font-size:14px;color:var(--warn);min-height:0}
+  .primary:active{opacity:.9}
+  .hint{margin:12px 0 0;font-size:13.5px;line-height:1.6;color:var(--warn);min-height:0}
   .hint:empty{display:none}
 
-  .submit{
-    appearance:none;display:block;width:100%;margin:26px 0 0;padding:18px 20px;
-    background:var(--accent);color:var(--on-accent);border:0;border-radius:14px;
-    font:inherit;font-size:16.5px;font-weight:700;letter-spacing:.01em;cursor:pointer;
-  }
-  .submit:active{opacity:.9}
-
-  #result{padding-top:26px}
+  #result{padding-top:32px}
   #result[hidden]{display:none}
-  .card{
-    background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 20px 22px;
-  }
-  .card .label{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;margin:0 0 10px}
-  .card h2{margin:0 0 14px;font-size:22px;line-height:1.42;letter-spacing:-.03em;font-weight:700}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 20px 24px}
+  .label{font-size:10.5px;letter-spacing:.2em;font-weight:800;color:var(--accent-ink);margin:0 0 10px}
+  .card h2{margin:0 0 16px;font-size:22px;line-height:1.42;letter-spacing:-.035em;font-weight:800}
   .summary{
-    display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 22px;padding:12px 14px;
-    background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:13.5px;color:var(--ink-soft);
+    display:flex;flex-wrap:wrap;gap:6px 7px;margin:0 0 24px;padding:12px 13px;
+    background:var(--bg);border:1px solid var(--line);border-radius:10px;
   }
-  .summary b{color:var(--ink);font-weight:600}
-  .fb{padding:20px 0;border-top:1px solid var(--line)}
-  .fb:first-of-type{border-top:0;padding-top:0}
-  .fb h3{margin:0 0 8px;font-size:14px;letter-spacing:.02em;color:var(--accent-ink);font-weight:700}
-  .fb p{margin:0;font-size:15.5px;line-height:1.72}
-  .fb p + p{margin-top:8px}
-  .fb .coach{color:var(--ink);font-weight:600}
-  .fb .tip{color:var(--ink-soft);font-size:14.5px}
-  .fb .tip::before{content:"다음 한 걸음 · ";color:var(--accent-ink);font-weight:600}
+  .summary span{font-size:12.5px;line-height:1.5;color:var(--ink-soft);letter-spacing:.01em}
+  .summary span::after{content:"·";margin-left:7px;color:var(--line-strong)}
+  .summary span:last-child::after{content:""}
+  .summary b{color:var(--ink);font-weight:700}
 
-  .creed{margin:22px 0 0;padding:18px 18px 16px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}
-  .creed h3{margin:0 0 10px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
-  .creed ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.8;color:var(--ink)}
-  .creed li::marker{color:var(--accent-ink);font-weight:700}
+  .block{padding:22px 0;border-top:1px solid var(--line)}
+  .block:first-of-type{border-top:0;padding-top:0}
+  .block h3{
+    display:flex;gap:8px;align-items:baseline;margin:0 0 11px;
+    font-size:13px;letter-spacing:.02em;color:var(--accent-ink);font-weight:800;
+  }
+  .block h3 .bno{font-size:15px;color:var(--accent)}
+  .block p{margin:0;font-size:15.5px;line-height:1.78}
+  .block p + p{margin-top:10px}
+  .trapname{margin:0 0 8px;font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.5}
+  .mine{
+    margin-top:13px;padding:12px 13px;background:var(--surface-2);border-radius:10px;
+    font-size:14px;line-height:1.72;color:var(--ink-soft);
+  }
+  .mine b{color:var(--ink);font-weight:700}
+  .type{margin:0 0 10px;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .type .tno{color:var(--accent-ink);margin-right:6px}
+  .praise{color:var(--ink)}
+  .warnline{
+    margin-top:11px !important;padding-left:12px;border-left:2px solid var(--warn);
+    color:var(--ink);font-weight:600;
+  }
+  .defq{
+    margin:0;padding:16px 16px;background:var(--accent-soft);border:1px dashed var(--accent);
+    border-radius:12px;font-size:15px;line-height:1.72;font-weight:700;letter-spacing:-.02em;color:var(--ink);
+  }
+  .mini{
+    appearance:none;margin:10px 0 0;padding:10px 14px;background:transparent;
+    border:1px solid var(--line-strong);border-radius:999px;font-size:13px;font-weight:700;
+    color:var(--ink-soft);cursor:pointer;
+  }
+  .mini:active{background:var(--accent-soft)}
 
-  .copyblock{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  textarea{
+    width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);
+    border-radius:12px;padding:13px 14px;font:inherit;font-size:15.5px;line-height:1.6;
+    resize:vertical;min-height:76px;
+  }
+  textarea::placeholder{color:var(--ink-soft);opacity:.75}
+  textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
   .copybtn{
-    appearance:none;display:block;width:100%;padding:17px 20px;background:transparent;color:var(--ink);
-    border:1.5px solid var(--accent);border-radius:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;
+    appearance:none;display:block;width:100%;margin:14px 0 0;padding:16px 20px;
+    background:transparent;color:var(--ink);border:1.5px solid var(--accent);
+    border-radius:14px;font-size:15.5px;font-weight:800;cursor:pointer;
   }
   .copybtn:active{background:var(--accent-soft)}
-  .copymsg{margin:10px 0 0;font-size:13.5px;color:var(--accent-ink);min-height:20px}
-  .copyblock textarea{margin-top:12px;font-size:14.5px;line-height:1.7;min-height:104px}
+  .msg{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--accent-ink);min-height:0}
+  .msg:empty{display:none}
+  .fieldnote{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
+  #copyArea{margin-top:12px;font-size:13.5px;line-height:1.7;min-height:0;height:0;opacity:0;padding:0;border:0;pointer-events:none}
 
   .again{
-    appearance:none;display:block;width:100%;margin:18px 0 0;padding:14px;background:transparent;
-    border:1px solid var(--line);border-radius:12px;color:var(--ink-soft);font:inherit;font-size:14px;cursor:pointer;
+    appearance:none;display:block;width:100%;margin:16px 0 0;padding:15px;background:transparent;
+    border:1px solid var(--line);border-radius:12px;color:var(--ink-soft);font-size:14px;font-weight:600;cursor:pointer;
   }
+  .again:active{background:var(--surface-2)}
 
-  footer{margin:44px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft);line-height:1.8}
+  footer{margin:46px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft);line-height:1.85}
   footer p{margin:0}
 </style>
 </head>
@@ -157,105 +223,130 @@
 <div class="wrap">
 
   <div class="top">
-    <span class="brand">수오 AI · 1기 비공개 베타</span>
-    <button class="themebtn" id="themeBtn" type="button" aria-label="화면 밝기 바꾸기">◐</button>
+    <span class="brand">수오 AI 교육연구소<br><b>성인 실전 훈련 · 1일차 베타</b></span>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="화면 밝기 바꾸기" title="화면 밝기 바꾸기">◐</button>
   </div>
 
   <header>
-    <h1>성인 생각 놀이터<span class="day">1일차 <span>· AI 시대 판단 기준</span></span></h1>
-    <p class="notice">하루 2~5분, 정답을 맞히는 시험이 아니라 AI 시대에 내 판단 기준을 세우는 연습입니다. <strong>(1기 비공개 베타)</strong></p>
-    <hr class="rule">
-    <p class="meta"><span>문항 3개</span><span>약 2~5분</span><span>정답 없음 · 이유가 답</span></p>
+    <h1>AI 말만 믿다<br>손해 보지 않는<br><span class="hl">3분 훈련</span></h1>
+    <p class="sub">정답 맞히는 퀴즈가 아닙니다. AI가 그럴듯하게 말할 때 슬쩍 숨긴 <b>'함정 1개'</b>를 내 눈으로 찾아내는 연습입니다.</p>
+    <ol class="preview">
+      <li><b>1</b>분야 고르기</li>
+      <li><b>2</b>함정 찾기</li>
+      <li><b>3</b>내 습관 진단</li>
+    </ol>
   </header>
 
-  <div id="quiz">
-    <article class="q">
-      <p class="qmeta"><span class="qno">Q1</span><span class="qtype">상황 판단</span></p>
-      <h2 class="qtext">팀장이나 거래처에 보낼 중요한 제안·투자 판단을 AI에게 물었더니, AI가 숫자까지 그럴듯하게 넣어서 '무조건 A안이 맞습니다'라고 줬어요. 마감은 30분 남았습니다. 지금 가장 먼저 할 행동은?</h2>
-      <div class="opts" role="group" aria-label="Q1 보기">
-        <button class="opt" type="button" data-q="q1" data-v="1" aria-pressed="false">
-          <span class="num">①</span><span class="txt">시간이 없으니 AI가 준 숫자 그대로 믿고 바로 결정한다</span>
-        </button>
-        <button class="opt" type="button" data-q="q1" data-v="2" aria-pressed="false">
-          <span class="num">②</span><span class="txt">숫자 출처나 전제 조건 딱 1개만 직접 확인하고 이상하면 뺀다</span>
-        </button>
-        <button class="opt" type="button" data-q="q1" data-v="3" aria-pressed="false">
-          <span class="num">③</span><span class="txt">AI 답은 못 믿으니 통째로 버리고 내 감으로 처음부터 다시 쓴다</span>
-        </button>
-      </div>
-    </article>
+  <!-- STEP 1 -->
+  <section class="step" id="step1">
+    <div class="stephead">
+      <span class="stepno">STEP 1</span>
+      <h2>지금 가장 관심 있는 분야 1개 고르기</h2>
+    </div>
+    <p class="steptip">고르면 바로 아래 사례가 그 분야의 실전 상황으로 바뀝니다.</p>
+    <div class="fields" role="group" aria-label="관심 분야 선택">
+      <button class="field" type="button" data-field="money" aria-pressed="false">
+        <span class="fico" aria-hidden="true">🏠</span><span class="flabel">돈·부동산·투자</span>
+      </button>
+      <button class="field" type="button" data-field="work" aria-pressed="false">
+        <span class="fico" aria-hidden="true">💼</span><span class="flabel">일·직장·사업</span>
+      </button>
+      <button class="field" type="button" data-field="edu" aria-pressed="false">
+        <span class="fico" aria-hidden="true">👨‍👩‍👧</span><span class="flabel">자녀·교육</span>
+      </button>
+      <button class="field" type="button" data-field="buy" aria-pressed="false">
+        <span class="fico" aria-hidden="true">🛒</span><span class="flabel">소비·대출·약관</span>
+      </button>
+    </div>
+  </section>
 
-    <article class="q">
-      <p class="qmeta"><span class="qno">Q2</span><span class="qtype">내 생각 한 줄</span></p>
-      <h2 class="qtext">Q1을 고른 가장 결정적인 이유를 딱 한 단어로 적는다면?</h2>
-      <div class="answer">
-        <input type="text" id="reason" maxlength="40" autocomplete="off" placeholder="예: 검증 (직접 쓰거나 아래에서 고르기)">
-      </div>
-      <div class="chips" role="group" aria-label="Q2 빠른 선택">
-        <button class="chip" type="button" data-chip="속도" aria-pressed="false">속도</button>
-        <button class="chip" type="button" data-chip="책임감" aria-pressed="false">책임감</button>
-        <button class="chip" type="button" data-chip="불신" aria-pressed="false">불신</button>
-        <button class="chip" type="button" data-chip="검증" aria-pressed="false">검증</button>
-      </div>
-    </article>
+  <!-- STEP 2 -->
+  <section class="step" id="step2">
+    <div class="stephead">
+      <span class="stepno">STEP 2</span>
+      <h2>이 답에서 AI가 슬쩍 숨긴 함정 1개는?</h2>
+    </div>
+    <p class="steptip">정답 1개, 흔히 속는 착각 2개입니다. 편하게 골라 주세요.</p>
 
-    <article class="q">
-      <p class="qmeta"><span class="qno">Q3</span><span class="qtype">AI 말 검증</span></p>
-      <h2 class="qtext">AI가 '과거 데이터상 수익률 100%입니다'라고 답할 때 가장 먼저 의심할 것은?</h2>
-      <div class="opts" role="group" aria-label="Q3 보기">
-        <button class="opt" type="button" data-q="q3" data-v="1" aria-pressed="false">
-          <span class="num">①</span><span class="txt">말투가 너무 친절하고 자신감 있는 점</span>
-        </button>
-        <button class="opt" type="button" data-q="q3" data-v="2" aria-pressed="false">
-          <span class="num">②</span><span class="txt">어떤 기간과 실패 사례를 빼고 계산했는지</span>
-        </button>
-        <button class="opt" type="button" data-q="q3" data-v="3" aria-pressed="false">
-          <span class="num">③</span><span class="txt">문장이 짧은 점</span>
-        </button>
+    <p class="empty" id="step2Empty">위에서 관심 분야를 먼저 골라 주세요.</p>
+
+    <div id="step2Body" hidden>
+      <div class="quote">
+        <p class="qlabel"><span class="dot" aria-hidden="true"></span>AI가 한 말</p>
+        <p class="qscene" id="quoteScene"></p>
+        <p class="qtext" id="quoteText"></p>
       </div>
-    </article>
+      <p class="ask">내가 이 말을 그대로 믿으면, 어디서 손해가 날까요? <span>1개만</span></p>
+      <div class="opts" id="trapOpts" role="group" aria-label="함정 선택"></div>
+    </div>
+  </section>
 
-    <article class="q">
-      <p class="qmeta"><span class="qno">Q4</span><span class="qtype">한 줄 소감 · 선택</span></p>
-      <h2 class="qtext">2~5분 해보니 어땠나요? 한 줄이면 충분합니다. (선택)</h2>
-      <div class="answer">
-        <textarea id="note" maxlength="120" placeholder="예: 숫자를 한 번 더 확인하게 될 것 같다"></textarea>
-      </div>
-    </article>
+  <!-- STEP 3 -->
+  <section class="step" id="step3">
+    <div class="stephead">
+      <span class="stepno">STEP 3</span>
+      <h2>내가 AI를 대할 때의 습관, 가장 가까운 1개</h2>
+    </div>
+    <p class="steptip">잘하고 싶어서 고르는 게 아니라, 솔직하게 골라 주세요. 진단이 정확해집니다.</p>
+    <div class="opts" id="habitOpts" role="group" aria-label="습관 선택">
+      <button class="opt" type="button" data-habit="fast" aria-pressed="false">
+        <span class="num">①</span><span class="txt">빠르니까 대충 믿고 쓴다</span>
+      </button>
+      <button class="opt" type="button" data-habit="check" aria-pressed="false">
+        <span class="num">②</span><span class="txt">찝찝한 숫자·조건 1개만 직접 확인한다</span>
+      </button>
+      <button class="opt" type="button" data-habit="avoid" aria-pressed="false">
+        <span class="num">③</span><span class="txt">어려우면 아예 AI를 안 쓴다</span>
+      </button>
+    </div>
+  </section>
 
-    <p class="hint" id="hint"></p>
-    <button class="submit" id="submitBtn" type="button">결과 확인하기</button>
-  </div>
+  <button class="primary" id="diagnoseBtn" type="button">내 판단력 진단 보기</button>
+  <p class="hint" id="hint" role="status" aria-live="polite"></p>
 
+  <!-- RESULT -->
   <section id="result" hidden aria-live="polite">
     <div class="card">
-      <p class="label">성인 1일차 완료</p>
-      <h2 id="resTitle">마감 30분 앞에서도, 기준을 먼저 세웠습니다.</h2>
+      <p class="label">내 판단력 진단</p>
+      <h2 id="resTitle">함정을 찾았습니다.</h2>
       <p class="summary" id="resSummary"></p>
-      <div class="fb" id="fb1"></div>
-      <div class="fb" id="fb3"></div>
-      <div class="creed">
-        <h3>AI 답을 받았을 때 던질 세 가지</h3>
-        <ol>
-          <li>이 숫자는 어느 기간·어떤 경우를 빼고 계산했나</li>
-          <li>이 답은 내 상황과 전제 조건을 아는가</li>
-          <li>이 결정의 책임은 누가 지는가</li>
-        </ol>
+
+      <div class="block">
+        <h3><span class="bno" aria-hidden="true">①</span>오늘 고른 분야의 진짜 함정</h3>
+        <p class="trapname" id="trapName"></p>
+        <p id="trapWhy"></p>
+        <p class="mine" id="trapMine"></p>
       </div>
 
-      <div class="copyblock">
-        <button class="copybtn" id="copyBtn" type="button">카톡 전송용 답안 복사하기</button>
-        <p class="copymsg" id="copyMsg"></p>
-        <p class="fieldnote">복사가 안 되면 아래 칸을 길게 눌러 전체 선택 후 복사하세요.</p>
-        <textarea id="copyArea" readonly aria-label="카톡 전송용 답안"></textarea>
+      <div class="block">
+        <h3><span class="bno" aria-hidden="true">②</span>내 판단 습관 유형</h3>
+        <p class="type" id="habitType"></p>
+        <p class="praise" id="habitPraise"></p>
+        <p class="warnline" id="habitWarn"></p>
+      </div>
+
+      <div class="block">
+        <h3><span class="bno" aria-hidden="true">③</span>오늘부터 복붙할 방어 질문 1줄</h3>
+        <p class="defq" id="defq"></p>
+        <button class="mini" id="defqCopy" type="button">이 한 줄 복사</button>
+        <p class="msg" id="defqMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="block">
+        <h3><span class="bno" aria-hidden="true">④</span>베타 소감 (선택)</h3>
+        <textarea id="note" maxlength="120" placeholder="예: 다음엔 숫자 하나는 꼭 확인해 보게 될 것 같다"></textarea>
+        <button class="copybtn" id="copyBtn" type="button">베타 결과 복사하기</button>
+        <p class="msg" id="copyMsg" role="status" aria-live="polite"></p>
+        <p class="fieldnote">테스트 보내주신 분께 결과를 공유할 때만 누르세요. 아무것도 자동으로 전송되지 않습니다.</p>
+        <textarea id="copyArea" readonly tabindex="-1" aria-hidden="true"></textarea>
       </div>
     </div>
     <button class="again" id="againBtn" type="button">처음부터 다시 하기</button>
   </section>
 
   <footer>
-    <p>수오 AI 교육연구소 · 1기 비공개 베타 테스트용 자료</p>
-    <p>문항·답안은 이 기기에서만 처리되며 어디에도 저장되지 않습니다.</p>
+    <p>수오 AI 교육연구소 · 성인 실전 훈련 1일차 비공개 베타</p>
+    <p>고른 답과 소감은 이 기기 안에서만 쓰이고, 어디에도 저장·전송되지 않습니다.</p>
   </footer>
 </div>
 
@@ -263,67 +354,132 @@
 (function () {
   "use strict";
 
-  var state = { q1: null, q2: "", q3: null, note: "" };
-  var MARKS = { "1": "①", "2": "②", "3": "③" };
-
-  var FB1 = {
-    "1": {
-      name: "속도 우선형",
-      praise: "30분이 남았다는 압박 속에서 결정을 미루지 않으려 한 추진력은 분명 강점입니다.",
-      coach: "다만 AI가 자신 있게 말한 숫자일수록 출처가 비어 있을 수 있습니다. 마감이 짧을수록 숫자 하나만 확인하는 쪽이 다시 고칠 시간을 줄여 줍니다.",
-      tip: "마감 전이면 AI에게 “이 숫자, 출처와 기준이 뭐야?” 한 줄만 되물어 보세요."
+  var FIELDS = {
+    money: {
+      emoji: "🏠", label: "돈·부동산·투자",
+      scene: "집을 살까 고민 중인데, AI에게 물었더니 이렇게 답했습니다.",
+      quote: "과거 5년간 이 지역 아파트값은 100% 올랐습니다. 지금 들어가도 유리합니다.",
+      opts: [
+        { no: "①", ok: true,
+          t: "시작점과 기간을 유리하게 잘라서 '100%'를 만들었다",
+          note: "맞습니다. 5년 전 가장 싸던 때를 시작점으로 잡으면 어디든 100%가 됩니다. 숫자는 틀린 게 아니라, 골라 낸 기간 안에서만 맞습니다." },
+        { no: "②", ok: false,
+          t: "AI가 최신 시세까지 직접 확인했는데도 이만큼 올랐다",
+          note: "AI는 오늘 시세를 실시간으로 보지 못합니다. 기억에 남은 기사와 블로그 숫자를 섞어 말할 뿐이라, '직접 확인했다'는 전제부터 틀립니다." },
+        { no: "③", ok: false,
+          t: "이렇게 단호하게 말하는 건 그만큼 확실한 근거가 있다는 뜻이다",
+          note: "단호한 말투는 근거의 크기와 상관이 없습니다. AI는 틀려도 틀린 줄 모르고 아주 자신 있게 말합니다." }
+      ],
+      trapName: "'100%'는 기간을 잘라 만든 숫자",
+      trapWhy: "5년 전 가장 싸던 때를 시작점으로 잡으면 어디든 100%가 됩니다. 그 사이 반토막 났던 때, 지금 가격이 얼마나 높은지, 세금과 수수료는 빠져 있습니다. 사람들이 여기서 돈을 잃는 건 숫자가 틀려서가 아니라, 그 숫자가 '골라 낸 기간 안에서만' 맞기 때문입니다.",
+      defense: "이 수익률 계산에서 빠진 세금·수수료·하락기 사례만 따로 적어 줘",
+      copyLabel: "돈·부동산·투자"
     },
-    "2": {
-      name: "확인 후 제거형",
-      praise: "빠르게 전부를 믿지도, 버리지도 않고 숫자 출처와 전제 조건 딱 1개만 확인하겠다고 고른 판단입니다.",
-      coach: "AI 답을 쓸 수 있는 부분과 뺄 부분으로 나누는 것, 그게 AI 시대에 가장 실전적인 검증입니다.",
-      tip: "확인한 출처와 이유를 한 줄 메모로 남겨 두면, 내일 같은 결정이 와도 내 기준이 그대로 적용됩니다."
+    work: {
+      emoji: "💼", label: "일·직장·사업",
+      scene: "거래처에 보낼 계약서 초안을 AI가 10초 만에 매끄러운 문장으로 써 줬습니다.",
+      quote: "계약 기간 중 발생한 모든 손해는 갑의 요청에 따라 을이 배상한다. 해지 통보는 갑이 언제든 할 수 있다.",
+      opts: [
+        { no: "①", ok: true,
+          t: "문장이 매끄러워서 끝까지 안 읽고 보내게 되고, 그 안에 '내가 다 책임지는 조항'이 자연스럽게 섞여 있다",
+          note: "맞습니다. 계약서에서 이기는 쪽은 문장이 좋은 쪽이 아니라, 책임·해지·대금 지급 시점이 유리하게 적힌 쪽입니다." },
+        { no: "②", ok: false,
+          t: "10초에 쓴 초안이라 법적 효력이 없어서 손해 볼 일은 없다",
+          note: "서명하고 도장을 찍으면 초안도 계약이 됩니다. 효력은 문장 실력이 아니라 서명에서 생깁니다." },
+        { no: "③", ok: false,
+          t: "우리 회사 사정을 모르니 금액 숫자만 틀렸을 것이다",
+          note: "숫자보다 위험한 건 책임 조항입니다. 금액이 맞아도 '해지는 상대만', '배상은 우리만'이면 이기는 계약이 아닙니다." }
+      ],
+      trapName: "매끄러운 문장 속 '내 책임' 조항",
+      trapWhy: "계약서는 문장이 좋아서 이기는 서류가 아닙니다. 책임, 해지, 대금 지급 시점이 어느 쪽으로 쏠렸는지로 갈립니다. 매끄러운 문장일수록 사람은 끝까지 읽지 않고, 그 안에 '손해배상은 우리 쪽 전액' 같은 조항이 아주 자연스럽게 앉아 있습니다.",
+      defense: "이 문장에서 내가 모든 책임을 떠안게 되는 독소 조항 2개만 찾아 줘",
+      copyLabel: "일·직장·사업"
     },
-    "3": {
-      name: "전면 불신형",
-      praise: "AI가 준 답을 그대로 쓰지 않겠다는 경계심은 맞는 방향입니다.",
-      coach: "그런데 통째로 버리면 검증이 아니라 회피가 됩니다. 30분 안에 내 감으로 처음부터 다시 쓰는 것이 가장 느린 길입니다.",
-      tip: "AI 답은 버리지 말고 숫자만 뺀 뼈대로 쓰고, 숫자 1개만 직접 확인해 보세요."
+    edu: {
+      emoji: "👨‍👩‍👧", label: "자녀·교육",
+      scene: "아이 공부 때문에 AI에게 물었더니 이렇게 추천했습니다.",
+      quote: "요즘은 이 학원이 대세입니다. 당장 시작하세요.",
+      opts: [
+        { no: "①", ok: true,
+          t: "'대세'라는 근거는 인터넷에 많이 올라온 이야기와 광고 문구이고, 우리 아이가 어디서 막히는지는 확인하지 않았다",
+          note: "맞습니다. AI는 우리 아이 성적표도, 숙제 앞에서 멈추는 모습도 본 적이 없습니다. '대세'는 유행이고, 내 아이에게 맞는지는 다른 문제입니다." },
+        { no: "②", ok: false,
+          t: "대세라면 비쌀수록 효과도 크다",
+          note: "가격표는 효과표가 아닙니다. 비싼 곳이 안 맞으면 돈과 시간을 같이 잃습니다." },
+        { no: "③", ok: false,
+          t: "AI가 여러 자료를 다 보고 골랐으니 우리 아이에게도 맞을 것이다",
+          note: "'여러 자료를 봤다'는 '내 아이를 안다'와 같지 않습니다. 자료는 남의 아이들 이야기입니다." }
+      ],
+      trapName: "'대세'는 유행이고, 내 아이는 다른 문제",
+      trapWhy: "같은 학원도 어떤 아이는 3개월에 오르고 어떤 아이는 1년을 버립니다. 갈리는 건 학원 이름이 아니라 아이가 어디서 막히는지입니다. AI는 그걸 모른 채 '요즘 대세'만 말합니다. 여기서 잃는 건 돈보다 아이의 시간과 자신감입니다.",
+      defense: "이 추천이 안 맞는 아이 유형 3개와, 우리 아이가 거기 해당하는지 확인할 질문 1개를 적어 줘",
+      copyLabel: "자녀·교육"
+    },
+    buy: {
+      emoji: "🛒", label: "소비·대출·약관",
+      scene: "카드를 바꿀까 해서 AI에게 비교를 부탁했더니 이렇게 답했습니다.",
+      quote: "비교해 보니 이 카드가 조건이 제일 좋고 혜택이 큽니다. 1등입니다.",
+      opts: [
+        { no: "①", ok: true,
+          t: "눈에 띄는 혜택만 세고, 연회비·실적 조건·해지할 때 토해내는 돈은 빼고 비교했다",
+          note: "맞습니다. 혜택은 앞에 크게, 돈이 나가는 조건은 작게 적힙니다. 1등이 '무엇을 기준으로' 세운 1등인지가 전부입니다." },
+        { no: "②", ok: false,
+          t: "1등으로 뽑아 줬으니 다른 상품은 볼 필요가 없다",
+          note: "기준을 '내가 한 달에 어디에 쓰는지'로 바꾸면 1등이 금방 바뀝니다. 1등은 상품의 성질이 아니라 비교의 결과입니다." },
+        { no: "③", ok: false,
+          t: "AI가 계산한 총혜택 금액이 정확하니 그 숫자만 비교하면 된다",
+          note: "내 지출 내역을 넣지 않은 계산은 정확해도 내 계산이 아닙니다. 남의 소비로 계산한 혜택은 내 통장에 안 들어옵니다." }
+      ],
+      trapName: "'1등'은 기준을 바꾸면 바뀌는 말",
+      trapWhy: "연회비, 실적 못 채웠을 때, 해지할 때 토해내는 돈을 빼고 세운 1등은 내 1등이 아닙니다. 여기서 잃는 돈은 한 번에 크지 않아서, 1년치를 모아야 보입니다. 그래서 사람들이 가장 늦게 알아차리는 자리입니다.",
+      defense: "이 상품에서 1년에 돈이 실제로 나가는 항목(연회비·실적 못 채웠을 때·해지할 때)만 표로 적어 줘",
+      copyLabel: "소비·대출·약관"
     }
   };
 
-  var FB3 = {
-    "1": {
-      name: "말투 의심형",
-      praise: "AI의 친절하고 자신감 있는 말투에서 뭔가 걸렸다니, 그 직감 자체는 틀리지 않았습니다.",
-      coach: "다만 말투는 정답의 근거가 아닙니다. 의심할 것은 ‘수익률 100%’라는 숫자 — 어떤 기간과 실패 사례를 빼고 계산했는지입니다.",
-      tip: "다음엔 “이 숫자는 어느 기간, 어떤 경우를 빼고 계산했어?”를 먼저 물어보세요."
+  var HABITS = {
+    fast: {
+      no: "①", label: "빠르니까 대충 믿고 쓴다", name: "빠른 신뢰형",
+      praise: "답을 오래 붙잡고 있지 않고 바로 다음 일로 넘어가는 속도는 분명한 강점입니다. 이 속도가 없으면 AI는 그냥 비싼 장난감입니다.",
+      warn: "다만 AI의 단호한 말투는 검증이 아니라 습관입니다. 그 자신감에 값을 치르는 건 언제나 내 돈과 내 이름입니다.",
+      copyShort: "대충 믿고 씀"
     },
-    "2": {
-      name: "기준 의심형",
-      praise: "‘수익률 100%’라는 숫자에서 숫자가 아니라 계산의 조건을 먼저 봤습니다.",
-      coach: "숫자는 어떤 기간과 어떤 경우를 빼고 세느냐에 따라 100%도, -100%도 됩니다. 이 문항의 핵심을 정확히 짚었습니다.",
-      tip: "‘빠진 기간과 실패 사례’를 묻는 질문을 오늘부터 AI 답을 받을 때의 기본 문장으로 두세요."
+    check: {
+      no: "②", label: "찝찝한 숫자·조건 1개만 직접 확인한다", name: "한 줄 확인형",
+      praise: "전부를 믿지도, 통째로 버리지도 않고 걸리는 한 곳만 직접 확인하는 태도 — 이게 AI 시대에 가장 실전적인 검증입니다.",
+      warn: "그 1개를 '돈이 나가는 조건'으로 고정해 두세요. 확인할 곳을 그때그때 고르면 결국 쉬운 것만 보게 됩니다.",
+      copyShort: "숫자·조건 1개 확인"
     },
-    "3": {
-      name: "문장 길이 의심형",
-      praise: "짧은 답에서 정보가 부족하다고 느낀 감각은 나름대로 근거가 있습니다.",
-      coach: "하지만 문장 길이는 정확도와 상관이 없습니다. ‘수익률 100%’라면 길든 짧든 기간과 실패 사례를 먼저 봐야 합니다.",
-      tip: "다음엔 “이 숫자는 어느 기간, 어떤 경우를 빼고 계산했어?”부터 물어보세요."
+    avoid: {
+      no: "③", label: "어려우면 아예 AI를 안 쓴다", name: "거리 두기형",
+      praise: "어설프게 따라 하다 크게 다치는 것보다 안 쓰는 쪽을 고르는 판단은 신중함입니다. 함부로 손대지 않는 사람이 크게 잃지 않습니다.",
+      warn: "다만 피하는 사이 옆 사람은 같은 일을 3분에 끝냅니다. AI를 안 쓰는 손해는 한 번에 보이지 않아서 더 오래 갑니다.",
+      copyShort: "어려우면 안 씀"
     }
   };
 
-  var tried = false;
-  var quiz = document.getElementById("quiz");
-  var result = document.getElementById("result");
-  var hint = document.getElementById("hint");
-  var reasonInput = document.getElementById("reason");
-  var noteInput = document.getElementById("note");
-  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  var opts = Array.prototype.slice.call(document.querySelectorAll(".opt"));
-
-  // ---- theme ----
+  var state = { field: null, traps: {}, habit: null, shown: false };
   var root = document.documentElement;
+
+  function el(id) { return document.getElementById(id); }
+  function hint(text) { el("hint").textContent = text || ""; }
+  function clearInvalid() {
+    Array.prototype.forEach.call(document.querySelectorAll(".invalid"), function (n) {
+      n.classList.remove("invalid");
+    });
+  }
+  function scrollToNode(node) {
+    if (!node) return;
+    try { node.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    catch (e) { node.scrollIntoView(); }
+  }
+
+  /* ---------------- theme ---------------- */
   try {
     var saved = localStorage.getItem("suoai-theme");
     if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
   } catch (e) {}
-  document.getElementById("themeBtn").addEventListener("click", function () {
+  el("themeBtn").addEventListener("click", function () {
     var cur = root.getAttribute("data-theme");
     var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     var next;
@@ -334,130 +490,209 @@
     try { localStorage.setItem("suoai-theme", next); } catch (e) {}
   });
 
-  // ---- Q1 / Q3 options ----
-  opts.forEach(function (btn) {
+  /* ---------------- STEP 1 ---------------- */
+  var fieldBtns = Array.prototype.slice.call(document.querySelectorAll(".field"));
+  fieldBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-q");
-      var val = btn.getAttribute("data-v");
-      state[key] = val;
-      opts.forEach(function (o) {
-        if (o.getAttribute("data-q") === key) {
-          o.setAttribute("aria-pressed", o === btn ? "true" : "false");
-          o.classList.remove("invalid");
-        }
+      var key = btn.getAttribute("data-field");
+      state.field = key;
+      fieldBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        b.classList.remove("invalid");
       });
-      if (tried) validate(false);
-    });
-  });
-
-  // ---- Q2 chips <-> input ----
-  function syncChips() {
-    var v = reasonInput.value.trim();
-    chips.forEach(function (c) {
-      c.setAttribute("aria-pressed", c.getAttribute("data-chip") === v ? "true" : "false");
-    });
-  }
-  chips.forEach(function (c) {
-    c.addEventListener("click", function () {
-      var v = c.getAttribute("data-chip");
-      reasonInput.value = (reasonInput.value.trim() === v) ? "" : v;
-      state.q2 = reasonInput.value.trim();
-      syncChips();
-    });
-  });
-  reasonInput.addEventListener("input", function () {
-    state.q2 = reasonInput.value.trim();
-    syncChips();
-  });
-
-  noteInput.addEventListener("input", function () {
-    state.note = noteInput.value.trim();
-  });
-
-  // ---- validation ----
-  function validate(mark) {
-    var missing = [];
-    if (!state.q1) missing.push("Q1");
-    if (!state.q3) missing.push("Q3");
-    if (missing.length) {
-      hint.textContent = missing.join(" · ") + " 문항을 먼저 골라 주세요.";
-      if (mark) {
-        opts.forEach(function (o) {
-          var key = o.getAttribute("data-q");
-          if (!state[key]) o.classList.add("invalid");
-        });
+      hint("");
+      renderStep2();
+      if (state.shown) {
+        if (state.traps[state.field] == null) {
+          el("result").hidden = true;
+          state.shown = false;
+          el("diagnoseBtn").textContent = "내 판단력 진단 보기";
+          hint("분야를 바꿨습니다. STEP 2에서 이 분야의 함정을 다시 골라 주세요.");
+          scrollToNode(el("step2Body"));
+        } else {
+          renderResult(true);
+        }
       }
-      return false;
-    }
-    hint.textContent = "";
-    return true;
-  }
+    });
+  });
 
-  // ---- build answer text ----
-  function answerText() {
-    var q1 = MARKS[state.q1] || "-";
-    var q3 = MARKS[state.q3] || "-";
-    var why = state.q2 ? state.q2 : "—";
-    var feel = state.note ? state.note : "—";
-    return "성인 1일차 완료! 선택: " + q1 + " / 이유: " + why + " / AI검증: " + q3 + " / 솔직 소감: " + feel;
-  }
-
-  function fbBlock(node, mark, data) {
-    node.textContent = "";
-    var h = document.createElement("h3");
-    h.textContent = mark + "번 · " + data.name;
-    var p = document.createElement("p");
-    p.textContent = data.praise;
-    var c = document.createElement("p");
-    c.className = "coach";
-    c.textContent = data.coach;
-    var t = document.createElement("p");
-    t.className = "tip";
-    t.textContent = data.tip;
-    node.appendChild(h);
-    node.appendChild(p);
-    node.appendChild(c);
-    node.appendChild(t);
-  }
-
-  // ---- submit ----
-  document.getElementById("submitBtn").addEventListener("click", function () {
-    // pick up any text typed without an input event having fired
-    state.q2 = reasonInput.value.trim();
-    state.note = noteInput.value.trim();
-    tried = true;
-    if (!validate(true)) {
-      var first = document.querySelector(".opt.invalid") || hint;
-      try { first.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { first.scrollIntoView(); }
+  /* ---------------- STEP 2 ---------------- */
+  function renderStep2() {
+    var empty = el("step2Empty"), body = el("step2Body");
+    if (!state.field) {
+      empty.hidden = false;
+      body.hidden = true;
       return;
     }
+    empty.hidden = true;
+    body.hidden = false;
 
-    fbBlock(document.getElementById("fb1"), MARKS[state.q1], FB1[state.q1]);
-    fbBlock(document.getElementById("fb3"), MARKS[state.q3], FB3[state.q3]);
+    var f = FIELDS[state.field];
+    el("quoteScene").textContent = f.scene;
+    el("quoteText").textContent = "\u201C" + f.quote + "\u201D";
 
-    var sum = document.getElementById("resSummary");
-    sum.textContent = "";
-    [["선택 ", MARKS[state.q1]], ["이유 ", state.q2 || "미기록"], ["AI 검증 ", MARKS[state.q3]]].forEach(function (pair, i) {
-      if (i) {
-        var sep = document.createElement("span");
-        sep.textContent = "·";
-        sum.appendChild(sep);
+    var chosen = state.traps[state.field];
+    var box = el("trapOpts");
+    box.textContent = "";
+
+    f.opts.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("aria-pressed", chosen === i ? "true" : "false");
+
+      var num = document.createElement("span");
+      num.className = "num";
+      num.textContent = o.no;
+
+      var txt = document.createElement("span");
+      txt.className = "txt";
+      txt.textContent = o.t;
+
+      if (state.shown) {
+        if (o.ok) {
+          var bt = document.createElement("span");
+          bt.className = "badge is-trap";
+          bt.textContent = "진짜 함정";
+          txt.appendChild(bt);
+        }
+        if (chosen === i) {
+          var bm = document.createElement("span");
+          bm.className = "badge is-mine";
+          bm.textContent = "내 선택";
+          txt.appendChild(bm);
+        }
       }
-      var b = document.createElement("b");
-      b.textContent = pair[0] + pair[1];
-      sum.appendChild(b);
+
+      b.appendChild(num);
+      b.appendChild(txt);
+      b.addEventListener("click", function () {
+        state.traps[state.field] = i;
+        hint("");
+        clearInvalid();
+        renderStep2();
+        if (state.shown) renderResult(true);
+      });
+      box.appendChild(b);
     });
+  }
 
-    document.getElementById("copyArea").value = answerText();
-    document.getElementById("copyMsg").textContent = "";
-
-    quiz.hidden = true;
-    quiz.style.display = "none";
-    result.hidden = false;
-    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+  /* ---------------- STEP 3 ---------------- */
+  var habitBtns = Array.prototype.slice.call(document.querySelectorAll("#habitOpts .opt"));
+  function renderHabit() {
+    habitBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-habit") === state.habit ? "true" : "false");
+      b.classList.remove("invalid");
+    });
+  }
+  habitBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.habit = b.getAttribute("data-habit");
+      hint("");
+      renderHabit();
+      if (state.shown) renderResult(true);
+    });
   });
 
-  // ---- copy ----
+  /* ---------------- result ---------------- */
+  function addChip(parent, text, strong) {
+    var s = document.createElement("span");
+    if (strong) {
+      var b = document.createElement("b");
+      b.textContent = text;
+      s.appendChild(b);
+    } else {
+      s.textContent = text;
+    }
+    parent.appendChild(s);
+  }
+
+  function buildCopy() {
+    var f = FIELDS[state.field], hb = HABITS[state.habit], t = f.opts[state.traps[state.field]];
+    var lines = [
+      "[수오 AI · 성인 실전 훈련 1일차]",
+      "분야: " + f.emoji + " " + f.copyLabel,
+      "함정 찾기: " + t.no + " (" + (t.ok ? "맞음" : "놓침") + ")",
+      "내 AI 습관: " + hb.no + " " + hb.copyShort,
+      "방어 질문: " + f.defense
+    ];
+    var note = el("note").value.trim();
+    if (note) lines.push("소감: " + note);
+    return lines.join("\n");
+  }
+
+  function renderResult(auto) {
+    var f = FIELDS[state.field];
+    var hb = HABITS[state.habit];
+    var t = f.opts[state.traps[state.field]];
+
+    el("resTitle").textContent = t.ok
+      ? "함정을 찾았습니다. 이 눈을 습관으로."
+      : "오늘 함정은 놓쳤지만, 어디를 봐야 하는지는 이제 압니다.";
+
+    var sum = el("resSummary");
+    sum.textContent = "";
+    addChip(sum, f.emoji + " " + f.label, true);
+    addChip(sum, "함정 " + t.no + (t.ok ? " 맞음" : " 놓침"), false);
+    addChip(sum, "습관 " + hb.no, false);
+
+    el("trapName").textContent = f.trapName;
+    el("trapWhy").textContent = f.trapWhy;
+    el("trapMine").textContent = "";
+    var mb = document.createElement("b");
+    mb.textContent = "내가 고른 " + t.no + " — ";
+    el("trapMine").appendChild(mb);
+    el("trapMine").appendChild(document.createTextNode(t.note));
+
+    el("habitType").textContent = "";
+    var tn = document.createElement("span");
+    tn.className = "tno";
+    tn.textContent = hb.no;
+    el("habitType").appendChild(tn);
+    el("habitType").appendChild(document.createTextNode(hb.name));
+    el("habitPraise").textContent = hb.praise;
+    el("habitWarn").textContent = hb.warn;
+
+    el("defq").textContent = "\u201C" + f.defense + "\u201D";
+    el("defqMsg").textContent = "";
+    el("copyMsg").textContent = "";
+    el("copyArea").value = buildCopy();
+
+    renderStep2();
+
+    var res = el("result");
+    res.hidden = false;
+    state.shown = true;
+    el("diagnoseBtn").textContent = "진단 다시 보기";
+    hint("");
+
+    if (!auto) scrollToNode(res);
+  }
+
+  /* ---------------- diagnose ---------------- */
+  el("diagnoseBtn").addEventListener("click", function () {
+    if (!state.field) {
+      hint("STEP 1 · 관심 있는 분야를 먼저 1개 골라 주세요.");
+      fieldBtns.forEach(function (b) { b.classList.add("invalid"); });
+      scrollToNode(el("step1"));
+      return;
+    }
+    if (state.traps[state.field] == null) {
+      hint("STEP 2 · 이 답에서 숨은 함정 1개를 골라 주세요.");
+      Array.prototype.forEach.call(el("trapOpts").children, function (n) { n.classList.add("invalid"); });
+      scrollToNode(el("step2Body"));
+      return;
+    }
+    if (!state.habit) {
+      hint("STEP 3 · 내 습관과 가장 가까운 1개를 골라 주세요.");
+      habitBtns.forEach(function (b) { b.classList.add("invalid"); });
+      scrollToNode(el("step3"));
+      return;
+    }
+    renderResult(false);
+  });
+
+  /* ---------------- copy helpers ---------------- */
   function legacyCopy(area) {
     var ok = false;
     try {
@@ -470,46 +705,78 @@
     return ok;
   }
 
-  document.getElementById("copyBtn").addEventListener("click", function () {
-    var text = answerText();
-    var area = document.getElementById("copyArea");
-    var msg = document.getElementById("copyMsg");
-    area.value = text;
-
+  function copyText(text, msgNode, okMsg, failMsg, area) {
+    function done(ok) {
+      msgNode.textContent = ok ? okMsg : failMsg;
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        msg.textContent = "복사됐어요. 카톡에 붙여넣기만 하면 됩니다.";
+        done(true);
       }, function () {
-        msg.textContent = legacyCopy(area)
-          ? "복사됐어요. 카톡에 붙여넣기만 하면 됩니다."
-          : "자동 복사가 막혀 있어요. 아래 칸을 길게 눌러 전체 선택 후 복사하세요.";
+        done(area ? legacyCopy(area) : false);
       });
     } else {
-      msg.textContent = legacyCopy(area)
-        ? "복사됐어요. 카톡에 붙여넣기만 하면 됩니다."
-        : "자동 복사가 막혀 있어요. 아래 칸을 길게 눌러 전체 선택 후 복사하세요.";
+      done(area ? legacyCopy(area) : false);
+    }
+  }
+
+  el("defqCopy").addEventListener("click", function () {
+    if (!state.field) return;
+    var text = FIELDS[state.field].defense;
+    copyText(text, el("defqMsg"), "복사됐어요. AI에게 그대로 붙여넣으면 됩니다.", "자동 복사가 막혀 있어요. 위 문장을 길게 눌러 복사해 주세요.", null);
+  });
+
+  el("copyBtn").addEventListener("click", function () {
+    var area = el("copyArea");
+    var text = buildCopy();
+    area.value = text;
+    copyText(text, el("copyMsg"), "복사됐어요. 카톡에 붙여넣기만 하면 됩니다.", "자동 복사가 막혀 있어요. 아래 칸을 길게 눌러 전체 선택 후 복사해 주세요.", area);
+    if (!/복사됐어요/.test(el("copyMsg").textContent)) {
+      area.style.height = "auto";
+      area.style.opacity = "1";
+      area.style.padding = "13px 14px";
+      area.style.border = "1px solid var(--line)";
+      area.style.pointerEvents = "auto";
+      area.style.minHeight = "104px";
     }
   });
 
-  // ---- restart ----
-  document.getElementById("againBtn").addEventListener("click", function () {
-    state = { q1: null, q2: "", q3: null, note: "" };
-    tried = false;
-    opts.forEach(function (o) { o.setAttribute("aria-pressed", "false"); o.classList.remove("invalid"); });
-    chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
-    reasonInput.value = "";
-    noteInput.value = "";
-    hint.textContent = "";
-    document.getElementById("copyMsg").textContent = "";
-    document.getElementById("copyArea").value = "";
-    document.getElementById("resSummary").textContent = "";
-    document.getElementById("fb1").textContent = "";
-    document.getElementById("fb3").textContent = "";
-    result.hidden = true;
-    quiz.hidden = false;
-    quiz.style.display = "";
+  /* ---------------- reset ---------------- */
+  el("againBtn").addEventListener("click", function () {
+    state = { field: null, traps: {}, habit: null, shown: false };
+    fieldBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); b.classList.remove("invalid"); });
+    habitBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); b.classList.remove("invalid"); });
+    clearInvalid();
+    hint("");
+    el("note").value = "";
+    el("copyMsg").textContent = "";
+    el("defqMsg").textContent = "";
+    el("resSummary").textContent = "";
+    el("trapName").textContent = "";
+    el("trapWhy").textContent = "";
+    el("trapMine").textContent = "";
+    el("habitType").textContent = "";
+    el("habitPraise").textContent = "";
+    el("habitWarn").textContent = "";
+    el("defq").textContent = "";
+    var area = el("copyArea");
+    area.value = "";
+    area.style.height = "";
+    area.style.opacity = "";
+    area.style.padding = "";
+    area.style.border = "";
+    area.style.pointerEvents = "";
+    area.style.minHeight = "";
+    el("result").hidden = true;
+    el("diagnoseBtn").textContent = "내 판단력 진단 보기";
+    renderStep2();
+    renderHabit();
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
   });
+
+  /* ---------------- init ---------------- */
+  renderStep2();
+  renderHabit();
 })();
 </script>
 </body>
