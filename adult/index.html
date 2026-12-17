@@ -658,11 +658,11 @@
     el("copyMsg").textContent = "";
     el("copyArea").value = buildCopy();
 
+    state.shown = true;
     renderStep2();
 
     var res = el("result");
     res.hidden = false;
-    state.shown = true;
     el("diagnoseBtn").textContent = "진단 다시 보기";
     hint("");
 
