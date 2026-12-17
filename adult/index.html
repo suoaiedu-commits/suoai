@@ -73,6 +73,7 @@
 
   section.step{margin-top:38px}
   .stephead{padding-top:18px;border-top:1px solid var(--line)}
+  #step1 .stephead{border-top:0;padding-top:0}
   .stepno{display:inline-block;font-size:10.5px;letter-spacing:.22em;font-weight:800;color:var(--accent-ink)}
   .stephead h2{margin:7px 0 0;font-size:18.5px;line-height:1.5;font-weight:700;letter-spacing:-.03em}
   .steptip{margin:9px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-soft)}
@@ -495,24 +496,27 @@
   fieldBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-field");
+      var wasShown = state.shown;
       state.field = key;
       fieldBtns.forEach(function (b) {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         b.classList.remove("invalid");
       });
       hint("");
-      renderStep2();
-      if (state.shown) {
-        if (state.traps[state.field] == null) {
-          el("result").hidden = true;
-          state.shown = false;
-          el("diagnoseBtn").textContent = "내 판단력 진단 보기";
-          hint("분야를 바꿨습니다. STEP 2에서 이 분야의 함정을 다시 골라 주세요.");
-          scrollToNode(el("step2Body"));
-        } else {
-          renderResult(true);
-        }
+
+      if (wasShown && state.traps[key] == null) {
+        state.shown = false;
+        el("result").hidden = true;
+        el("resSummary").textContent = "";
+        el("diagnoseBtn").textContent = "내 판단력 진단 보기";
+        renderStep2();
+        hint("분야를 바꿨습니다. STEP 2에서 이 분야의 함정을 다시 골라 주세요.");
+        scrollToNode(el("step2Body"));
+        return;
       }
+
+      renderStep2();
+      if (wasShown) renderResult(true);
     });
   });
 
@@ -649,7 +653,7 @@
     tn.className = "tno";
     tn.textContent = hb.no;
     el("habitType").appendChild(tn);
-    el("habitType").appendChild(document.createTextNode(hb.name));
+    el("habitType").appendChild(document.createTextNode(" " + hb.name));
     el("habitPraise").textContent = hb.praise;
     el("habitWarn").textContent = hb.warn;
 
