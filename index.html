@@ -73,7 +73,7 @@
   .themes{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px}
   .themes button{
     appearance:none;border:0;background:transparent;color:var(--ink-soft);
-    font-size:11.5px;line-height:1;padding:7px 9px;border-radius:999px;cursor:pointer;
+    font-size:12px;line-height:1;min-height:44px;min-width:44px;padding:0 11px;border-radius:999px;cursor:pointer;
     letter-spacing:-.02em;white-space:nowrap;transition:background .2s,color .2s;
   }
   .themes button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
@@ -81,7 +81,7 @@
   /* ---------- day tabs ---------- */
   .days{display:flex;gap:6px;margin:0 0 22px}
   .days a{
-    flex:1 1 0;text-align:center;text-decoration:none;padding:10px 4px;
+    flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;text-decoration:none;padding:10px 4px;
     border:1px solid var(--line);border-radius:var(--r-choice);background:var(--surface);
     color:var(--ink-soft);font-size:12.5px;font-weight:700;letter-spacing:-.02em;
     transition:background .2s,color .2s,border-color .2s;
@@ -106,7 +106,7 @@
   .avatar.ghost{visibility:hidden}
   .stack{display:flex;flex-direction:column;max-width:85%;min-width:0}
   .row.me .stack{align-items:flex-end}
-  .who{margin:0 0 3px 3px;font-size:10.5px;letter-spacing:.03em;color:var(--ink-soft);font-weight:600}
+  .who{margin:0 0 3px 3px;font-size:11px;letter-spacing:.03em;color:var(--ink-soft);font-weight:600}
   .bubble{
     background:var(--surface);border:1px solid var(--line);color:var(--ink);
     border-radius:var(--r-bub) var(--r-bub) var(--r-bub) 5px;
@@ -137,7 +137,7 @@
     background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:var(--r-panel);
     animation:pop .32s both;
   }
-  .aipanel .plbl{margin:0 0 8px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:800}
+  .aipanel .plbl{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:800}
   .aipanel .pq{margin:0 0 8px;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
   .aipanel .pa{margin:0;font-size:14.5px;line-height:1.62;color:var(--ink)}
   .aipanel .pa b{font-weight:700}
@@ -150,7 +150,7 @@
   /* ---------- choices ---------- */
   .choices{margin:0 0 16px;transition:opacity .2s ease,transform .2s ease,height .26s ease,margin .26s ease;overflow:hidden}
   .choices.gone{opacity:0;transform:translateY(-4px);pointer-events:none;height:0!important;margin-bottom:0}
-  .choices .cap{margin:0 0 8px 2px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .choices .cap{margin:0 0 8px 2px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
   .choice{display:flex;flex-direction:column;gap:8px}
   .choicebtn{
     appearance:none;display:flex;align-items:center;gap:10px;width:100%;text-align:left;
@@ -168,7 +168,7 @@
   }
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{
-    appearance:none;display:inline-flex;align-items:center;gap:6px;
+    appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;
     background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);
     border-radius:999px;padding:11px 16px;font-size:14.5px;line-height:1.15;cursor:pointer;
     transition:background .14s,border-color .14s,transform .06s;
@@ -176,17 +176,23 @@
   .chip:active{transform:scale(.97);background:var(--accent-soft);border-color:var(--accent)}
   .chip.custom{border-style:dashed;color:var(--accent-ink)}
   html[data-theme="magazine"] .chip{border-radius:999px}
-  .writebox{display:flex;gap:8px;margin:10px 0 0;width:100%;max-width:330px;animation:pop .24s both}
+  .writebox{display:block;margin:10px 0 0;width:100%;max-width:340px;animation:pop .24s both}
+  .writebox .wbrow{display:flex;gap:8px}
   .writebox input{
-    flex:1 1 auto;min-width:0;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);
+    flex:1 1 auto;min-width:0;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);
     border-radius:12px;padding:11px 13px;font:inherit;font-size:16px;
   }
   .writebox input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  .writebox button{flex:0 0 auto;background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;padding:0 16px;font-size:14.5px;font-weight:700;cursor:pointer}
+  .writebox button{flex:0 0 auto;min-height:44px;background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;padding:0 16px;font-size:14.5px;font-weight:700;cursor:pointer}
+  .wcount{margin:6px 2px 0;font-size:12px;line-height:1.4;color:var(--ink-soft);text-align:right}
+  .wcount.full{color:var(--accent-2)}
+  .whint{margin:4px 2px 0;font-size:12.5px;line-height:1.5;color:var(--accent-2)}
+  .whint[hidden]{display:none}
+  html[data-theme="detective"] .wcount.full,html[data-theme="detective"] .whint{color:#fbbf24}
 
   /* ---------- draft preview ---------- */
   .preview{margin:0 0 14px 36px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--surface);animation:pop .32s both}
-  .preview .plbl{margin:0 0 8px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:800}
+  .preview .plbl{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:800}
   .preview .pq{margin:0 0 9px;font-size:13.5px;line-height:1.6;color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--line-strong)}
   .preview .pm{margin:0;font-size:14.5px;line-height:1.62}
   .preview .pm mark{background:linear-gradient(transparent 58%,var(--accent-soft) 58%);color:inherit;padding:0 2px;font-weight:700}
@@ -204,13 +210,13 @@
   .card::after{
     content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);
   }
-  .card-top{display:flex;justify-content:space-between;gap:10px;margin:2px 0 18px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
-  .card .label{margin:0 0 11px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink);font-weight:800}
+  .card-top{display:flex;justify-content:space-between;gap:10px;margin:2px 0 18px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .card .label{margin:0 0 11px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:800}
   .card h2{margin:0 0 18px;font-family:var(--head);font-size:clamp(18.5px,4.9vw,22px);line-height:1.5;font-weight:800;letter-spacing:-.035em;word-break:keep-all}
   .card h2 b{font-weight:800;color:var(--accent-ink);background:linear-gradient(transparent 60%,var(--accent-soft) 60%);padding:0 2px}
   html[data-theme="magazine"] .card h2{font-weight:600;letter-spacing:-.02em}
   .field{padding:13px 0;border-top:1px solid var(--line)}
-  .field .k{margin:0 0 5px;font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);font-weight:700}
+  .field .k{margin:0 0 5px;font-size:11.5px;letter-spacing:.05em;color:var(--ink-soft);font-weight:700}
   .field .v{margin:0;font-size:15px;line-height:1.6;word-break:keep-all}
   .field .v.q{color:var(--accent-ink);font-weight:700}
   .recap{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;list-style:none}
@@ -233,11 +239,16 @@
 
   .cardacts{display:flex;gap:8px;margin:12px 0 0}
   .cardacts button{
-    appearance:none;flex:1 1 0;padding:13px 10px;background:transparent;border:1px solid var(--line);
+    appearance:none;flex:1 1 0;min-height:44px;padding:13px 10px;background:transparent;border:1px solid var(--line);
     border-radius:var(--r-choice);color:var(--ink-soft);font-size:13px;font-weight:600;cursor:pointer;
   }
   .cardacts button.nextbtn{border-color:var(--accent);color:var(--accent-ink);font-weight:800}
   .cardacts button:active{background:var(--surface-2)}
+
+  .hook{margin:18px 0 0;padding:15px 16px 14px;border:1px solid var(--line-strong);border-radius:var(--r-panel);background:var(--surface-2)}
+  .hook .hk{margin:0 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:800}
+  .hook .ht{margin:0;font-size:14.5px;line-height:1.62;font-weight:700;word-break:keep-all}
+  .hook .hd{margin:6px 0 0;font-size:12.5px;line-height:1.62;color:var(--ink-soft);word-break:keep-all}
 
   footer{margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:11px;line-height:1.85;color:var(--ink-soft)}
   footer p{margin:0}
@@ -285,7 +296,7 @@
 
   <footer>
     <p>수오 AI 교육연구소 · 1기 비공개 테스트 자료</p>
-    <p>고른 답과 대화는 이 기기 안에서만 처리되고 어디에도 저장되지 않습니다.</p>
+    <p>고른 답은 이 기기(브라우저) 안에만 저장되고, 어디로도 보내지 않아요.</p>
   </footer>
 </div>
 
@@ -311,6 +322,64 @@
   var lastWho = null;
   var state = {};
   var curDay = 1;
+
+  /* ---------------- progress store (this device only) ---------------- */
+  var STORE_KEY = "suoai-progress-v1";
+  var memProgress = null;
+
+  function readProgress() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      var o = raw ? JSON.parse(raw) : {};
+      if (o && typeof o === "object") return o;
+      return {};
+    } catch (e) {
+      return memProgress || {};
+    }
+  }
+  function writeProgress(o) {
+    memProgress = o;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function savePick(day, slot, item) {
+    var p = readProgress();
+    if (!p[day] || typeof p[day] !== "object") p[day] = {};
+    p[day][slot] = { key: item.key, label: item.label, custom: !!item.custom };
+    writeProgress(p);
+  }
+  function markDone(day) {
+    var p = readProgress();
+    if (!p[day] || typeof p[day] !== "object") p[day] = {};
+    p[day].done = true;
+    writeProgress(p);
+  }
+  function clearDay(day) {
+    var p = readProgress();
+    delete p[day];
+    writeProgress(p);
+  }
+  function recDone(r) { return !!(r && r.done === true); }
+  function allThreeDone() {
+    var p = readProgress();
+    return recDone(p[1]) && recDone(p[2]) && recDone(p[3]);
+  }
+  function threeDayRecap(curCritLabel) {
+    var p = readProgress();
+    var d1 = p[1], d2 = p[2];
+    var lines = [];
+    if (recDone(d1) && d1.a && d1.c) {
+      lines.push(["1일차 · 추천 뒤집기", "‘" + d1.a.label + "’ 하고, AI한테 ‘" + d1.c.label + "’라고 물었다."]);
+    } else {
+      lines.push(["1일차 · 추천 뒤집기", "아직 미진행 (1일차도 해보세요)."]);
+    }
+    if (recDone(d2) && d2.a && d2.b && d2.c) {
+      lines.push(["2일차 · 초안 부리기", "‘" + d2.a.label + "’ 고르고, ‘" + d2.b.label + "’ 한 줄을 끼워 넣었다."]);
+    } else {
+      lines.push(["2일차 · 초안 부리기", "아직 미진행 (2일차도 해보세요)."]);
+    }
+    lines.push(["3일차 · 결정권", "‘상황에 맞게’ 대신 내 기준 ‘" + curCritLabel + "’ 하나를 정했다."]);
+    return lines;
+  }
 
   /* ---------------- utils ---------------- */
   function esc(s) {
@@ -462,16 +531,33 @@
             btn.disabled = true;
             var box = document.createElement("div");
             box.className = "writebox";
-            box.innerHTML = '<input type="text" maxlength="12" autocomplete="off" placeholder="한 단어로" aria-label="직접 쓴 한 단어">' +
-              '<button type="button">확인</button>';
+            box.innerHTML = '<div class="wbrow"><input type="text" maxlength="24" autocomplete="off" placeholder="한 단어로" aria-label="직접 쓴 한 단어">' +
+              '<button type="button">확인</button></div>' +
+              '<p class="wcount" aria-live="polite">0/24자</p>' +
+              '<p class="whint" hidden>한 단어로 적어 줘.</p>';
             inner.appendChild(box);
             var input = box.querySelector("input");
             var ok = box.querySelector("button");
+            var cnt = box.querySelector(".wcount");
+            var hint = box.querySelector(".whint");
+            function syncCount() {
+              var len = input.value.length;
+              cnt.textContent = len + "/24자" + (len >= 24 ? " · 24자까지 쓸 수 있어" : "");
+              cnt.classList.toggle("full", len >= 24);
+            }
+            input.addEventListener("input", function () {
+              hint.hidden = true;
+              syncCount();
+            });
             scrollDown();
             try { input.focus(); } catch (e) {}
             function submit() {
               var v = input.value.trim().replace(/\s+/g, " ");
-              if (!v) { try { input.focus(); } catch (e) {} return; }
+              if (!v) {
+                hint.hidden = false;
+                try { input.focus(); } catch (e) {}
+                return;
+              }
               box.remove();
               done({ key: "custom", label: v, custom: true });
             }
@@ -563,16 +649,37 @@
       nb.type = "button";
       nb.className = "nextbtn";
       nb.textContent = spec.next.label;
-      nb.addEventListener("click", function () { gotoDay(spec.next.day); });
+      nb.addEventListener("click", function () { gotoDay(spec.next.day, false, { push: true }); });
       acts.appendChild(nb);
     }
     var ag = document.createElement("button");
     ag.type = "button";
     ag.className = "again";
     ag.textContent = "이 날 다시 하기";
-    ag.addEventListener("click", function () { runDay(curDay); });
+    var armed = false;
+    var armTimer = null;
+    ag.addEventListener("click", function () {
+      if (!armed) {
+        armed = true;
+        ag.textContent = "또 누르면 처음부터";
+        armTimer = setTimeout(function () { armed = false; ag.textContent = "이 날 다시 하기"; }, 4000);
+        return;
+      }
+      clearTimeout(armTimer);
+      clearDay(curDay);
+      runDay(curDay);
+    });
     acts.appendChild(ag);
     card.appendChild(acts);
+
+    if (spec.hook) {
+      var hk = document.createElement("div");
+      hk.className = "hook";
+      hk.innerHTML = '<p class="hk">' + esc(spec.hook.k) + '</p>' +
+        '<p class="ht">' + fmt(spec.hook.t) + '</p>' +
+        (spec.hook.d ? '<p class="hd">' + fmt(spec.hook.d) + '</p>' : '');
+      card.appendChild(hk);
+    }
 
     logEl.appendChild(card);
     setBar(1);
@@ -654,7 +761,7 @@
     await api.say("여기서 뭐라고 보낼래?");
 
     api.step(0.28);
-    var a = await api.ask(D1A, "rows");
+    var a = await api.ask(D1A, "rows", "a");
     state.a = a;
     api.me(a.label);
     await api.say(D1R[a.key][0]);
@@ -674,7 +781,7 @@
     await api.say("뭐라고 물을래?");
 
     api.step(0.72);
-    var c = await api.ask(D1C, "rows");
+    var c = await api.ask(D1C, "rows", "c");
     state.c = c;
     api.me(c.label);
 
@@ -777,7 +884,7 @@
     await api.say("그대로 낼래, 손볼래?");
 
     api.step(0.28);
-    var a = await api.ask(D2A, "rows");
+    var a = await api.ask(D2A, "rows", "a");
     state.a = a;
     api.me(a.label);
     await api.say(D2R[a.key][0]);
@@ -786,7 +893,7 @@
     api.step(0.48);
     await api.say("어느 쪽이든 한 줄은 채워야 해.");
     await api.say("AI가 절대 못 쓰는 장면 하나 골라봐.");
-    var b = await api.ask(D2B, "chips");
+    var b = await api.ask(D2B, "chips", "b");
     state.b = b;
     api.me(b.label);
     await api.say("오, 이거 좋다.");
@@ -799,7 +906,7 @@
 
     api.step(0.72);
     await api.say("마지막 하나. AI한테 내 말투를 입히는 질문.");
-    var c = await api.ask(D2C, "rows");
+    var c = await api.ask(D2C, "rows", "c");
     state.c = c;
     api.me(c.label);
     var r = D2RESULT[c.key];
@@ -851,8 +958,7 @@
   var D3CRIT = {
     time: { data: "A는 주 4시간, B는 주 2시간", win: "B" },
     money: { data: "A는 월 12만 원 지출, B는 월 4만 원 지출", win: "B" },
-    stress: { data: "A는 대면 3회, B는 야간 5회", win: "A" },
-    custom: { data: "A는 3점, B는 5점", win: "B" }
+    stress: { data: "A는 대면 3회, B는 야간 5회", win: "A" }
   };
   var D3B = [
     { key: "one", label: "그것만으로 A랑 B를 비교해 줘" },
@@ -871,11 +977,35 @@
     stress: "은근한데 아무도 안 세는 기준",
     custom: "내가 직접 쓴 기준"
   };
+  var D3_TAG_FULL = "3일 완주";
+  var D3_LABEL_FULL = D3_TAG_FULL + " · 오늘 내 기준";
+  var D3_LABEL_PART = "오늘 내 기준";
+
+  function d3CustomCrit(label) {
+    var h = 0;
+    for (var i = 0; i < label.length; i++) h = (h * 31 + label.charCodeAt(i)) >>> 0;
+    var scA = 1 + (h % 3);
+    var scB = 1 + ((h >>> 5) % 4);
+    if (scB === scA) scB = scA >= 4 ? 3 : scA + 1;
+    return {
+      custom: true,
+      label: label,
+      data: "A는 " + scA + "칸, B는 " + scB + "칸",
+      win: scB > scA ? "B" : "A"
+    };
+  }
 
   function d3Answer(bKey, crit) {
-    var c = D3CRIT[crit.key] || D3CRIT.custom;
+    if (crit.key === "custom") {
+      var cc = d3CustomCrit(crit.label);
+      var lose = cc.win === "B" ? "A" : "B";
+      if (bKey === "one") return "‘" + crit.label + "’ 기준으로 다시 셌습니다. " + cc.data + ". 이 기준이면 " + cc.win + "입니다.";
+      if (bKey === "strip") return "다른 항목은 다 빼고 ‘" + crit.label + "’ 하나만 남겼습니다. " + cc.data + ". 남는 결론은 " + cc.win + "입니다.";
+      return lose + "가 이 기준에서 손해입니다. ‘" + crit.label + "’ 칸 수가 " + cc.data + "이니까요.";
+    }
+    var c = D3CRIT[crit.key] || D3CRIT.time;
     if (bKey === "one") return "기준 하나로 다시 계산했습니다. " + c.data + ". 이 기준이면 " + c.win + "입니다.";
-    if (bKey === "strip") return "비교 항목을 7개에서 1개로 줄였습니다. " + c.data + ". 남는 결론은 " + c.win + "입니다.";
+    if (bKey === "strip") return "다른 항목은 다 빼고 이 기준 하나만 남겼습니다. " + c.data + ". 남는 결론은 " + c.win + "입니다.";
     return (c.win === "B" ? "A" : "B") + "는 이 기준에서 손해입니다. " + c.data + ".";
   }
 
@@ -892,55 +1022,71 @@
     await api.say("그래서 딱 하나만 정하자. 네 기준.");
 
     api.step(0.3);
-    var a = await api.ask(D3A, "chips");
+    var a = await api.ask(D3A, "chips", "a");
     state.a = a;
     api.me(a.label);
-    await api.say(D3LINE[a.key] || D3LINE.custom);
+    await api.say(a.key === "custom" ? "‘" + a.label + "’ 그거, 좋은 기준이야." : D3LINE[a.key]);
     await api.say("이걸로 다시 시켜 보자.");
 
     api.step(0.55);
     await api.say("AI한테 어떻게 말할래?");
-    var b = await api.ask(D3B, "rows");
+    var b = await api.ask(D3B, "rows", "b");
     state.b = b;
     var said = "내 기준은 ‘" + a.label + "’. " + b.label;
     api.me(said);
 
     var ans = d3Answer(b.key, a);
-    api.ai({ a: ans });
+    var aiObj = { a: ans };
+    if (a.key === "custom") aiObj.fine = "※ 칸 수는 ‘" + a.label + "’를 떠올리게 하는 장면을 A·B에 각각 세어 본 값이야.";
+    api.ai(aiObj);
     await api.say("봐. ‘상황에 맞게’가 숫자로 바뀌었어.");
     await api.say("AI는 답을 갖고 있었어. 기준을 안 줘서 안 꺼낸 거야.");
-    await api.say("3일 다 했어. 정리해 줄게.");
+
+    api.done();
+    var full = allThreeDone();
+    await api.say(full ? "3일 다 했어. 정리해 줄게." : "오늘 것도 정리해 줄게.");
+
+    var recap = threeDayRecap(a.label);
+    var pp = readProgress();
+    var nextSpec;
+    if (full) {
+      nextSpec = { label: "1일차부터 다시", day: 1 };
+    } else {
+      var miss = !recDone(pp[1]) ? 1 : (!recDone(pp[2]) ? 2 : 1);
+      nextSpec = { label: miss + "일차 하러 가기 →", day: miss };
+    }
 
     api.card({
       tag: "DAY 3",
-      label: "3일 완주 · 오늘 내 기준",
+      label: full ? D3_LABEL_FULL : D3_LABEL_PART,
       head: "‘상황에 맞게’ 대신 **‘내 기준: " + a.label + "’**" + ptc(a.label, "을", "를") + " 먼저 정한 사람.",
       fields: [
         { k: "오늘 내가 세운 기준", v: "‘" + a.label + "’ — " + (D3CARD[a.key] || D3CARD.custom), q: true },
         { k: "AI한테 다시 시킨 말", v: "“" + said + "”" },
         { k: "AI가 돌려준 답", v: ans }
       ],
-      recap: [
-        ["추천 뒤집기", "후기 90%보다 망한 10%를 먼저 물었다"],
-        ["초안 부리기", "AI 초안에 내 경험 한 줄을 끼워 넣었다"],
-        ["결정권", "‘상황에 맞게’ 대신 내 기준 하나를 정했다"]
-      ],
-      copyLabel: "3일 요약 복사해서 보내기",
+      recap: recap,
+      recapTitle: full ? D3_TAG_FULL + " 되짚기" : "지금까지 되짚기",
+      copyLabel: full ? D3_TAG_FULL + " 요약 복사해서 보내기" : "오늘 요약 복사해서 보내기",
       copyText: function () {
-        return [
-          "[수오 AI · 3일차 · 결정권 · 3일 완주]",
+        var out = [
+          "[수오 AI · 3일차 · 결정권" + (full ? " · " + D3_TAG_FULL : "") + "]",
           "",
           "오늘 내 기준 → " + a.label,
           "AI한테 다시 시킨 말 → " + said,
           "AI가 돌려준 답 → " + ans,
           "",
-          "3일 완주 요약",
-          "1일차 · 후기 90%보다 망한 10%를 먼저 물었다.",
-          "2일차 · AI 초안에 내 경험 한 줄을 끼워 넣었다.",
-          "3일차 · ‘상황에 맞게’ 대신 내 기준 하나를 정했다."
-        ].join("\n");
+          full ? D3_TAG_FULL + " 요약" : "3일 요약"
+        ];
+        recap.forEach(function (r) { out.push(r[0] + " · " + r[1]); });
+        return out.join("\n");
       },
-      next: { label: "1일차부터 다시", day: 1 }
+      next: nextSpec,
+      hook: {
+        k: "다음 이야기 · 4일차 예고",
+        t: "3일 체험이 끝나면, 내가 고른 선택들을 모은 **1장 요약 리포트**가 도착해요.",
+        d: "1일차부터 3일차까지 실제로 고른 답과 직접 쓴 기준이 그대로 담겨요. 4일차에는 오늘 정한 기준을 한 번 더 써 보는 연습이 이어져요."
+      }
     });
   }
 
@@ -959,24 +1105,45 @@
     logEl.innerHTML = "";
     setBar(0.06);
 
+    var saved = readProgress()[n];
+    var restoring = !!(saved && typeof saved === "object" && (saved.a || saved.b || saved.c || saved.done));
+
     function alive() { if (my !== runToken) throw new Error("stale"); }
 
     var api = {
       step: function (p) { alive(); setBar(p); },
-      say: async function (txt) { alive(); await aiSay(txt); alive(); },
+      say: async function (txt) {
+        alive();
+        if (restoring) { bubble("ai", txt); return; }
+        await aiSay(txt); alive();
+      },
       me: function (txt) { alive(); bubble("me", txt); },
       friend: function (txt) { alive(); bubble("friend", txt); },
       ai: function (o) { alive(); panel(o); },
-      ask: async function (items, layout) { alive(); var r = await ask(items, layout); alive(); return r; },
+      ask: async function (items, layout, slot) {
+        alive();
+        var rec = (readProgress()[n] || {})[slot];
+        if (rec && rec.label) {
+          alive();
+          return { key: rec.key, label: rec.label, custom: !!rec.custom };
+        }
+        restoring = false;
+        var r = await ask(items, layout);
+        alive();
+        savePick(n, slot, r);
+        return r;
+      },
+      done: function () { alive(); markDone(n); },
       card: function (spec) {
         alive();
+        markDone(n);
         var text = spec.copyText();
         var s = {
           tag: spec.tag, label: spec.label, head: spec.head, fields: spec.fields,
-          copyLabel: spec.copyLabel, next: spec.next, copy: function () { return text; }
+          copyLabel: spec.copyLabel, next: spec.next, hook: spec.hook, copy: function () { return text; }
         };
         if (spec.recap) {
-          s.fields = spec.fields.concat([{ k: "대화 되짚기", list: spec.recap.map(function (p) { return p[0] + " · **" + p[1] + "**"; }) }]);
+          s.fields = spec.fields.concat([{ k: spec.recapTitle || "대화 되짚기", list: spec.recap.map(function (p) { return p[0] + " · **" + p[1] + "**"; }) }]);
         }
         renderCard(s);
       }
@@ -989,13 +1156,20 @@
     }
   }
 
-  function gotoDay(n, initial) {
+  function gotoDay(n, initial, opt) {
     n = Number(n) || 1;
     if (n < 1) n = 1;
     if (n > 3) n = 3;
+    opt = opt || {};
     curDay = n;
 
-    try { history.replaceState({ day: n }, "", location.pathname + "?day=" + n); } catch (e) {}
+    if (!opt.pop) {
+      try {
+        var url = location.pathname + "?day=" + n;
+        if (opt.push) history.pushState({ day: n }, "", url);
+        else history.replaceState({ day: n }, "", url);
+      } catch (e) {}
+    }
 
     dayLinks.forEach(function (a) {
       var on = Number(a.getAttribute("data-day")) === n;
@@ -1010,7 +1184,7 @@
     document.title = "수오 AI · " + n + "일차 생각 티키타카";
 
     runDay(n);
-    if (!initial) {
+    if (!initial || opt.pop) {
       try { window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); } catch (e) {}
     }
   }
@@ -1018,8 +1192,19 @@
   dayLinks.forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      gotoDay(a.getAttribute("data-day"));
+      var target = Number(a.getAttribute("data-day"));
+      if (target === curDay) {
+        try { window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); } catch (e2) {}
+        return;
+      }
+      gotoDay(target, false, { push: true });
     });
+  });
+
+  window.addEventListener("popstate", function (e) {
+    var mm = /[?&]day=(\d)/.exec(location.search);
+    var n = (e.state && e.state.day) || (mm ? mm[1] : 1);
+    gotoDay(n, true, { pop: true });
   });
 
   /* ---------------- theme ---------------- */
