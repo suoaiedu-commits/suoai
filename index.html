@@ -64,6 +64,7 @@
     display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;
     letter-spacing:0;transform:translateY(-1px);
   }
+  .avatar.ghost{visibility:hidden}
   .stack{display:flex;flex-direction:column;max-width:84%;min-width:0}
   .row.me .stack{align-items:flex-end}
   .who{margin:0 0 3px 3px;font-size:11px;letter-spacing:.02em;color:var(--ink-soft);font-weight:500}
@@ -217,10 +218,9 @@
 
   function scrollDown() {
     requestAnimationFrame(function () {
-      var last = log.lastElementChild;
-      if (!last) return;
-      try { last.scrollIntoView({ block: "end", behavior: RM ? "auto" : "smooth" }); }
-      catch (e) { window.scrollTo(0, document.body.scrollHeight); }
+      var y = document.documentElement.scrollHeight;
+      try { window.scrollTo({ top: y, behavior: RM ? "auto" : "smooth" }); }
+      catch (e) { window.scrollTo(0, y); }
     });
   }
 
@@ -232,7 +232,7 @@
 
     if (who !== "me") {
       var av = document.createElement("span");
-      av.className = "avatar";
+      av.className = "avatar" + (lastWho === "ai" ? " ghost" : "");
       av.setAttribute("aria-hidden", "true");
       av.textContent = "修";
       row.appendChild(av);
@@ -264,7 +264,7 @@
   async function aiSay(text, typingMs) {
     var row = document.createElement("div");
     row.className = "row ai";
-    row.innerHTML = '<span class="avatar" aria-hidden="true">修</span>' +
+    row.innerHTML = '<span class="avatar' + (lastWho === "ai" ? " ghost" : "") + '" aria-hidden="true">修</span>' +
       '<div class="stack"><div class="bubble typing"><span class="dots"><i></i><i></i><i></i></span></div></div>';
     log.appendChild(row);
     scrollDown();
@@ -409,10 +409,10 @@
     who: "이 조언을 따르면 누가 제일 이득을 보고 누가 손해를 봐? 그걸 먼저 알려줄래?"
   };
 
-  var S1SHORT = {
-    go: "AI가 이득이라니까 일단 해보기",
-    blame: "손해 볼 때 책임이 누구에게 있는지",
-    loyal: "친구 의리로 같이 하기"
+  var S1TAIL = {
+    go: "그래서 나는 ‘일단 해보자’보다, 이걸 하고 나면 나한테 뭐가 남는지를 먼저 본다.",
+    blame: "그래서 나는 ‘책임이 누구한테 있는지’를 먼저 보고, 그다음에 나한테 뭐가 남는지까지 본다.",
+    loyal: "그래서 나는 ‘같이 하자’는 말보다, 이걸 하고 나면 나한테 뭐가 남는지를 먼저 본다."
   };
 
   var state = { s1: null, s2: null, s3: null };
@@ -447,7 +447,7 @@
       card.appendChild(f);
     }
 
-    field("판단의 기준", "‘" + state.s2.label + "’ — 그래서 나는 " + S1SHORT[state.s1.key] + "보다, 그 다음에 뭐가 남는지를 먼저 본다.");
+    field("판단의 기준", "‘" + state.s2.label + "’ — " + S1TAIL[state.s1.key]);
     field("내일 AI한테 바로 써먹는 한 줄", "“" + NEXTQ[state.s3.key] + "”", true);
 
     var recapWrap = document.createElement("div");
