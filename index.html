@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232e5c4f'/%3E%3Cpath d='M22 41c0-9 5.5-17 13-17 5.5 0 9 3.5 9 8.5 0 6-5 8.5-11 8.5h-3.5' fill='none' stroke='%23fffdf8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='45' r='4' fill='%23fffdf8'/%3E%3C/svg%3E">
-<title>수오 AI · 3일 생각 티키타카 (1기 비공개 테스트)</title>
-<meta name="description" content="3일 동안 AI랑 대화하며 내가 뭘 묻고 뭘 고를지 연습해요. 정답 맞히는 설문이 아니에요. 수오 AI 교육연구소 1기 비공개 테스트.">
+<title>수오 AI · 3일 눈치 테스트 (1기 비공개 테스트)</title>
+<meta name="description" content="AI가 뻔뻔하게 거짓말할 때 3초 만에 잡아내는 3일 눈치 테스트. 학년을 고르면 그 학년 말로 시작하고, 정답을 맞히는 시험이 아니에요. 수오 AI 교육연구소 1기 비공개 테스트.">
 <meta name="theme-color" content="#fdf8f3">
 <style>
   *,*::before,*::after{box-sizing:border-box}
@@ -264,6 +264,86 @@
     .dots i{animation:none;opacity:.5}
     .gauge i{transition:none}
   }
+
+  /* ---------- grade picker (첫 화면 · 자판 0%) ---------- */
+  .picker{margin:26px 0 8px}
+  .picker .kicker{margin-bottom:10px}
+  .picker h1{font-size:clamp(22px,5.8vw,29px)}
+  .picker .sub{margin-top:2px}
+  .grades{display:flex;flex-direction:column;gap:10px;margin:20px 0 0}
+  .gradebtn{
+    appearance:none;display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+    padding:17px 16px;min-height:74px;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line-strong);border-radius:var(--r-card);cursor:pointer;
+    transition:background .14s,border-color .14s,transform .06s;
+  }
+  .gradebtn:active{transform:scale(.995);background:var(--accent-soft)}
+  @media (hover:hover){.gradebtn:hover{border-color:var(--accent);background:var(--surface-2)}}
+  .gradebtn .ge{flex:0 0 auto;font-size:27px;line-height:1}
+  .gradebtn .gt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .gradebtn .gt b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .gradebtn .gt i{font-style:normal;font-size:12.5px;color:var(--ink-soft);letter-spacing:-.01em}
+  .gradebtn .garw{flex:0 0 auto;color:var(--ink-soft);font-size:14px}
+  .picksave{margin:14px 0 0;font-size:12px;line-height:1.6;color:var(--ink-soft)}
+
+  /* ---------- player head ---------- */
+  .ghead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+  .gchip{
+    display:inline-flex;align-items:center;gap:7px;padding:7px 12px;min-height:36px;
+    background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;
+    font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+  }
+  .gchange{
+    appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+    border-radius:999px;padding:8px 13px;min-height:36px;font-size:12.5px;font-weight:700;cursor:pointer;
+  }
+  .gchange:active{background:var(--surface-2)}
+  [hidden]{display:none!important}
+
+  /* ---------- track-tuned reading size ---------- */
+  body[data-track="k"] .bubble{font-size:17.5px;line-height:1.62}
+  body[data-track="k"] .choicebtn{font-size:16.5px}
+  body[data-track="k"] .card h2{font-size:clamp(20px,5.2vw,24px)}
+  body[data-track="e1"] .bubble{font-size:16.5px}
+  body[data-track="e1"] .choicebtn{font-size:15.5px}
+
+  /* ---------- intro (학년 고른 직후 · 3초 안내) ---------- */
+  .intro{margin:18px 0 10px}
+  .intro h1{font-size:clamp(22px,5.8vw,29px)}
+  .ilines{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .iline{
+    display:flex;gap:12px;align-items:flex-start;padding:15px 16px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  }
+  .iline .ino{flex:0 0 auto;font-size:22px;line-height:1.35}
+  .iline .itx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .iline .itx b{font-size:11px;letter-spacing:.13em;font-weight:800;color:var(--accent-ink);text-transform:uppercase}
+  .iline .itx span{font-size:15.5px;line-height:1.58;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
+  body[data-track="k"] .iline .itx span{font-size:17px;line-height:1.6}
+  body[data-track="e1"] .iline .itx span{font-size:16px}
+  .startbtn{
+    appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    margin:20px 0 0;padding:18px 18px;min-height:60px;
+    background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--r-choice);
+    font-size:16.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+  }
+  .startbtn:active{opacity:.9}
+  .ifoot{margin:12px 0 0;text-align:center;font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  .ichange{
+    appearance:none;display:block;margin:18px auto 0;padding:10px 14px;min-height:44px;
+    background:transparent;border:0;color:var(--ink-soft);font-size:12.5px;font-weight:700;cursor:pointer;
+  }
+  .ichange:active{color:var(--accent-ink)}
+
+  /* ---------- 3일 완주 유형(팩폭 카드) ---------- */
+  .persona{
+    margin:0 0 6px;padding:16px 16px 15px;border-radius:var(--r-panel);
+    background:var(--accent-soft);border:1px solid var(--line-strong);
+  }
+  .persona .plbl{margin:0 0 7px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-ink);font-weight:800}
+  .persona .pname{margin:0;font-size:19px;line-height:1.42;font-weight:800;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
+  .persona .pemoji{margin-right:7px}
+  .persona .pline{margin:7px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-soft);word-break:keep-all}
 </style>
 </head>
 <body>
@@ -280,19 +360,37 @@
     </div>
   </div>
 
-  <nav class="days" aria-label="일차 선택">
-    <a href="?day=1" data-day="1" aria-current="page">1일차 · 추천</a>
-    <a href="?day=2" data-day="2">2일차 · 초안</a>
-    <a href="?day=3" data-day="3">3일차 · 결정</a>
-  </nav>
+  <section class="picker" id="picker" hidden>
+    <p class="kicker">3일 · 눈치 테스트</p>
+    <h1>AI가 거짓말할 때 잡아내는 3일</h1>
+    <p class="sub">학년을 고르면 그 학년 말로 시작해요. 하루 1~3분이면 돼요.</p>
+    <div class="grades" id="gradeBtns"></div>
+    <p class="picksave">정답 맞히는 시험이 아니에요. 고른 학년은 이 기기에만 저장돼요.</p>
+  </section>
 
-  <header>
-    <p class="kicker" id="kicker">DAY 1 · 추천 따져 보기</p>
-    <h1 id="title">친구가 보낸 ‘완전 꿀’ 링크</h1>
-    <p class="sub" id="sub">3분 · 링크 하나로 시작하는 대화</p>
-  </header>
+  <section class="intro" id="intro" hidden>
+    <p class="kicker" id="introKicker"></p>
+    <h1 id="introTitle"></h1>
+    <p class="sub" id="introWho"></p>
+    <ol class="ilines" id="introLines"></ol>
+    <button type="button" class="startbtn" id="introStart"></button>
+    <p class="ifoot" id="introFoot"></p>
+    <button type="button" class="ichange" id="introBack">← 학년 다시 고르기</button>
+  </section>
 
-  <main class="log" id="log" aria-live="polite" aria-label="수오와의 대화"></main>
+  <section id="player" hidden>
+    <div class="ghead">
+      <span class="gchip" id="gradeChip"></span>
+      <button type="button" class="gchange" id="gradeChange">학년 바꾸기</button>
+    </div>
+    <nav class="days" id="dayNav" aria-label="일차 선택"></nav>
+    <header>
+      <p class="kicker" id="kicker"></p>
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+    </header>
+    <main class="log" id="log" aria-live="polite" aria-label="수오와의 대화"></main>
+  </section>
 
   <footer>
     <p>© 2026 수오 AI 교육연구소 · 1기 비공개 테스트 자료</p>
@@ -302,6 +400,7 @@
 
 <noscript><p style="padding:0 18px;font-size:14px">이 페이지는 대화형이라 자바스크립트가 필요합니다.</p></noscript>
 
+<script type="application/json" id="track-data">{"version":"v2.4-tone-emoji-20261217","note":"v2.4 · 옛날 말투 0건(청유 -자/-ㄹ까·여기서 한 번 더·한 발자국 전수 제거) · 이모지·ㅋㅋ 2~3말풍선에 1개(핵심 문장 제외) · 12일 목표 달성 확인 마무리","tracks":{"k":{"id":"k","emoji":"🧸","name":"유치원","btnTitle":"유치원 (5~7세)","btnSub":"보호자와 함께 · 1~2분","sub":"1~2분 · 톡톡 두세 번","maxLen":12,"writeMax":12,"copyLabel":"복사해서 보내기","dayNav":["1일차 · 유튜브","2일차 · 내 얘기","3일차 · 고르기"],"dayNames":["유튜브 이야기","내 이야기","간식 고르기"],"d2line":{"normal":"**{b}**{b~이가} 당근을 먹었어. 깜짝이야.","custom":"**{b}**{b~이가} 당근을 먹었어. 깜짝이야."},"crit3":{"data":{"sweet":{"pick":"아이스크림","why":"달콤하니까요!","win":"아이스크림"},"crispy":{"pick":"과자","why":"바삭하니까요!","win":"과자"},"cold":{"pick":"아이스크림","why":"시원하니까요!","win":"아이스크림"},"custom":{"pick":"네가 고른 간식","why":"네가 좋아한다니까요!","win":"네가 고른 간식"}},"customData":"A는 {n1}개, B는 {n2}개","tpl":{"one":"그럼 {win}!","why":"{why}","more":"{pick} 말고도 많아요."}},"recap":{"d1ok":"1일차 ‘{d1a}’","d1miss":"1일차 아직 안 함","d2ok":"2일차 ‘{d2b}’","d2miss":"2일차 아직 안 함","d3":"3일차 ‘{a}’"},"days":{"1":{"kicker":"DAY 1 · 유튜브 이야기","title":"‘이거 먹으면 키 커’","sub":"1~2분 · 톡톡 두세 번","steps":[{"type":"say","text":"유튜브에서 봤어."},{"type":"say","text":"이거 먹으면 키 큰대."},{"type":"say","text":"진짜일까? 🤔"},{"type":"ai","a":"이거 먹으면 키 커요!"},{"type":"say","text":"그럼 다들 기린 되겠네 ㅎㅎ"},{"type":"say","text":"기린은 원래 큰데 🦒"},{"type":"say","text":"같이 물어봐!"},{"type":"ask","slot":"a","layout":"rows","cap":"하나만 톡","items":[{"key":"yes","label":"그런가 봐"},{"key":"no","label":"안 믿어"},{"key":"mom","label":"누구한테 물어볼래"}],"then":{"yes":[{"type":"say","text":"그럴 수도 있지."},{"type":"say","text":"하나만 더!"}],"no":[{"type":"say","text":"오, 촉 좋은데?"},{"type":"say","text":"기린도 안 믿겠다."}],"mom":[{"type":"say","text":"물어보는 거 좋아."},{"type":"say","text":"같이 한 개 더!"}]}},{"type":"say","text":"영상에 더 써 있어."},{"type":"ai","a":"백 명이 좋대요!","q":"몇 명이 좋대?","fine":"안 좋다는 사람도 있어."},{"type":"say","text":"백 명? 우리 반보다 많네."},{"type":"say","text":"근데 누가 좋댔는지는 없네."},{"type":"say","text":"AI한테 뭐라고 할래?"},{"type":"ask","slot":"c","layout":"rows","cap":"하나만 톡","items":[{"key":"bad","label":"안 좋은 사람은 왜?"},{"key":"who","label":"누가 그랬어?"},{"key":"stop","label":"그만 볼래"}],"then":{"bad":[{"type":"ai","a":"그건 안 적혀 있어요.","q":"안 좋은 사람은 왜?","fine":"안 적힌 건 모르는 거예요."},{"type":"say","text":"안 적혀 있으면 모르지."},{"type":"say","text":"AI도 모르는 게 있네 😲"}],"who":[{"type":"ai","a":"할머니 한 분이래요!","q":"누가 그랬어?"},{"type":"say","text":"한 분이래. 백 명 아니네."},{"type":"say","text":"그 한 분만 믿은 거야?"}],"stop":[{"type":"say","text":"그럴 수도 있어."},{"type":"say","text":"오늘은 여기까지."}]}},{"type":"say","text":"오늘 건진 거, 정리해 줄게."},{"type":"say","text":"빠진 거 하나 찾았어! 👏"},{"type":"card","tag":"DAY 1","label":"오늘 건진 한 마디","head":"‘정말 그럴까?’ 또 묻기","fields":[{"k":"오늘 해낸 것","v":"빠진 걸 찾았어!"},{"k":"내가 고른 말","v":"“{a}”","q":true},{"k":"다음에 해 볼 말","v":"“정말 그럴까?”","q":true}],"copy":["[수오 AI · 1일차 · 유치원]","","오늘 해낸 것(빠진 거 찾기) → 빠진 걸 찾았어!","","① 영상 보고 고른 말 → {a}","② AI한테 물은 말 → {c}","","오늘 건진 한 마디","‘정말 그럴까?’ 하고 또 묻기"],"next":{"label":"2일차로 →","day":2}}],"goal":{"t":"hole","k":"빠진 거 찾기","say":"빠진 거 하나 찾았어! 👏","v":"빠진 걸 찾았어!"}},"2":{"kicker":"DAY 2 · 내 이야기","title":"AI가 쓴 토끼 이야기","sub":"1~2분 · 톡톡 두세 번","steps":[{"type":"say","text":"AI가 이야기를 썼어."},{"type":"say","text":"이거, 네 이야기야?"},{"type":"ai","a":"토끼가 당근을 먹었어요."},{"type":"say","text":"우리 집엔 토끼 없는데 🐰"},{"type":"say","text":"토끼가 몰래 왔나? 👀"},{"type":"say","text":"우리 집 얘기로 바꿀래?"},{"type":"ask","slot":"b","layout":"chips","cap":"하나만 톡","items":[{"key":"dog","label":"강아지"},{"key":"grandma","label":"할머니"},{"key":"toy","label":"장난감"}]},{"type":"preview","label":"바뀐 이야기","before":"토끼가 당근을 먹었어요.","after":"“{d2line}”"},{"type":"say","text":"이제 네 이야기야."},{"type":"say","text":"AI한테 뭐라고 할래?"},{"type":"ask","slot":"c","layout":"rows","cap":"하나만 톡","items":[{"key":"short","label":"짧게 해 줘"},{"key":"funny","label":"더 웃기게 해 줘"},{"key":"mine","label":"내 말대로 해 줘"}],"then":{"short":[{"type":"ai","a":"‘{b}{b~이가} 간식을 먹었어요.’","q":"짧게 해 줘"},{"type":"say","text":"짧아도 내 얘기야."}],"funny":[{"type":"ai","a":"‘{b}{b~이가} 몰래 먹었어요!’","q":"더 웃기게 해 줘"},{"type":"say","text":"몰래가 더 웃기네 ㅎㅎ"}],"mine":[{"type":"ai","a":"네 말대로 썼어요.","q":"내 말대로 해 줘"},{"type":"say","text":"이게 제일 좋아."}]}},{"type":"say","text":"AI가 못 쓴 게 하나 있어."},{"type":"say","text":"그 한 줄은 네 거야."},{"type":"say","text":"오늘 것도 정리해 줄게."},{"type":"say","text":"네 얘기 넣어서 바꿨어! 👏"},{"type":"card","tag":"DAY 2","label":"오늘 내가 넣은 한 줄","head":"내 얘기 **한 줄**","fields":[{"k":"오늘 해낸 것","v":"내 얘기 넣었어!"},{"k":"AI 이야기","v":"“토끼가 당근을 먹었어요.”"},{"k":"내가 넣은 말","v":"“{b}”","q":true}],"copy":["[수오 AI · 2일차 · 유치원]","","오늘 해낸 것(내 얘기 넣기) → 내 얘기 넣었어!","","① AI 이야기 → 토끼가 당근을 먹었어요.","② 내가 넣은 말 → {b}","","오늘 내가 넣은 한 줄","“{b}”"],"next":{"label":"3일차로 →","day":3}}],"goal":{"t":"rewrite","k":"내 얘기 넣기","say":"네 얘기 넣어서 바꿨어! 👏","v":"내 얘기 넣었어!"}},"3":{"kicker":"DAY 3 · 간식 고르기","title":"아이스크림? 과자?","sub":"1~2분 · 톡톡 두세 번","steps":[{"type":"say","text":"간식이 두 개 있어 🍦"},{"type":"say","text":"아이스크림이랑 과자."},{"type":"ai","a":"둘 다 좋아요. 골라 보세요."},{"type":"say","text":"이 답은 하나도 안 골라."},{"type":"say","text":"AI도 배고픈가 봐 ㅎㅎ"},{"type":"say","text":"둘 다 먹겠다는 거지 ㅎㅎ"},{"type":"say","text":"뭘 좋아하는지 알려줄래?"},{"type":"ask","slot":"a","layout":"chips","cap":"하나만 톡","items":[{"key":"sweet","label":"달콤한 거"},{"key":"crispy","label":"바삭한 거"},{"key":"cold","label":"시원한 거"}],"then":{"sweet":[{"type":"say","text":"달콤한 거구나."}],"crispy":[{"type":"say","text":"바삭한 거구나."}],"cold":[{"type":"say","text":"시원한 거구나."}]}},{"type":"say","text":"AI한테 알려줄래?"},{"type":"ask","slot":"b","layout":"rows","cap":"하나만 톡","items":[{"key":"one","label":"이걸로 골라 줘"},{"key":"why","label":"왜 그게 좋아?"},{"key":"more","label":"다른 간식도 보여 줘"}]},{"type":"compute","fn":"crit3"},{"type":"ai","a":"{ans}"},{"type":"say","text":"AI가 골라 줬어."},{"type":"say","text":"아까는 못 골랐는데."},{"type":"say","text":"네 말을 들으니까."},{"type":"say","text":"네 걸로 골랐어! 👏"},{"type":"card","tag":"DAY 3","label":"오늘 정한 것","labelFull":"3일 완주 · 내가 좋아하는 것","head":"내가 좋아하는 걸 먼저","fields":[{"k":"오늘 해낸 것","v":"내 걸로 골랐어!"},{"k":"내가 좋아하는 것","v":"‘{a}’","q":true},{"k":"AI한테 한 말","v":"“{b}”"}],"copyLabelFull":"3일 완주 복사해서 보내기","copy":["[수오 AI · 3일차 · 유치원]","","오늘 해낸 것(내 걸로 고르기) → 내 걸로 골랐어!","","① 내가 좋아하는 것 → {a}","② AI한테 한 말 → {b}","","3일 되짚기","{recap}","","{personaBlock}"],"nextFull":{"label":"1일차부터 다시","day":1},"hook":{"k":"3일 완주","t":"3일 다 했어. 이건 진짜 해 낸 거야.","d":"복사 눌러서 보여 줘. 보내면 한 장으로 정리해."}}],"goal":{"t":"pick","k":"내 걸로 고르기","say":"네 걸로 골랐어! 👏","v":"내 걸로 골랐어!"}}},"intro":{"kicker":"시작 전에","title":"AI가 거짓말하면 잡아!","who":"보호자와 같이 · 1~2분","lines":[{"ico":"🙈","t":"이게 뭐냐면","d":"AI도 가끔 뻥 쳐. 아무렇지 않게."},{"ico":"🎈","t":"왜 하냐면","d":"영상에 안 속아. 재밌어서 1분 훅 가."},{"ico":"👆","t":"끝나면","d":"눈치 카드가 나와. 타자 칠 일 거의 없어."}],"start":"1일차 시작 · 톡톡 두세 번","foot":"손가락으로 톡톡. 틀려도 웃기면 됨."},"persona":{"label":"3일 완주 · 네 눈치 유형","types":{"ask":{"emoji":"🔍","name":"너는 ‘왜?’ 세 번 하는 눈치왕!","line":"한 번 더 물으면 다 걸려."},"sharp":{"emoji":"🧐","name":"너는 ‘진짜?’ 하는 의심왕!","line":"좋은 말만 들으면 손이 근질."},"easy":{"emoji":"🐣","name":"너는 다 믿는 순둥이!","line":"AI가 제일 편한 손님이야."}},"rules":[{"slot":"d1c","keys":["who"],"type":"ask"},{"slot":"d1a","keys":["mom"],"type":"ask"},{"slot":"d1c","keys":["bad"],"type":"sharp"},{"slot":"d1a","keys":["no"],"type":"sharp"}],"fallback":"easy"}},"e1":{"id":"e1","emoji":"🐣","name":"초1~2","btnTitle":"초1~2","btnSub":"혼자서도 돼요 · 2~3분","sub":"2~3분 · 톡톡 두세 번","maxLen":12,"writeMax":12,"copyLabel":"복사해서 보내기","dayNav":["1일차 · 링크","2일차 · 일기","3일차 · 만화"],"dayNames":["게임 링크","일기 숙제","만화 고르기"],"d2line":{"normal":"나는 **{b}**. 진짜 신났어!","custom":"나는 **{b}**. 진짜 신났어!"},"crit3":{"data":{"funny":{"pick":"웃긴 만화","why":"웃긴 만화가 더 재밌어요","win":"A","lose":"그림 예쁜 만화"},"pic":{"pick":"그림 예쁜 만화","why":"그림 예쁜 게 더 좋아요","win":"B","lose":"웃긴 만화"},"short":{"pick":"웃긴 만화","why":"웃긴 만화가 더 짧아요","win":"A","lose":"그림 예쁜 만화"},"custom":{"pick":"네가 고른 만화","why":"네 말이 맞아요","win":"A","lose":"다른 만화"}},"customData":"A는 {n1}개, B는 {n2}개","tpl":{"one":"그럼 {pick}예요.","compare":"{why}. 그래서 {pick}예요.","lose":"{lose}는 이제 빼요."}},"recap":{"d1ok":"1일차 ‘{d1a}’","d1miss":"1일차 아직 안 함","d2ok":"2일차 ‘{d2b}’","d2miss":"2일차 아직 안 함","d3":"3일차 ‘{a}’"},"days":{"1":{"kicker":"DAY 1 · 게임 링크","title":"친구가 보낸 게임 링크","sub":"2~3분 · 톡톡 두세 번","steps":[{"type":"say","text":"친구가 링크를 보냈어."},{"type":"friend","text":"이거 진짜 재밌어 ㅋㅋ"},{"type":"say","text":"친구 말은 원래 다 재밌대."},{"type":"say","text":"눌러도 될까? 🤔"},{"type":"say","text":"AI한테 물어봤어."},{"type":"ai","a":"정말 재밌어요! 다들 좋아해요."},{"type":"say","text":"다들? 우리 반도? 🤨"},{"type":"say","text":"우리 반은 숙제도 싫어해 ㅋㅋ"},{"type":"say","text":"뭐라고 답할래?"},{"type":"ask","slot":"a","layout":"rows","cap":"하나만 톡","items":[{"key":"now","label":"바로 해 볼래"},{"key":"ask","label":"누가 재밌다고 했어?"},{"key":"later","label":"이따가 해 볼래"}],"then":{"now":[{"type":"say","text":"해 보고 싶은 거 알겠어."},{"type":"say","text":"3초만 같이 봐."}],"ask":[{"type":"say","text":"그거면 충분해."},{"type":"say","text":"한 번 더 물어봐!"}],"later":[{"type":"say","text":"그것도 좋아."},{"type":"say","text":"하나만 묻고 넘어갈래?"}]}},{"type":"say","text":"이제 AI한테 물어볼 차례!"},{"type":"ai","a":"친구들이 좋대요.","q":"누가 재밌다고 했어?","fine":"몇 명인지는 안 써 있어요."},{"type":"say","text":"‘몇 명’이 빠졌지."},{"type":"say","text":"이 한 조각이 제일 세."},{"type":"say","text":"숫자 없으면 다 광고야."},{"type":"say","text":"몇 명인지는 없어."},{"type":"ask","slot":"c","layout":"rows","cap":"하나만 톡","items":[{"key":"bad","label":"안 좋은 점 있어?"},{"key":"money","label":"돈 내야 해?"},{"key":"age","label":"몇 살부터 할 수 있어?"}],"then":{"bad":[{"type":"ai","a":"광고가 많아요.","q":"안 좋은 점 있어?"},{"type":"say","text":"광고가 많대."},{"type":"say","text":"그것만 알고 하면 돼."}],"money":[{"type":"ai","a":"처음엔 그냥 무료예요.","q":"돈 내야 해?"},{"type":"say","text":"무료래."},{"type":"say","text":"나중에 돈 달래."}],"age":[{"type":"ai","a":"일곱 살부터래요.","q":"몇 살부터 할 수 있어?"},{"type":"say","text":"일곱 살부터래."},{"type":"say","text":"너는 이미 통과야."}]}},{"type":"say","text":"오늘 건진 거, 정리해 줄게."},{"type":"say","text":"너 방금 빠진 거 찾았어! 👏"},{"type":"card","tag":"DAY 1","label":"오늘 배운 한 마디","head":"‘몇 명?’을 묻는 사람.","fields":[{"k":"오늘 해낸 것","v":"AI 답에서 빠진 걸 찾았어."},{"k":"친구 링크에 한 말","v":"“{a}”"},{"k":"AI한테 물은 말","v":"“{c}”","q":true}],"copy":["[수오 AI · 1일차 · 초1~2]","","오늘 해낸 것(빠진 거 찾기) → AI 답에서 빠진 걸 찾았어.","","① 친구 링크에 한 말 → {a}","② AI한테 물은 말 → {c}","","오늘 배운 한 마디","‘몇 명?’을 또 묻기"],"next":{"label":"2일차로 →","day":2}}],"goal":{"t":"hole","k":"빠진 거 찾기","say":"너 방금 빠진 거 찾았어! 👏","v":"AI 답에서 빠진 걸 찾았어."}},"2":{"kicker":"DAY 2 · 일기 숙제","title":"AI가 써 준 일기","sub":"2~3분 · 톡톡 두세 번","steps":[{"type":"say","text":"숙제로 일기를 써야 해."},{"type":"say","text":"AI가 3초에 써 줬어 ⚡"},{"type":"ai","a":"오늘은 즐거웠어요. 친구랑 놀았어요."},{"type":"say","text":"읽으면 멋있어."},{"type":"say","text":"근데 네 일기가 아니야."},{"type":"say","text":"빌린 옷 같지 않아? 👕"},{"type":"say","text":"옷은 빌려도 되는데."},{"type":"say","text":"일기는 안 빌려 ㅎㅎ"},{"type":"say","text":"어떻게 할래?"},{"type":"ask","slot":"a","layout":"rows","cap":"하나만 톡","items":[{"key":"asis","label":"그대로 낼래"},{"key":"mine","label":"내 얘길 넣을래"},{"key":"tone","label":"AI한테 다시 시킬래"}],"then":{"asis":[{"type":"say","text":"솔직한 거 좋아."},{"type":"say","text":"반 애들도 같을 수 있어."}],"mine":[{"type":"say","text":"그거면 충분해."},{"type":"say","text":"딱 한 줄이면 돼."}],"tone":[{"type":"say","text":"좋은 생각이야."},{"type":"say","text":"먼저 네 말투를 알려줘야 해."}]}},{"type":"say","text":"오늘 뭐 했어?"},{"type":"ask","slot":"b","layout":"chips","cap":"하나만 톡","items":[{"key":"write","label":"받아쓰기 했어"},{"key":"comic","label":"만화 봤어"},{"key":"snack","label":"간식 먹었어"}]},{"type":"preview","label":"내 일기","before":"오늘은 즐거웠어요. 친구랑 놀았어요.","after":"오늘은 즐거웠어요. 친구랑 놀았어요. {d2line}"},{"type":"say","text":"이 한 줄은 AI가 못 써."},{"type":"say","text":"네가 겪은 거니까."},{"type":"say","text":"AI한테 뭐라고 할래?"},{"type":"ask","slot":"c","layout":"rows","cap":"하나만 톡","items":[{"key":"same","label":"내 말대로 해 줘"},{"key":"mytone","label":"내 말처럼 해 줘"},{"key":"short","label":"짧게 줄여 줘"}],"then":{"same":[{"type":"ai","a":"네 말은 그대로 뒀어요.","q":"내 말대로 해 줘"},{"type":"say","text":"이제 네 일기야."}],"mytone":[{"type":"ai","a":"네 문장 세 개가 필요해요.","q":"내 말처럼 해 줘"},{"type":"say","text":"그럼 세 줄 보내면 돼."}],"short":[{"type":"ai","a":"두 문장으로 줄였어요.","q":"짧게 줄여 줘"},{"type":"say","text":"짧아도 네 한 줄은 남았어."}]}},{"type":"say","text":"오늘 것도 정리해 줄게."},{"type":"say","text":"네 얘기 넣어서 바꿨어! 👏"},{"type":"card","tag":"DAY 2","label":"오늘 내가 넣은 한 줄","head":"**내가 겪은 한 줄**","fields":[{"k":"오늘 해낸 것","v":"내 얘기 넣어서 바꿨어."},{"k":"AI 일기","v":"“오늘은 즐거웠어요. 친구랑 놀았어요.”"},{"k":"내가 넣은 말","v":"“{b}”","q":true}],"copy":["[수오 AI · 2일차 · 초1~2]","","오늘 해낸 것(내 얘기 넣기) → 내 얘기 넣어서 바꿨어.","","① AI 일기 → 오늘은 즐거웠어요. 친구랑 놀았어요.","② 내가 넣은 말 → {b}","","오늘 내가 넣은 한 줄","“{b}”"],"next":{"label":"3일차로 →","day":3}}],"goal":{"t":"rewrite","k":"내 얘기 넣기","say":"네 얘기 넣어서 바꿨어! 👏","v":"내 얘기 넣어서 바꿨어."}},"3":{"kicker":"DAY 3 · 만화 고르기","title":"만화 두 개 중에 하나","sub":"2~3분 · 톡톡 두세 번","steps":[{"type":"say","text":"만화 두 개가 있어."},{"type":"say","text":"하나는 웃긴 만화."},{"type":"say","text":"하나는 그림 예쁜 만화."},{"type":"ai","a":"둘 다 좋아요. 골라 보세요."},{"type":"say","text":"이 답은 하나도 안 골라."},{"type":"say","text":"AI는 싸움 피하는 말만 해."},{"type":"say","text":"AI가 못 고르는 게 뭐게? 🤔"},{"type":"say","text":"네가 뭘 좋아하는지야."},{"type":"say","text":"그건 AI한테 없어 ㅋㅋ"},{"type":"ask","slot":"a","layout":"chips","cap":"하나만 톡","items":[{"key":"funny","label":"웃긴 거"},{"key":"pic","label":"그림 예쁜 거"},{"key":"short","label":"짧은 거"}],"then":{"funny":[{"type":"say","text":"웃긴 거 좋아하는구나."}],"pic":[{"type":"say","text":"그림 좋아하는구나."}],"short":[{"type":"say","text":"짧은 거 좋아하는구나."}]}},{"type":"say","text":"AI한테 이걸 알려줄래?"},{"type":"ask","slot":"b","layout":"rows","cap":"하나만 톡","items":[{"key":"one","label":"이걸로 하나만 골라 줘"},{"key":"compare","label":"이걸로 둘을 비교해 줘"},{"key":"lose","label":"이걸로 손해인 걸 알려 줘"}]},{"type":"compute","fn":"crit3"},{"type":"ai","a":"{ans}"},{"type":"say","text":"AI는 답을 갖고 있었어."},{"type":"say","text":"네 말을 들으니까 꺼냈어."},{"type":"say","text":"네 말로 골랐어! 👏"},{"type":"card","tag":"DAY 3","label":"오늘 정한 것","labelFull":"3일 완주 · 내가 먼저 보는 것","head":"‘내가 먼저 보는 것’","fields":[{"k":"오늘 해낸 것","v":"내 말로 골랐어."},{"k":"내가 먼저 보는 것","v":"‘{a}’","q":true},{"k":"AI한테 한 말","v":"“{b}”"}],"copyLabelFull":"3일 완주 복사해서 보내기","copy":["[수오 AI · 3일차 · 초1~2]","","오늘 해낸 것(내 걸로 고르기) → 내 말로 골랐어.","","① 내가 먼저 보는 것 → {a}","② AI한테 한 말 → {b}","","3일 되짚기","{recap}","","{personaBlock}"],"nextFull":{"label":"1일차부터 다시","day":1},"hook":{"k":"3일 완주","t":"3일 다 했어. 끝까지 해 냈어.","d":"복사를 눌러 보내 줘. 보내면 한 장으로 정리해."}}],"goal":{"t":"pick","k":"내 걸로 고르기","say":"네 말로 골랐어! 👏","v":"내 말로 골랐어."}}},"intro":{"kicker":"시작 전에","title":"AI 거짓말, 잡을 수 있어?","who":"혼자서도 돼요 · 2~3분","lines":[{"ico":"🙈","t":"이게 뭐냐면","d":"AI가 뻔뻔하게 거짓말해. 그걸 잡는 거야."},{"ico":"🎈","t":"왜 하냐면","d":"링크·광고에 안 속아. 3분이면 끝."},{"ico":"👆","t":"끝나면","d":"눈치 카드 한 장. 타자 칠 일 거의 없어."}],"start":"1일차 시작 · 톡톡 두세 번","foot":"틀려도 돼. 맞히는 시험 아니야."},"persona":{"label":"3일 완주 · 네 눈치 유형","types":{"ask":{"emoji":"🔍","name":"너는 한 번 더 묻는 탐정!","line":"친구 말도 한 번 더 물어봐."},"sharp":{"emoji":"🧐","name":"너는 ‘근데?’ 하는 의심형!","line":"좋은 말 뒤가 더 궁금한 거지."},"me":{"emoji":"✍️","name":"너는 내 얘기 꼭 넣는 형!","line":"그 한 줄이 너를 살려."},"calm":{"emoji":"🐢","name":"너는 이따 보는 신중형!","line":"아껴 두는 것도 눈치야."},"quick":{"emoji":"⚡","name":"너는 일단 누르는 형!","line":"누르기 전에 3초만!"}},"rules":[{"slot":"d1a","keys":["ask"],"type":"ask"},{"slot":"d1c","keys":["bad"],"type":"sharp"},{"slot":"d2a","keys":["mine"],"type":"me"},{"slot":"d1a","keys":["later"],"type":"calm"}],"fallback":"quick"}},"e2":{"id":"e2","emoji":"🌱","name":"초3~6","btnTitle":"초3~6","btnSub":"혼자서도 돼요 · 3분","sub":"3분 · 톡톡 두세 번","maxLen":24,"writeMax":24,"copyLabel":"대화 요약 복사해서 보내기","dayNav":["1일차 · 링크","2일차 · 숙제","3일차 · 방과후"],"dayNames":["링크 함정","숙제 티","방과후 선택"],"d2line":{"normal":"**{b}**{b~이가} 떠오르면 그날은 계획표를 안 봤다.","custom":"**{b}**{b~이가} 떠오르면 그날은 계획표를 안 봤다."},"crit3":{"data":{"friends":{"pick":"A","why":"A는 친구랑 같이 해요","win":"A","lose":"B","data":"A는 친구 셋과 같이 하고, B는 혼자 해요"},"time":{"pick":"B","why":"B는 시간이 덜 들어요","win":"B","lose":"A","data":"A는 일주일에 네 시간, B는 두 시간이에요"},"learn":{"pick":"B","why":"B는 새로 배우는 게 있어요","win":"B","lose":"A","data":"A는 익숙한 것만 하고, B는 새로 배워요"},"custom":{"pick":"네가 고른 것","why":"네 말이 맞아요","win":"A","lose":"B"}},"customData":"A는 {n1}칸, B는 {n2}칸","tpl":{"one":"이것만으로 다시 셌어요. {data}. 그래서 {win}이에요.","compare":"다른 건 다 뺐어요. {data}. 그래서 {win}이에요.","lose":"{lose}가 이 기준에서 손해예요. {data}."}},"recap":{"d1ok":"1일차 ‘{d1a}’라고 답함","d1miss":"1일차 아직 안 함","d2ok":"2일차 ‘{d2b}’를 넣음","d2miss":"2일차 아직 안 함","d3":"3일차 ‘{a}’를 정함"},"days":{"1":{"kicker":"DAY 1 · 링크 함정","title":"단톡방에 올라온 게임 링크","sub":"3분 · 톡톡 두세 번","steps":[{"type":"say","text":"단톡방에 링크 하나 올라옴 👀"},{"type":"friend","text":"이거 진짜 대박이래 ㅋㅋ 나도 아직 안 해 봄"},{"type":"say","text":"10명 중 9명이 낚인대. 넌?"},{"type":"say","text":"나 궁금해서 AI한테 물어봄."},{"type":"ai","a":"정말 재미있는 게임이에요! 친구 열 명 중 아홉 명이 좋아한다고 했어요."},{"type":"say","text":"열 명 중 아홉 명. 이 숫자 믿어? 🧐"},{"type":"say","text":"그 아홉 명, 우리 반이면 한 명 남는데 ㅋㅋ"},{"type":"say","text":"여기서 뭐라고 답할래?"},{"type":"ask","slot":"a","layout":"rows","cap":"하나만 톡","items":[{"key":"now","label":"오 진짜? 바로 해 봐야지"},{"key":"why","label":"걔는 왜 나한테 보냈지?"},{"key":"num","label":"아홉 명은 누구한테 물어본 거야?"}],"then":{"now":[{"type":"say","text":"해 보고 싶은 거 당연해 ㅋㅋ"},{"type":"say","text":"한 가지만 확인하고 눌러."}],"why":[{"type":"say","text":"생각해 볼 만해."},{"type":"say","text":"걔도 방금 받은 링크야."}],"num":[{"type":"say","text":"그거면 충분해. 한 번 더 물어봐!"}]}},{"type":"say","text":"AI한테 이걸 물어볼 차례."},{"type":"ai","a":"친구 열 명에게 물어봤고, 그중 아홉 명이 좋다고 했어요.","q":"아홉 명은 누구한테 물어본 거야?","fine":"※ 좋다고 한 친구들도 취향은 달라요."},{"type":"say","text":"봐, ‘취향은 달라요’."},{"type":"say","text":"AI가 제일 잘하는 말이 ‘사람마다 다르죠’야."},{"type":"say","text":"이건 답이 아니라 미루는 말이야. 숙제 미루는 그 말투."},{"type":"say","text":"AI한테 뭐라고 물을래?"},{"type":"ask","slot":"c","layout":"rows","cap":"하나만 톡","items":[{"key":"bad","label":"안 좋아한 한 명은 왜 싫대?"},{"key":"mine","label":"내 취향이면 어떨 것 같아?"},{"key":"money","label":"이 게임 돈은 얼마나 들어?"}],"then":{"bad":[{"type":"ai","a":"…그 친구 이야기는 확인되지 않습니다.","q":"안 좋아한 한 명은 왜 싫대?"},{"type":"say","text":"여기서 멈췄지 ✋"},{"type":"say","text":"AI가 멈추면, 그게 네가 이긴 거야."}],"mine":[{"type":"ai","a":"취향은 사람마다 달라서 제가 정할 수 없어요.","q":"내 취향이면 어떨 것 같아?"},{"type":"say","text":"이것도 정직한 답이야."},{"type":"say","text":"대신 네가 정하면 돼."}],"money":[{"type":"ai","a":"기본은 무료이고, 꾸미는 데 돈이 들어요.","q":"이 게임 돈은 얼마나 들어?"},{"type":"say","text":"이 한 줄이 제일 쓸모 있어."},{"type":"say","text":"나머지는 다 광고야."}]}},{"type":"say","text":"오늘 건진 거, 정리해 줄게."},{"type":"say","text":"너 방금 허점 하나 찾았어 ㅋㅋ 그거 오늘 한 거야."},{"type":"card","tag":"DAY 1","label":"오늘 건진 한 마디","head":"‘몇 명?’을 먼저 묻는 사람.","fields":[{"k":"오늘 해낸 것","v":"AI 답에서 허점 하나 찾았어. 그게 ‘{c}’."},{"k":"링크에 남긴 말","v":"“{a}”"},{"k":"AI한테 물은 말","v":"“{c}”","q":true}],"copy":["[수오 AI · 1일차 · 초3~6]","","오늘 해낸 것(빠진 거 찾기) → AI 답에서 허점 하나 찾았어. 그게 ‘{c}’.","","① 링크에 남긴 말 → {a}","② AI한테 물은 말 → {c}","","오늘 건진 한 마디","‘몇 명?’을 먼저 묻기"],"next":{"label":"2일차로 →","day":2}}],"goal":{"t":"hole","k":"빠진 거 찾기","say":"너 방금 허점 하나 찾았어 ㅋㅋ 그거 오늘 한 거야.","v":"AI 답에서 허점 하나 찾았어. 그게 ‘{c}’."}},"2":{"kicker":"DAY 2 · 숙제 티","title":"숙제로 낸 글, 5초 만에 나왔어","sub":"3분 · 톡톡 두세 번","steps":[{"type":"say","text":"숙제 글, AI한테 시켰어."},{"type":"say","text":"5초 만에 나왔어. 커피 식기도 전에 ⚡"},{"type":"ai","a":"저는 계획을 세워 꾸준히 노력하는 사람입니다. 어떤 일이든 포기하지 않습니다."},{"type":"say","text":"읽으면 ‘잘 썼네’ 소리 나와 😑"},{"type":"say","text":"근데 우리 반 애들도 이걸 냈어. 티 나."},{"type":"say","text":"선생님은 그 글을 30장 읽어 🤦"},{"type":"say","text":"다 똑같아 보인대. 눈이 나빠진 게 아니고 ㅋㅋ"},{"type":"say","text":"30장이 다 쌍둥이면, 그건 글보다 복사야."},{"type":"say","text":"어떻게 할래?"},{"type":"ask","slot":"a","layout":"rows","cap":"하나만 톡","items":[{"key":"asis","label":"시간 없으니까 그대로 낸다"},{"key":"mine","label":"내가 겪은 일 한 줄만 넣는다"},{"key":"tone","label":"AI한테 ‘내 말투로’ 다시 시킨다"}],"then":{"asis":[{"type":"say","text":"솔직한데, 옆자리 애도 똑같은 걸 낼 수 있어."},{"type":"say","text":"같은 문장은 바로 티 나."}],"mine":[{"type":"say","text":"그거면 충분해. 딱 한 줄이면 돼."},{"type":"say","text":"그 한 줄은 AI가 못 써. 너만 갖고 있으니까."}],"tone":[{"type":"say","text":"좋은 생각이야. 순서가 하나 빠졌어."},{"type":"say","text":"‘내 말투’를 AI가 모르면 또 남의 말투가 돼."}]}},{"type":"say","text":"어느 쪽이든 한 줄은 있어야 함."},{"type":"say","text":"AI가 못 쓴 장면 하나 골라봐."},{"type":"ask","slot":"b","layout":"chips","cap":"하나만 톡","items":[{"key":"after","label":"방과후 빈 교실"},{"key":"group","label":"모둠에서 한 말"},{"key":"night","label":"밤에 먹은 라면"}]},{"type":"say","text":"오, 이거 좋다 👀"},{"type":"say","text":"이 한 줄 넣으면 그 글은 네 글이 돼."},{"type":"preview","label":"초안 + 네 한 줄","before":"계획을 세워 꾸준히 실천하며 성장해 왔습니다.","after":"“{d2line}”"},{"type":"say","text":"AI한테 내 말투로 시키려면?"},{"type":"ask","slot":"c","layout":"rows","cap":"하나만 톡","items":[{"key":"voice","label":"내가 쓴 글 세 줄 보낼게"},{"key":"cut","label":"내 말 같지 않은 문장 하나만 알려줘"},{"key":"peer","label":"우리 반 말투로 바꿔 줘"}],"then":{"voice":[{"type":"ai","a":"세 줄을 보내 주세요. 말투만 맞춰 다시 쓰겠습니다.","q":"내가 쓴 글 세 줄 보낼게"},{"type":"say","text":"이게 제일 잘 먹혀 ㅋㅋ"},{"type":"say","text":"말투는 다른 글에서 안 베껴져."}],"cut":[{"type":"ai","a":"‘성장해 왔습니다’가 제일 흔한 말입니다.","q":"내 말 같지 않은 문장 하나만 알려줘"},{"type":"say","text":"지우는 게 더 빠를 때도 있어."},{"type":"say","text":"지우고 나면 네 문장만 남아."}],"peer":[{"type":"ai","a":"요즘 쓰는 말로 바꿨습니다. 다만 유행어는 금방 옛말이 됩니다.","q":"우리 반 말투로 바꿔 줘"},{"type":"say","text":"요즘 말은 금방 옛말이 돼."},{"type":"say","text":"네 말이 제일 오래가."}]}},{"type":"say","text":"오늘 바뀐 거, 정리해 줄게."},{"type":"say","text":"초안이 네 글로 바뀌었어 ㅋㅋ 그거 오늘 한 거야."},{"type":"card","tag":"DAY 2","label":"오늘 내 글로 만든 한 줄","head":"같은 초안도 **‘{b}’** 한 줄로 내 글이 됐다.","fields":[{"k":"오늘 해낸 것","v":"초안에 내 장면 넣어서 내 글로 바꿨어."},{"k":"AI가 못 쓴 한 줄","v":"{d2line}","q":true},{"k":"AI한테 다시 시킨 말","v":"“{c}”"}],"copy":["[수오 AI · 2일차 · 초3~6]","","오늘 해낸 것(내 얘기 넣기) → 초안에 내 장면 넣어서 내 글로 바꿨어.","","① 초안 보고 고른 것 → {a}","② 넣은 장면 → {b}","③ 말투를 바꾼 질문 → {c}","","오늘 내 글로 만든 한 줄","{d2line}"],"next":{"label":"3일차로 →","day":3}}],"goal":{"t":"rewrite","k":"내 얘기 넣기","say":"초안이 네 글로 바뀌었어 ㅋㅋ 그거 오늘 한 거야.","v":"초안에 내 장면 넣어서 내 글로 바꿨어."}},"3":{"kicker":"DAY 3 · 방과후 선택","title":"방과후 두 개 중에 하나","sub":"3분 · 톡톡 두세 번","steps":[{"type":"say","text":"방과후 A냐 B냐, 골라야 해."},{"type":"say","text":"AI한테 ‘뭐가 나아?’ 했어."},{"type":"ai","a":"A도 좋고 B도 좋습니다. 상황에 맞게 선택하시면 됩니다."},{"type":"say","text":"이 답이 제일 답답해 🙄 둘 다 좋다는데."},{"type":"say","text":"AI는 싸움 안 걸리는 답부터 골라."},{"type":"say","text":"‘상황에 맞게’가 제일 편한 도망이야."},{"type":"say","text":"AI도 책임지는 건 무서운가 봐 ㅋㅋ"},{"type":"say","text":"그럼 결정은 누가 해? 너지."},{"type":"say","text":"그래서 딱 하나만 정해."},{"type":"say","text":"네가 먼저 보는 것 👀"},{"type":"ask","slot":"a","layout":"chips","cap":"하나만 톡","items":[{"key":"friends","label":"친구랑 같이 하는 것"},{"key":"time","label":"시간이 덜 드는 것"},{"key":"learn","label":"새로 배우는 것"}],"then":{"friends":[{"type":"say","text":"친구가 먼저구나. 좋은 기준이야 ㅎㅎ"}],"time":[{"type":"say","text":"시간이 먼저구나. 그것도 좋아."}],"learn":[{"type":"say","text":"새로 배우는 게 먼저구나."}]}},{"type":"say","text":"AI한테 어떻게 말할래?"},{"type":"ask","slot":"b","layout":"rows","cap":"하나만 톡","items":[{"key":"one","label":"그것만으로 A랑 B를 비교해 줘"},{"key":"compare","label":"다른 건 다 빼고 이것만 남겨 줘"},{"key":"lose","label":"이 기준으로 손해인 쪽만 말해 줘"}]},{"type":"compute","fn":"crit3"},{"type":"ai","a":"{ans}"},{"type":"say","text":"봐. ‘상황에 맞게’가 숫자로 바뀌었어."},{"type":"say","text":"AI는 답을 갖고 있었어. 네 말을 안 줘서 안 꺼낸 거야."},{"type":"say","text":"기준 하나로 골랐어 ㅋㅋ 그거 오늘 한 거야."},{"type":"card","tag":"DAY 3","label":"오늘 내 기준","labelFull":"3일 완주 · 오늘 내 기준","head":"내가 먼저 보는 것: **‘{a}’**","fields":[{"k":"오늘 해낸 것","v":"기준 하나로 골랐어. ‘{a}’ 그거 하나."},{"k":"오늘 내가 정한 것","v":"‘{a}’ — {critdesc}","q":true},{"k":"AI한테 다시 시킨 말","v":"“내 기준은 ‘{a}’. {b}”"},{"k":"AI가 돌려준 답","v":"{ans}"}],"copyLabelFull":"3일 완주 복사해서 보내기","copy":["[수오 AI · 3일차 · 초3~6]","","오늘 해낸 것(내 기준 하나로 고르기) → 기준 하나로 골랐어. ‘{a}’ 그거 하나.","","오늘 내 기준 → {a}","AI한테 다시 시킨 말 → 내 기준은 ‘{a}’. {b}","AI가 돌려준 답 → {ans}","","3일 되짚기","{recap}","","{personaBlock}"],"nextFull":{"label":"1일차부터 다시","day":1},"hook":{"k":"3일 완주","t":"3일 다 했어. 이제 ‘둘 다 좋아요’에 안 넘어가.","d":"복사해서 보내 줘. 보내면 한 장으로 정리해. 보내지 않으면 저희에게 오지 않아."}}],"goal":{"t":"pick","k":"내 기준 하나로 고르기","say":"기준 하나로 골랐어 ㅋㅋ 그거 오늘 한 거야.","v":"기준 하나로 골랐어. ‘{a}’ 그거 하나."}}},"intro":{"kicker":"시작 전에","title":"AI 거짓말, 3초 만에 잡기","who":"혼자서도 돼요 · 3분","lines":[{"ico":"🙈","t":"이게 뭐냐면","d":"AI는 뻔뻔하게 거짓말해. 3초면 잡혀."},{"ico":"🎈","t":"왜 하냐면","d":"친구 링크에 안 낚여. 숙제 티도 안 나."},{"ico":"👆","t":"끝나면","d":"눈치 유형 카드. 타자 칠 일 거의 없어."}],"start":"1일차 시작 · 톡톡 두세 번","foot":"틀려도 돼. 정답 맞히는 거 아니야."},"persona":{"label":"3일 완주 · 네 눈치 유형","types":{"num":{"emoji":"🔍","name":"너는 ‘몇 명?’ 캐는 탐정!","line":"그 질문 하나로 광고가 반으로 줄어."},"sharp":{"emoji":"🧐","name":"너는 좋은 말 뒤를 보는 형!","line":"칭찬 뒤에 숨은 ‘근데’를 먼저 찾아."},"me":{"emoji":"🎯","name":"너는 내 걸 먼저 아는 형!","line":"남한테 안 물어도 네 답은 이미 있어."},"quick":{"emoji":"⚡","name":"너는 일단 눌러 보는 형!","line":"빠른데, 누르기 전에 한 번만."}},"rules":[{"slot":"d1a","keys":["num"],"type":"num"},{"slot":"d1c","keys":["bad"],"type":"sharp"},{"slot":"d2a","keys":["mine"],"type":"me"}],"fallback":"quick"}},"mh":{"id":"mh","emoji":"🎒","name":"중·고등","btnTitle":"중·고등","btnSub":"혼자서도 돼요 · 3분","sub":"3분 · 톡톡 두세 번","maxLen":32,"writeMax":24,"copyLabel":"대화 요약 복사해서 보내기","dayNav":["1일차 · 꿀 링크","2일차 · 마감","3일차 · 고르기"],"dayNames":["꿀 링크","마감 글","A냐 B냐"],"d2line":{"normal":"**{b}**{b~이가} 떠오르면 계획표는 안 봄. 그날은 그냥 함 ㅋㅋ","custom":"**{b}**{b~이가} 떠오르면 계획표는 안 봄. 그날은 그냥 함 ㅋㅋ"},"crit3":{"data":{"time":{"data":"A는 일주일에 4시간, B는 일주일에 2시간","win":"B","lose":"A","desc":"시간은 다시 안 돌아오니까"},"money":{"data":"A는 한 달에 12만 원, B는 한 달에 4만 원을 씁니다","win":"B","lose":"A","desc":"돈은 숫자라서 안 흔들리니까"},"stress":{"data":"A는 사람을 3번 만나고, B는 밤에 5번 일합니다","win":"A","lose":"B","desc":"말은 안 하지만 은근히 중요한 기준"},"custom":{"win":"A","lose":"B","desc":"내가 직접 쓴 기준"}},"customData":"A는 {n1}칸, B는 {n2}칸","tpl":{"one":"기준 하나로 다시 계산했습니다. {data}. 이 기준이면 {win}입니다.","compare":"다른 건 다 빼고 이 기준 하나만 남겼습니다. {data}. 남는 건 {win}입니다.","lose":"{lose}는 이 기준에서 손해입니다. {data}."},"customTpl":{"one":"‘{a}’ 기준으로 다시 셌습니다. {data}. 이 기준이면 {win}입니다.","compare":"다른 건 다 빼고 ‘{a}’ 하나만 남겼습니다. {data}. 남는 건 {win}입니다.","lose":"{lose}가 이 기준에서 손해입니다. ‘{a}’ 칸 수가 {data}이니까요."},"customFine":"※ ‘{a}’ 하면 생각나는 장면을 A와 B에 각각 세어 본 칸 수야."},"recap":{"d1ok":"1일차 · {n1} — ‘{d1a}’라고 답하고, AI한테 ‘{d1c}’라고 물었다.","d1miss":"1일차 · {n1} — 아직 안 했어요.","d2ok":"2일차 · {n2} — ‘{d2a}’라고 고르고, ‘{d2b}’ 한 줄을 넣었다.","d2miss":"2일차 · {n2} — 아직 안 했어요.","d3":"3일차 · {n3} — ‘상황에 맞게’ 대신 내 기준 ‘{a}’ 하나를 정했다."},"days":{"1":{"kicker":"DAY 1 · 꿀 링크","title":"친구가 보낸 ‘완전 꿀’ 링크","sub":"3분 · 링크 하나로 끝","steps":[{"type":"say","text":"야, 친구가 링크 하나 보냈어 👀"},{"type":"friend","text":"이거 완전 꿀이래 ㅋㅋ 너도 해봐"},{"type":"say","text":"10명 중 9명이 낚인대. 넌?"},{"type":"say","text":"나 궁금해서 AI한테 물어봄. ‘이거 괜찮아?’"},{"type":"ai","a":"네, 아주 좋은 기회입니다! 참여자 후기 90%가 만족했다고 응답했어요."},{"type":"say","text":"90%. 이 숫자 어디서 많이 봤지 🧐"},{"type":"say","text":"치킨 광고도 90%래. 나머지 10%는 안 물어봄 ㅋㅋ"},{"type":"say","text":"여기서 뭐라고 보낼래?"},{"type":"ask","slot":"a","layout":"rows","cap":"답장 고르기","items":[{"key":"click","label":"오 진짜? 하고 바로 누른다"},{"key":"sniff","label":"걔가 왜 나한테 보냈지?"},{"key":"probe","label":"후기 90%는 누가 물어본 건데?"}],"then":{"click":[{"type":"say","text":"빠르다 ㅋㅋ 진짜 빠름."},{"type":"say","text":"근데 후기 90%에 ‘몇 명한테’가 없음."},{"type":"say","text":"그거 하나만 찾으면 눌러도 안 늦어."}],"sniff":[{"type":"say","text":"그 눈치 아깝다 ㅋㅋ"},{"type":"say","text":"걔도 방금 받은 링크임. 걔도 당한 거지."},{"type":"say","text":"여기서 한 줄만 더 캐보면 됨 ㅋㅋ"}],"probe":[{"type":"say","text":"오 그거. 제일 센 질문임 🔥"},{"type":"say","text":"‘후기 90%는 몇 명한테 물어본 거야?’"},{"type":"say","text":"이 한 줄에 AI 말 바뀜."}]}},{"type":"say","text":"나도 하나 물어봄."},{"type":"ai","a":"총 120명 중 108명이 만족한다고 응답했습니다.","q":"후기 90%는 몇 명한테 물어본 거야?","fine":"※ 답한 사람은 일부이고, 조건도 조금씩 다릅니다."},{"type":"say","text":"봐, ‘조건도 조금씩 다릅니다’."},{"type":"say","text":"이거 답 아니라 도망임. 숙제 안 했을 때 쓰는 말 ㅋㅋ"},{"type":"say","text":"이 한 줄만 캐면 오늘 끝."},{"type":"say","text":"뭐라고 물을래?"},{"type":"ask","slot":"c","layout":"rows","cap":"답장 고르기","items":[{"key":"fail","label":"망한 10%는 왜 망했대?"},{"key":"cons","label":"단점 2개만 말해 봐"},{"key":"mine","label":"내 경우로 다시 계산해 봐"}],"then":{"fail":[{"type":"set","vars":{"head":"‘후기 90%’보다 **‘망한 10%’** 먼저 묻는 사람.","next":"좋았던 얘기 빼고, 망한 10%는 뭐가 문제였어?"}},{"type":"ai","a":"…해당 정보는 확인되지 않습니다. 만족도는 사람마다 다릅니다."},{"type":"say","text":"여기서 멈춤 ✋ ㅋㅋ"},{"type":"say","text":"AI가 말 멈추면 그게 네가 이긴 거임."},{"type":"say","text":"그 10%가 진짜 꿀이었을 수도 🤔"}],"cons":[{"type":"set","vars":{"head":"‘좋다’보다 **‘단점 두 개’** 먼저 듣는 사람.","next":"좋은 점 빼고, 단점 두 개만 먼저 알려줄래?"}},{"type":"ai","a":"단점은 ① 처음에 돈이 듭니다 ② 중간에 환불이 안 됩니다."},{"type":"say","text":"이 두 줄이 ‘후기 90%’보다 셈."},{"type":"say","text":"이것만 봐도 30초면 끝."}],"mine":[{"type":"set","vars":{"head":"‘괜찮아?’ 대신 **‘내 경우로 계산’** 말하는 사람.","next":"내 돈과 시간으로 다시 계산해 줄래?"}},{"type":"ai","a":"돈 0원, 주 2시간이면 1만 2천 원 손해입니다."},{"type":"say","text":"이제 ‘꿀’도 숫자가 되네 ㅋㅋ"},{"type":"say","text":"이게 제일 쓸모 있음."}]}},{"type":"say","text":"오늘 건진 거 정리해 줄게."},{"type":"say","text":"너 방금 허점 하나 캤잖아 ㅋㅋ 그거 오늘 한 거임."},{"type":"card","tag":"DAY 1","label":"오늘 건진 한 마디","head":"{head}","fields":[{"k":"오늘 해낸 것","v":"AI 답에서 허점 하나 캤음. 그게 ‘{c}’."},{"k":"그래서 남긴 말","v":"“{c}”","q":true},{"k":"내일 AI한테 바로 써먹을 질문","v":"“{next}”","q":true}],"copy":["[수오 AI · 1일차 · 추천 따져 보기]","","오늘 해낸 것(근거 허점 짚기) → AI 답에서 허점 하나 캤음. 그게 ‘{c}’.","","① 친구 링크에 남긴 첫마디 → {a}","② AI 답에서 잡아낸 문장 → “조건도 조금씩 다릅니다”","③ AI한테 던진 마지막 질문 → {c}","","오늘 건진 한 마디","“{c}”","","내일 써먹을 질문","“{next}”"],"next":{"label":"2일차로 →","day":2}}],"goal":{"t":"hole","k":"근거 허점 짚기","say":"너 방금 허점 하나 캤잖아 ㅋㅋ 그거 오늘 한 거임.","v":"AI 답에서 허점 하나 캤음. 그게 ‘{c}’."}},"2":{"kicker":"DAY 2 · 마감 글","title":"내일 마감, 5초 만에 나온 초안","sub":"3분 · 톡톡 두세 번","steps":[{"type":"say","text":"내일 마감인 글 하나 있다고 쳐."},{"type":"say","text":"AI한테 던졌더니 5초 만에 나옴 ⚡"},{"type":"ai","a":"안녕하세요. 저는 새로운 것을 배우는 걸 즐깁니다. 계획을 세워 꾸준히 실천하며 성장해 왔습니다."},{"type":"say","text":"읽으면 ‘잘 썼네’ 소리 나와. 나도 그랬어 😑"},{"type":"say","text":"나도 5시간째 첫 문장인데 ㅋㅋ"},{"type":"say","text":"근데 선생님은 이걸 30장 읽어. 다 똑같아 보인대."},{"type":"say","text":"30장이 다 같은 말이면, 그건 글보다 복사붙여넣기지."},{"type":"say","text":"선생님은 30장째에 이미 마음 접었음 🤦 ㅋㅋ"},{"type":"say","text":"그대로 낼래, 손볼래?"},{"type":"ask","slot":"a","layout":"rows","cap":"답장 고르기","items":[{"key":"asis","label":"시간 없으니까 그대로 낸다"},{"key":"oneline","label":"내가 겪은 일 한 줄만 넣는다"},{"key":"tone","label":"AI한테 ‘내 말투로’ 다시 시킨다"}],"then":{"asis":[{"type":"say","text":"솔직한데, 옆자리 애도 똑같은 걸 냄."},{"type":"say","text":"같은 문장은 선생님도 외워."}],"oneline":[{"type":"say","text":"그거면 충분해. 한 줄이면 됨."},{"type":"say","text":"그 한 줄은 AI가 못 써. 너만 갖고 있으니까."}],"tone":[{"type":"say","text":"좋은 생각인데 순서가 하나 빠짐."},{"type":"say","text":"‘내 말투’를 AI가 모르면 또 남의 말투가 됨."}]}},{"type":"say","text":"어느 쪽이든 한 줄은 있어야 함."},{"type":"say","text":"AI가 절대 못 쓰는 장면 하나 골라봐."},{"type":"ask","slot":"b","layout":"chips","cap":"하나만 톡","items":[{"key":"conv","label":"새벽 편의점 컵라면"},{"key":"gym","label":"체육관 창고 냄새"},{"key":"room","label":"수업 끝 빈 교실"}]},{"type":"say","text":"오, 이거 좋다 👀"},{"type":"say","text":"이 한 줄 넣으면 그 글은 네 글이 됨."},{"type":"preview","label":"초안 + 네 한 줄","before":"계획을 세워 꾸준히 실천하며 성장해 왔습니다.","after":"“{d2line}”"},{"type":"say","text":"마지막 하나. AI한테 내 말투로 쓰게 시키는 질문."},{"type":"ask","slot":"c","layout":"rows","cap":"답장 고르기","items":[{"key":"voice","label":"내가 쓴 문장 3개 보낼게. 말투만 따라 해 봐"},{"key":"cut","label":"이 글에서 제일 내 말 같지 않은 문장 하나만 알려줘"},{"key":"peer","label":"같은 나이 친구들이 쓰는 말로 바꿔 봐"}],"then":{"voice":[{"type":"set","vars":{"next":"내가 쓴 문장 3개 보낼게. 이 말투로만 다시 써 줄래?"}},{"type":"ai","a":"문장 세 개를 보내 주세요. 말투만 맞춰 다시 쓰겠습니다."},{"type":"say","text":"이게 제일 잘 먹혀 ㅋㅋ"},{"type":"say","text":"말투는 다른 글에서 안 베껴져."}],"cut":[{"type":"set","vars":{"next":"이 글에서 제일 내 말 같지 않은 문장 하나만 알려줄래?"}},{"type":"ai","a":"‘성장해 왔습니다’가 제일 흔한 말입니다. 나머지는 그대로 둬도 됩니다."},{"type":"say","text":"지우는 게 더 빠를 때도 있어."},{"type":"say","text":"지우고 나면 네 문장만 남아."}],"peer":[{"type":"set","vars":{"next":"같은 나이 친구들이 쓰는 말로 바꿔 줄래? 유행어는 빼고."}},{"type":"ai","a":"요즘 쓰는 말로 바꿨습니다. 다만 유행어는 6개월이면 옛말이 됩니다."},{"type":"say","text":"요즘 말은 금방 옛말이 돼."},{"type":"say","text":"네 말이 제일 오래가."}]}},{"type":"say","text":"오늘 바뀐 거 정리해 줄게."},{"type":"say","text":"초안이 네 글로 바뀜 ㅋㅋ 그거 오늘 한 거임."},{"type":"card","tag":"DAY 2","label":"오늘 내 글로 만든 한 줄","head":"같은 초안도 **‘{b}’** 한 줄로 내 글이 됐다.","fields":[{"k":"오늘 해낸 것","v":"초안에 네 장면 넣어서 네 글로 바꿈. ‘{b}’ 한 줄로."},{"k":"AI가 못 쓴 한 줄","v":"{d2line}","q":true},{"k":"내일 AI한테 바로 써먹을 질문","v":"“{next}”","q":true}],"copy":["[수오 AI · 2일차 · 초안 고치기]","","오늘 해낸 것(내 말투로 바꾸기) → 초안에 네 장면 넣어서 네 글로 바꿈. ‘{b}’ 한 줄로.","","① 초안 보고 고른 것 → {a}","② 넣은 장면 → {b}","③ 말투를 바꾼 질문 → {c}","","오늘 내 글로 만든 한 줄","{d2line}","","내일 써먹을 질문","“{next}”"],"next":{"label":"3일차로 →","day":3}}],"goal":{"t":"rewrite","k":"내 말투로 바꾸기","say":"초안이 네 글로 바뀜 ㅋㅋ 그거 오늘 한 거임.","v":"초안에 네 장면 넣어서 네 글로 바꿈. ‘{b}’ 한 줄로."}},"3":{"kicker":"DAY 3 · A냐 B냐","title":"‘A도 B도 좋다’는 답","sub":"3분 · 톡톡 두세 번","steps":[{"type":"say","text":"동아리 A냐 B냐, 알바냐 인강이냐."},{"type":"say","text":"AI는 ‘둘 다 좋아요’래. 제일 짜증나는 답 🙄"},{"type":"say","text":"‘둘 다 좋아요’는 AI판 ‘알아서 해’임 ㅋㅋ"},{"type":"ai","a":"A도 좋고 B도 좋습니다. 상황에 맞게 선택하시면 됩니다."},{"type":"say","text":"이 답 제일 답답함 😤 둘 다 좋다는데 뭘 고르라고."},{"type":"say","text":"어른들이 ‘네 마음이 중요해’ 할 때랑 똑같음 ㅋㅋ"},{"type":"say","text":"AI는 틀린 말 하면 책임 못 지니까, 안전한 답부터 골라."},{"type":"say","text":"안전한 답이 제일 무책임한 답일 때가 있어."},{"type":"say","text":"‘상황에 맞게’는 결정을 너한테 다 떠넘기는 말임."},{"type":"say","text":"그럼 결정은 누가 해? 너지 🤨"},{"type":"say","text":"그래서 딱 하나만 정해. 네 기준."},{"type":"ask","slot":"a","layout":"chips","cap":"하나만 톡","items":[{"key":"time","label":"시간"},{"key":"money","label":"돈"},{"key":"stress","label":"스트레스"}],"then":{"time":[{"type":"say","text":"시간은 다시 안 돌아오니까 ⏰"}],"money":[{"type":"say","text":"돈은 숫자라서 안 흔들려."}],"stress":[{"type":"say","text":"그거 은근 중요한데 아무도 안 물어봐."}]}},{"type":"say","text":"이걸로 한 번 더 시켜."},{"type":"say","text":"AI한테 어떻게 말할래?"},{"type":"ask","slot":"b","layout":"rows","cap":"답장 고르기","items":[{"key":"one","label":"그것만으로 A랑 B를 비교해 줘"},{"key":"compare","label":"다른 건 다 빼고 이것만 남겨 줘"},{"key":"lose","label":"이 기준으로 손해인 쪽만 말해 줘"}]},{"type":"compute","fn":"crit3"},{"type":"ai","a":"{ans}"},{"type":"say","text":"봐. ‘상황에 맞게’가 숫자로 바뀜."},{"type":"say","text":"AI는 답을 갖고 있었어. 기준을 안 줘서 안 꺼낸 거지."},{"type":"say","text":"기준 하나로 골랐잖아 ㅋㅋ 그거 오늘 한 거임."},{"type":"card","tag":"DAY 3","label":"오늘 내 기준","labelFull":"3일 완주 · 오늘 내 기준","head":"‘상황에 맞게’ 대신 **‘내 기준: {a}’**{a~을를} 정한 사람.","fields":[{"k":"오늘 해낸 것","v":"기준 하나로 골랐음. ‘{a}’ 그거 하나."},{"k":"오늘 내가 정한 기준","v":"‘{a}’ — {critdesc}","q":true},{"k":"AI한테 다시 시킨 말","v":"“내 기준은 ‘{a}’. {b}”"},{"k":"AI가 돌려준 답","v":"{ans}"}],"copyLabelFull":"3일 완주 요약 복사해서 보내기","copy":["[수오 AI · 3일차 · 내 기준으로 고르기]","","오늘 해낸 것(내 기준 하나로 고르기) → 기준 하나로 골랐음. ‘{a}’ 그거 하나.","","오늘 내 기준 → {a}","AI한테 다시 시킨 말 → 내 기준은 ‘{a}’. {b}","AI가 돌려준 답 → {ans}","","3일 되짚기","{recap}","","{personaBlock}"],"nextFull":{"label":"1일차부터 다시","day":1},"hook":{"k":"3일 완주 · 4일차 예고","t":"3일 체험이 끝나면, 고른 선택들을 모아 **한 장으로 정리**해 드려요.","d":"위의 ‘복사’를 눌러 보내 주세요. 1일차부터 3일차까지 고른 답을 한 장으로 보내 드려요. 하나도 안 빠지고 담겨요. 고른 답은 이 기기에만 있어요. 보내지 않으면 저희에게 오지 않아."}}],"goal":{"t":"pick","k":"내 기준 하나로 고르기","say":"기준 하나로 골랐잖아 ㅋㅋ 그거 오늘 한 거임.","v":"기준 하나로 골랐음. ‘{a}’ 그거 하나."}}},"intro":{"kicker":"시작 전에","title":"AI 거짓말, 3초 만에 잡아내기","who":"하루 3분 · 3일","lines":[{"ico":"🙈","t":"이게 뭐냐면","d":"AI는 뻥 쳐도 얼굴 안 빨개져. 그걸 3일 동안 잡는 거임."},{"ico":"🎈","t":"왜 하냐면","d":"친구 ‘꿀’ 링크에 안 낚이고, 마감 글도 내 말투로 나감 ㅋㅋ"},{"ico":"👆","t":"끝나면","d":"눈치 유형 팩폭 한 줄. 타자 칠 일 거의 없어."}],"start":"1일차 시작 · 톡톡 두세 번","foot":"정답 맞히는 시험 아님. 다 틀려도 됨 ㅋㅋ"},"persona":{"label":"3일 완주 · 네 눈치 유형","types":{"probe":{"emoji":"🔍","name":"너는 ‘몇 명한테?’ 캐는 탐정!","line":"AI가 제일 무서워하는 질문 TOP3."},"fail":{"emoji":"🧐","name":"너는 망한 10%부터 묻는 형!","line":"축하한다는 말에도 ‘왜 나한테?’가 먼저 나오지."},"mine":{"emoji":"🎯","name":"너는 내 돈·내 시간으로 계산하는 형!","line":"남의 후기는 남의 것. 네 숫자가 진짜임."},"fast":{"emoji":"⚡","name":"너는 일단 눌러 보는 형!","line":"3초만 참아 봐. 그 3초가 용돈 지킴."}},"rules":[{"slot":"d1c","keys":["fail","cons"],"type":"fail"},{"slot":"d1c","keys":["mine"],"type":"mine"},{"slot":"d2a","keys":["oneline"],"type":"mine"},{"slot":"d1a","keys":["probe","sniff"],"type":"probe"}],"fallback":"fast"}}}}</script>
 <script>
 (function () {
   "use strict";
@@ -310,23 +409,67 @@
   function t(ms) { return RM ? Math.min(ms, 40) : ms; }
   var TYPING = RM ? 60 : 600;
 
+  var DATA = JSON.parse(document.getElementById("track-data").textContent);
+  var TR = DATA.tracks;
+
   var logEl = document.getElementById("log");
   var barEl = document.getElementById("barFill");
   var kickerEl = document.getElementById("kicker");
   var titleEl = document.getElementById("title");
   var subEl = document.getElementById("sub");
+  var pickerEl = document.getElementById("picker");
+  var introEl = document.getElementById("intro");
+  var introKickerEl = document.getElementById("introKicker");
+  var introTitleEl = document.getElementById("introTitle");
+  var introWhoEl = document.getElementById("introWho");
+  var introLinesEl = document.getElementById("introLines");
+  var introStartEl = document.getElementById("introStart");
+  var introFootEl = document.getElementById("introFoot");
+  var introBackEl = document.getElementById("introBack");
+  var playerEl = document.getElementById("player");
+  var gradeBtnsEl = document.getElementById("gradeBtns");
+  var gradeChipEl = document.getElementById("gradeChip");
+  var gradeChangeEl = document.getElementById("gradeChange");
+  var dayNavEl = document.getElementById("dayNav");
   var themeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-theme-btn]"));
-  var dayLinks = Array.prototype.slice.call(document.querySelectorAll("[data-day]"));
 
   var runToken = 0;
   var lastWho = null;
-  var state = {};
+  var picks = {};
+  var vars = {};
   var curDay = 1;
+  var track = null;
+  var grade = null;
 
-  /* ---------------- progress store (this device only) ---------------- */
-  var STORE_KEY = "suoai-progress-v1";
+  /* ---------------- id · grade ---------------- */
+  function normId(v) {
+    v = (v == null ? "" : String(v)).trim();
+    return /^[A-Za-z0-9_-]{1,32}$/.test(v) ? v : "default";
+  }
+  function normGrade(v) {
+    v = (v == null ? "" : String(v)).toLowerCase().trim();
+    return TR[v] ? v : null;
+  }
+  var QS = (window.URLSearchParams ? new URLSearchParams(location.search) : null);
+  function qp(k) {
+    if (QS) return QS.get(k);
+    var m = new RegExp("[?&]" + k + "=([^&]*)").exec(location.search);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  var childId = normId(qp("k"));
+  var STORE_KEY = "suoai-progress-v1:" + childId;
+  var GRADE_KEY = "suoai-grade-v1:" + childId;
+  var INTRO_KEY = "suoai-intro-v1:" + childId;
+
+  function savedGrade() {
+    try { return normGrade(localStorage.getItem(GRADE_KEY)); } catch (e) { return null; }
+  }
+  function storeGrade(g) {
+    try { localStorage.setItem(GRADE_KEY, g); } catch (e) {}
+  }
+
+  /* ---------------- progress store (this device only, per child) ---------------- */
   var memProgress = null;
-
   function readProgress() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
@@ -344,12 +487,14 @@
   function savePick(day, slot, item) {
     var p = readProgress();
     if (!p[day] || typeof p[day] !== "object") p[day] = {};
+    p.__grade = grade;
     p[day][slot] = { key: item.key, label: item.label, custom: !!item.custom };
     writeProgress(p);
   }
   function markDone(day) {
     var p = readProgress();
     if (!p[day] || typeof p[day] !== "object") p[day] = {};
+    p.__grade = grade;
     p[day].done = true;
     writeProgress(p);
   }
@@ -363,41 +508,123 @@
     var p = readProgress();
     return recDone(p[1]) && recDone(p[2]) && recDone(p[3]);
   }
-  function threeDayRecap(curCritLabel) {
-    var p = readProgress();
-    var d1 = p[1], d2 = p[2];
-    var lines = [];
-    if (recDone(d1) && d1.a && d1.c) {
-      lines.push(["1일차 · 추천 따져 보기", "‘" + d1.a.label + "’라고 답하고, AI한테 ‘" + d1.c.label + "’라고 물었다."]);
-    } else {
-      lines.push(["1일차 · 추천 따져 보기", "아직 안 했어요 (1일차도 해보세요)."]);
-    }
-    if (recDone(d2) && d2.a && d2.b && d2.c) {
-      lines.push(["2일차 · 초안 고치기", "‘" + d2.a.label + "’라고 고르고, ‘" + d2.b.label + "’ 한 줄을 넣었다."]);
-    } else {
-      lines.push(["2일차 · 초안 고치기", "아직 안 했어요 (2일차도 해보세요)."]);
-    }
-    lines.push(["3일차 · 내 기준으로 고르기", "‘상황에 맞게’ 대신 내 기준 ‘" + curCritLabel + "’ 하나를 정했다."]);
-    return lines;
+  function hasAnyAnswer() {
+    var p = readProgress(), any = false;
+    [1, 2, 3].forEach(function (d) {
+      var r = p[d];
+      if (r && (r.done || r.a || r.b || r.c)) any = true;
+    });
+    return any;
+  }
+  function introSeen() {
+    try { return localStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return false; }
+  }
+  function markIntroSeen() {
+    try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) {}
+  }
+  /* 3일 완주 유형 — 저장된 고른 답으로만 계산한다(새로 묻지 않음) */
+  function allPicks() {
+    var p = readProgress(), o = {};
+    [1, 2, 3].forEach(function (d) {
+      var r = p[d] || {};
+      ["a", "b", "c"].forEach(function (s) {
+        var x = r[s];
+        if (x && x.label) o["d" + d + s] = { key: x.key, label: x.label, custom: !!x.custom };
+      });
+    });
+    return o;
+  }
+  function computePersona() {
+    var P = track.persona;
+    if (!P || !P.types) return null;
+    var all = allPicks(), hit = null;
+    (P.rules || []).forEach(function (r) {
+      if (hit) return;
+      var v = all[r.slot];
+      if (!v) return;
+      if ((r.keys || []).indexOf(v.key) >= 0) hit = r.type;
+    });
+    var t = (hit && P.types[hit]) ? P.types[hit] : P.types[P.fallback];
+    if (!t) return null;
+    return { type: hit || P.fallback, emoji: t.emoji, name: t.name, line: t.line };
   }
 
-  /* ---------------- utils ---------------- */
+  /* ---------------- text utils ---------------- */
   function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function fmt(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, t(ms)); }); }
 
+  function tailCode(w) {
+    /* 끝의 문장부호·이모지·공백을 건너뛰고 마지막 '말' 글자를 찾는다 */
+    var s = String(w == null ? "" : w).replace(/\s+$/, "");
+    for (var i = s.length - 1; i >= 0; i--) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) return c;
+      if ((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122)) return 0;
+    }
+    return 0;
+  }
   function hasBatchim(w) {
-    if (!w) return false;
-    var c = w.charCodeAt(w.length - 1);
-    if (c < 0xAC00 || c > 0xD7A3) return false;
+    var c = tailCode(w);
+    if (!c) return false;
     return (c - 0xAC00) % 28 !== 0;
   }
-  function josa(w, withB, without) { return w + (hasBatchim(w) ? withB : without); }
-  function ptc(w, withB, without) { return hasBatchim(w) ? withB : without; }
+  var PAIRS = { "이가": ["이", "가"], "을를": ["을", "를"], "은는": ["은", "는"], "와과": ["과", "와"] };
+  function josaStr(w, pair) {
+    var c = tailCode(w);
+    if (pair === "으로로") {
+      if (!c) return w + "로";
+      var jong = (c - 0xAC00) % 28;
+      return w + (jong === 0 || jong === 8 ? "로" : "으로");
+    }
+    var p = PAIRS[pair] || PAIRS["이가"];
+    if (!c) return w + p[1];
+    return w + (((c - 0xAC00) % 28 !== 0) ? p[0] : p[1]);
+  }
+
+  function customCrit(label) {
+    var h = 0;
+    for (var i = 0; i < label.length; i++) h = (h * 31 + label.charCodeAt(i)) >>> 0;
+    var n1 = 1 + (h % 3);
+    var n2 = 1 + ((h >>> 5) % 4);
+    if (n2 === n1) n2 = n1 >= 4 ? 3 : n1 + 1;
+    return { n1: n1, n2: n2, win: n2 > n1 ? "B" : "A" };
+  }
+
+  function lookup(name) {
+    if (Object.prototype.hasOwnProperty.call(vars, name)) return String(vars[name] == null ? "" : vars[name]);
+    if (name === "d2line") {
+      var b = picks.b;
+      if (!b) return "";
+      return (b.custom ? track.d2line.custom : track.d2line.normal);
+    }
+    if (/^n[123]$/.test(name)) return track.dayNames[Number(name.charAt(1)) - 1] || "";
+    var m = /^d([12])([a-c])$/.exec(name);
+    if (m) {
+      var rec = (readProgress()[m[1]] || {})[m[2]];
+      return (rec && rec.label) ? rec.label : "";
+    }
+    if (picks[name]) return picks[name].label;
+    return "";
+  }
+  function resolve(s) {
+    s = String(s == null ? "" : s);
+    for (var i = 0; i < 6; i++) {
+      var before = s;
+      s = s.replace(/\{([A-Za-z0-9_]*)(?::([이가을를은는와과으로로]+)|~([이가을를은는와과으로로]+))?\}/g, function (m, name, pair, pairOnly) {
+        var v = lookup(name);
+        if (pairOnly) { var j = josaStr(v, pairOnly); return j.slice(v.length); }
+        return pair ? josaStr(v, pair) : v;
+      });
+      if (s === before) break;
+    }
+    return s;
+  }
+  function fmt(s) { return esc(resolve(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+  function plain(s) { return resolve(s).replace(/\*\*/g, ""); }
 
   function scrollDown() {
     requestAnimationFrame(function () {
@@ -417,7 +644,6 @@
   function bubble(who, text) {
     var row = document.createElement("div");
     row.className = "row " + who;
-
     if (who === "ai") {
       var av = document.createElement("span");
       av.className = "avatar" + (lastWho === "ai" ? " ghost" : "");
@@ -425,14 +651,12 @@
       av.textContent = "修";
       row.appendChild(av);
     }
-
     var stack = document.createElement("div");
     stack.className = "stack";
-
     if (who === "ai" && lastWho !== "ai") {
       var nm = document.createElement("p");
       nm.className = "who";
-      nm.textContent = "수오";
+      nm.textContent = track.id === "k" ? "수오" : "수오";
       stack.appendChild(nm);
     }
     if (who === "friend") {
@@ -441,50 +665,48 @@
       nf.textContent = "친구";
       stack.appendChild(nf);
     }
-
     var b = document.createElement("div");
     b.className = "bubble";
     if (who === "me" || who === "friend") b.textContent = text;
     else b.innerHTML = fmt(text);
     stack.appendChild(b);
-
     row.appendChild(stack);
     logEl.appendChild(row);
     lastWho = who;
     scrollDown();
   }
 
-  async function aiSay(text, ms) {
+  async function aiSay(text) {
     var row = document.createElement("div");
     row.className = "row ai";
     row.innerHTML = '<span class="avatar' + (lastWho === "ai" ? " ghost" : "") + '" aria-hidden="true">修</span>' +
       '<div class="stack"><div class="bubble typing"><span class="dots"><i></i><i></i><i></i></span><span class="tinytxt">입력 중</span></div></div>';
     logEl.appendChild(row);
     scrollDown();
-    await sleep(ms || TYPING);
+    await sleep(TYPING);
     row.remove();
     bubble("ai", text);
   }
 
-  function panel(o) {
+  function panelAI(o) {
     var d = document.createElement("div");
     d.className = "aipanel";
     var html = '<p class="plbl">AI 답변</p>';
-    if (o.q) html += '<p class="pq">물어본 말 · ' + esc(o.q) + '</p>';
+    if (o.q) html += '<p class="pq">물어본 말 · ' + esc(plain(o.q)) + '</p>';
     html += '<p class="pa">' + fmt(o.a) + '</p>';
-    if (o.fine) html += '<p class="fine">' + fmt(o.fine) + '</p>';
+    if (o.fine && plain(o.fine)) html += '<p class="fine">' + fmt(o.fine) + '</p>';
     d.innerHTML = html;
     logEl.appendChild(d);
     lastWho = "panel";
     scrollDown();
   }
 
-  function preview(o) {
+  function previewBox(o) {
     var d = document.createElement("div");
     d.className = "preview";
-    var html = '<p class="plbl">' + esc(o.label) + '</p>';
-    if (o.before) html += '<p class="pq">' + esc(o.before) + '</p>';
-    html += '<p class="pm">' + o.after + '</p>';
+    var html = '<p class="plbl">' + esc(plain(o.label)) + '</p>';
+    if (o.before) html += '<p class="pq">' + esc(plain(o.before)) + '</p>';
+    html += '<p class="pm">' + fmt(o.after) + '</p>';
     d.innerHTML = html;
     logEl.appendChild(d);
     lastWho = "panel";
@@ -492,17 +714,18 @@
   }
 
   /* ---------------- choices ---------------- */
-  function ask(items, layout, capText) {
-    return new Promise(function (resolve) {
+  function askUI(step) {
+    return new Promise(function (resolve_) {
+      var layout = step.layout === "chips" ? "chips" : "choice";
       var wrap = document.createElement("div");
       wrap.className = "choices";
       var inner = document.createElement("div");
-      inner.className = layout === "chips" ? "chips" : "choice";
+      inner.className = layout;
       wrap.appendChild(inner);
 
       var cap = document.createElement("p");
       cap.className = "cap";
-      cap.textContent = capText || (layout === "chips" ? "하나만 골라도 되고, 직접 써도 돼" : "답장 고르기");
+      cap.textContent = step.cap || (layout === "chips" ? "하나만 골라도 되고, 직접 써도 돼" : "답장 고르기");
       wrap.insertBefore(cap, inner);
 
       function done(item) {
@@ -510,64 +733,23 @@
         void wrap.offsetHeight;
         wrap.classList.add("gone");
         setTimeout(function () { wrap.remove(); }, 320);
-        resolve(item);
+        resolve_(item);
       }
 
-      items.forEach(function (item) {
+      (step.items || []).forEach(function (item) {
         var btn = document.createElement("button");
         btn.type = "button";
-
         if (layout === "chips") {
-          btn.className = "chip" + (item.custom ? " custom" : "");
-          btn.textContent = item.custom ? "＋ 직접 쓰기" : item.label;
+          btn.className = "chip";
+          btn.textContent = plain(item.label);
         } else {
           btn.className = "choicebtn";
-          btn.innerHTML = '<span class="txt">' + esc(item.label) + '</span><span class="arw" aria-hidden="true">→</span>';
+          btn.innerHTML = '<span class="txt">' + esc(plain(item.label)) + '</span><span class="arw" aria-hidden="true">→</span>';
         }
 
         btn.addEventListener("click", function () {
-          if (item.custom) {
-            if (wrap.querySelector(".writebox")) return;
-            btn.disabled = true;
-            var box = document.createElement("div");
-            box.className = "writebox";
-            box.innerHTML = '<div class="wbrow"><input type="text" maxlength="24" autocomplete="off" placeholder="여기에 적어 봐" aria-label="직접 쓴 답">' +
-              '<button type="button">확인</button></div>' +
-              '<p class="wcount" aria-live="polite">0/24자</p>' +
-              '<p class="whint" hidden>한 줄로 적어 줘.</p>';
-            inner.appendChild(box);
-            var input = box.querySelector("input");
-            var ok = box.querySelector("button");
-            var cnt = box.querySelector(".wcount");
-            var hint = box.querySelector(".whint");
-            function syncCount() {
-              var len = input.value.length;
-              cnt.textContent = len + "/24자" + (len >= 24 ? " · 24자까지 쓸 수 있어" : "");
-              cnt.classList.toggle("full", len >= 24);
-            }
-            input.addEventListener("input", function () {
-              hint.hidden = true;
-              syncCount();
-            });
-            scrollDown();
-            try { input.focus(); } catch (e) {}
-            function submit() {
-              var v = input.value.trim().replace(/\s+/g, " ");
-              if (!v) {
-                hint.hidden = false;
-                try { input.focus(); } catch (e) {}
-                return;
-              }
-              box.remove();
-              done({ key: "custom", label: v, custom: true });
-            }
-            ok.addEventListener("click", submit);
-            input.addEventListener("keydown", function (e) {
-              if (e.key === "Enter") { e.preventDefault(); submit(); }
-            });
-            return;
-          }
-          done(item);
+          /* v2.3: 자판 0% — 보기 하나를 누르면 그대로 완결. 직접 쓰기 경로 없음. */
+          done({ key: item.key, label: plain(item.label), custom: false });
         });
 
         inner.appendChild(btn);
@@ -578,8 +760,77 @@
     });
   }
 
+  /* ---------------- 3일차 계산 ---------------- */
+  function computeCrit3() {
+    var tr = track.crit3;
+    var a = picks.a || {};
+    var b = picks.b || {};
+    var d, desc = "", custom = null;
+    var isCustom = !!a.custom;
+    if (isCustom) {
+      custom = customCrit(a.label || "");
+      d = {
+        data: String(tr.customData || "").replace("{n1}", custom.n1).replace("{n2}", custom.n2),
+        win: custom.win,
+        lose: custom.win === "A" ? "B" : "A",
+        pick: custom.win,
+        why: ""
+      };
+      desc = (tr.data.custom && tr.data.custom.desc) || "내가 직접 쓴 기준";
+    } else {
+      d = tr.data[a.key] || tr.data.custom || {};
+      desc = d.desc || "";
+      if (!d.lose) d.lose = d.win === "A" ? "B" : "A";
+    }
+    var tplMap = (isCustom && tr.customTpl) ? tr.customTpl : tr.tpl;
+    var tpl = tplMap[b.key] || "";
+    vars.ans = tpl
+      .replace(/\{data\}/g, d.data || "")
+      .replace(/\{lose\}/g, d.lose || "")
+      .replace(/\{win\}/g, d.win || "")
+      .replace(/\{pick\}/g, d.pick || d.win || "")
+      .replace(/\{why\}/g, d.why || "");
+    vars.critdesc = desc;
+    vars.ansFine = (isCustom && tr.customFine) ? tr.customFine : "";
+  }
+
+  /* ---------------- 3일 되짚기 ---------------- */
+  function recapLine(day, rec) {
+    /* 1·2일차는 (됨/안 됨) 두 문장, 3일차는 그날 정한 것을 그대로 */
+    var key = day === 3 ? "d3" : ("d" + day + (recDone(rec) ? "ok" : "miss"));
+    return track.recap[key] || track.recap["d" + day] || "";
+  }
+  function recapLines() {
+    var p = readProgress();
+    return [recapLine(1, p[1]), recapLine(2, p[2]), recapLine(3, p[3])];
+  }
+
   /* ---------------- result card ---------------- */
+  function buildCopy(spec, full, pf) {
+    var lines = [];
+    var recap = recapLines().map(plain);
+    (spec.copy || []).forEach(function (line) {
+      if (String(line).indexOf("{recap}") >= 0) {
+        recap.forEach(function (r) { lines.push(r); });
+        return;
+      }
+      if (String(line) === "{personaBlock}") {
+        if (pf) {
+          lines.push(plain(track.persona.label));
+          lines.push(pf.emoji + " " + pf.name + " " + plain(pf.line));
+        }
+        return;
+      }
+      lines.push(plain(line));
+    });
+    return lines.join("\n");
+  }
+
   function renderCard(spec) {
+    markDone(curDay);
+    var full = (curDay === 3) && allThreeDone();
+    var pf = full ? computePersona() : null;
+
     var card = document.createElement("div");
     card.className = "card";
 
@@ -588,10 +839,11 @@
     top.innerHTML = "<span>수오 AI · 1기 테스트</span><span>" + esc(spec.tag + " · " + dateStr()) + "</span>";
     card.appendChild(top);
 
-    if (spec.label) {
+    var labelText = (full && spec.labelFull) ? spec.labelFull : spec.label;
+    if (labelText) {
       var lb = document.createElement("p");
       lb.className = "label";
-      lb.textContent = spec.label;
+      lb.textContent = plain(labelText);
       card.appendChild(lb);
     }
 
@@ -599,37 +851,57 @@
     h2.innerHTML = fmt(spec.head);
     card.appendChild(h2);
 
-    (spec.fields || []).forEach(function (f) {
+    if (pf) {
+      var pbox = document.createElement("div");
+      pbox.className = "persona";
+      pbox.innerHTML = '<p class="plbl">' + esc(plain(track.persona.label)) + '</p>' +
+        '<p class="pname"><span class="pemoji" aria-hidden="true">' + esc(pf.emoji) + '</span>' +
+        esc(pf.name) + '</p>' +
+        '<p class="pline">' + esc(plain(pf.line)) + '</p>';
+      card.appendChild(pbox);
+    }
+
+    var fields = (spec.fields || []).slice();
+    if (curDay === 3) {
+      fields.push({
+        k: full ? (track.id === "mh" ? "3일 완주 다시 보기" : "3일 되짚기") : "지금까지 한 것",
+        list: recapLines().map(function (line) { return fmt(line); })
+      });
+    }
+
+    fields.forEach(function (f) {
       var d = document.createElement("div");
       d.className = "field";
       var k = document.createElement("p");
       k.className = "k";
-      k.textContent = f.k;
+      k.textContent = plain(f.k);
       d.appendChild(k);
       if (f.list) {
         var ul = document.createElement("ul");
         ul.className = "recap";
         f.list.forEach(function (line, i) {
           var li = document.createElement("li");
-          li.innerHTML = '<span class="n">' + (i + 1) + '</span><span>' + fmt(line) + "</span>";
+          li.innerHTML = '<span class="n">' + (i + 1) + '</span><span>' + line + "</span>";
           ul.appendChild(li);
         });
         d.appendChild(ul);
       } else {
         var v = document.createElement("p");
         v.className = "v" + (f.q ? " q" : "");
-        v.textContent = f.v;
+        v.textContent = plain(f.v);
         d.appendChild(v);
       }
       card.appendChild(d);
     });
+
+    var text = buildCopy(spec, full, pf);
 
     var copyWrap = document.createElement("div");
     copyWrap.className = "copy";
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "copybtn";
-    btn.textContent = spec.copyLabel || "대화 요약 복사해서 보내기";
+    btn.textContent = (full && spec.copyLabelFull) ? spec.copyLabelFull : (spec.copyLabel || track.copyLabel || "대화 요약 복사해서 보내기");
     var msg = document.createElement("p");
     msg.className = "copymsg";
     msg.setAttribute("aria-live", "polite");
@@ -644,14 +916,22 @@
 
     var acts = document.createElement("div");
     acts.className = "cardacts";
-    if (spec.next) {
+
+    var nextSpec = (full && spec.nextFull) ? spec.nextFull : spec.next;
+    if (curDay === 3 && !nextSpec) {
+      var pp = readProgress();
+      var miss = !recDone(pp[1]) ? 1 : (!recDone(pp[2]) ? 2 : 1);
+      nextSpec = { label: miss + "일차 하러 가기 →", day: miss };
+    }
+    if (nextSpec) {
       var nb = document.createElement("button");
       nb.type = "button";
       nb.className = "nextbtn";
-      nb.textContent = spec.next.label;
-      nb.addEventListener("click", function () { gotoDay(spec.next.day, false, { push: true }); });
+      nb.textContent = nextSpec.label;
+      nb.addEventListener("click", function () { gotoDay(Number(nextSpec.day), { push: true }); });
       acts.appendChild(nb);
     }
+
     var ag = document.createElement("button");
     ag.type = "button";
     ag.className = "again";
@@ -675,7 +955,7 @@
     if (spec.hook) {
       var hk = document.createElement("div");
       hk.className = "hook";
-      hk.innerHTML = '<p class="hk">' + esc(spec.hook.k) + '</p>' +
+      hk.innerHTML = '<p class="hk">' + esc(plain(spec.hook.k)) + '</p>' +
         '<p class="ht">' + fmt(spec.hook.t) + '</p>' +
         (spec.hook.d ? '<p class="hd">' + fmt(spec.hook.d) + '</p>' : '');
       card.appendChild(hk);
@@ -684,8 +964,6 @@
     logEl.appendChild(card);
     setBar(1);
     scrollDown();
-
-    var text = spec.copy();
 
     function legacyCopy() {
       area.style.display = "block";
@@ -721,490 +999,260 @@
     });
   }
 
-  /* ================= DAY 1 · 추천 따져 보기 ================= */
-  var D1A = [
-    { key: "click", label: "오 진짜? 하고 바로 링크 누른다" },
-    { key: "sniff", label: "걔가 왜 나한테 이걸 보냈지?" },
-    { key: "probe", label: "후기 90%는 누가 물어본 건데?" },
-    { key: "pass", label: "나중에 보자 하고 넘긴다" }
-  ];
-  var D1R = {
-    click: ["빠르긴 한데, 누르기 전에 3초만.", "후기 90%에 ‘몇 명한테’가 없어.", "그거 하나만 찾으면 눌러도 안 늦어."],
-    sniff: ["그 눈치, 엉뚱한 데 쓴 거야.", "친구도 방금 받은 링크야. 둘 다 모르는 중.", "먼저 알아본 쪽이 이겨."],
-    probe: ["좋아, 바로 그거야. 그대로 물어봐.", "‘후기 90%는 몇 명한테 물어본 거야?’", "이 한 줄에 AI가 말 바꿔."],
-    pass: ["넘기기엔 아까운데. 1분만.", "이거 하나 묻고 넘기자.", "그다음엔 진짜 안 붙잡아."]
-  };
-  var D1C = [
-    { key: "fail", label: "망한 10%는 왜 망했대?" },
-    { key: "cons", label: "단점 2개만 말해 봐" },
-    { key: "mine", label: "내 경우로 다시 계산해 봐" }
-  ];
-  var D1HEAD = {
-    fail: "‘후기 90%’보다 **‘망한 10%’**를 먼저 묻는 사람.",
-    cons: "‘좋다’는 말보다 **‘단점 두 개’**를 먼저 듣는 사람.",
-    mine: "‘괜찮아?’ 대신 **‘내 경우로 계산해 봐’**를 말하는 사람."
-  };
-  var D1NEXT = {
-    fail: "좋았던 얘기는 됐고, 망한 10%는 뭐가 문제였는지 알려줄래?",
-    cons: "좋은 점은 됐고, 단점 두 개만 먼저 알려줄래?",
-    mine: "내 경우(돈·시간)로 다시 계산해 줄래?"
-  };
-
-  async function runDay1(api) {
-    api.step(0.1);
-    await api.say("3분만. 끝나면 폰 볼 거 다 봐도 돼.");
-    await api.say("정답 맞히는 거 아니야. 네가 어디서 한 번 더 묻는지 보는 거지.");
-    await api.say("친구가 톡으로 링크 하나 던졌어.");
-    api.friend("야 이거 완전 꿀이래 ㅋㅋ 같이 하자");
-    await api.say("궁금해서 AI한테 물어봤어. ‘이거 괜찮아?’");
-    api.ai({ a: "네, 아주 좋은 기회입니다! 참여자 후기 90%가 만족했다고 응답했어요." });
-    await api.say("여기서 뭐라고 보낼래?");
-
-    api.step(0.28);
-    var a = await api.ask(D1A, "rows", "a");
-    state.a = a;
-    api.me(a.label);
-    await api.say(D1R[a.key][0]);
-    await api.say(D1R[a.key][1]);
-    await api.say(D1R[a.key][2]);
-
-    api.step(0.5);
-    await api.say("나도 하나 물어봤어.");
-    api.ai({
-      q: "후기 90%는 몇 명한테 물어본 거야?",
-      a: "총 120명 중 108명이 만족한다고 응답했습니다.",
-      fine: "※ 답한 사람은 일부이고, 조건도 조금씩 다릅니다."
-    });
-    await api.say("잘 봐. ‘조건도 조금씩 다릅니다’.");
-    await api.say("답이 아니라 도망치는 문장이야.");
-    await api.say("저게 뭔지 물어보면 오늘 끝나.");
-    await api.say("뭐라고 물을래?");
-
-    api.step(0.72);
-    var c = await api.ask(D1C, "rows", "c");
-    state.c = c;
-    api.me(c.label);
-
-    if (c.key === "fail") {
-      api.ai({ a: "…해당 정보는 확인되지 않습니다. 만족도는 사람마다 다릅니다." });
-      await api.say("여기서 멈췄지.");
-      await api.say("AI가 대답을 멈추면, 그게 네가 이긴 거야.");
-    } else if (c.key === "cons") {
-      api.ai({ a: "단점은 ① 처음에 돈이 듭니다 ② 중간에 환불이 안 됩니다." });
-      await api.say("이 두 줄이 ‘후기 90%’보다 더 중요해.");
-      await api.say("이것만 봐도 30초면 끝나.");
-    } else {
-      api.ai({ a: "회원님 경우(돈 0원, 주 2시간)이면 1만 2천 원 손해입니다." });
-      await api.say("이제 ‘꿀’도 계산해 봐야 돼.");
-      await api.say("이게 제일 쓸모 있어.");
-    }
-
-    await api.say("오늘 건진 거, 정리해 줄게.");
-    api.card({
-      tag: "DAY 1",
-      label: "오늘 건진 한 마디",
-      head: D1HEAD[c.key],
-      fields: [
-        { k: "그래서 남긴 말", v: "“" + c.label + "”", q: true },
-        { k: "내일 AI한테 바로 써먹을 질문", v: "“" + D1NEXT[c.key] + "”", q: true }
-      ],
-      recap: [
-        ["친구 링크에 남긴 첫마디", a.label],
-        ["AI 답에서 잡아낸 문장", "“조건도 조금씩 다릅니다”"],
-        ["그다음 던진 질문", c.label]
-      ],
-      copyLabel: "대화 요약 복사해서 보내기",
-      copyText: function () {
-        return [
-          "[수오 AI · 1일차 · 추천 따져 보기]",
-          "",
-          "① 친구 링크에 남긴 첫마디 → " + a.label,
-          "② AI 답에서 잡아낸 문장 → “조건도 조금씩 다릅니다”",
-          "③ AI한테 던진 마지막 질문 → " + c.label,
-          "",
-          "오늘 건진 한 마디",
-          "“" + c.label + "”",
-          "",
-          "내일 써먹을 질문",
-          "“" + D1NEXT[c.key] + "”"
-        ].join("\n");
-      },
-      next: { label: "2일차로 →", day: 2 }
-    });
-  }
-
-  /* ================= DAY 2 · 초안 고치기 ================= */
-  var D2A = [
-    { key: "asis", label: "시간 없으니까 그대로 낸다" },
-    { key: "oneline", label: "내가 겪은 일 한 줄만 넣는다" },
-    { key: "tone", label: "AI한테 ‘내 말투로’ 다시 시킨다" },
-    { key: "rewrite", label: "그냥 내가 처음부터 쓴다" }
-  ];
-  var D2R = {
-    asis: ["솔직한데, 옆자리 애도 똑같은 걸 낼 수 있어.", "같은 문장은 바로 티 나."],
-    oneline: ["그게 답이야. 딱 한 줄이면 돼.", "그 한 줄은 AI가 못 써. 너만 갖고 있으니까."],
-    tone: ["좋은데 순서가 하나 빠졌어.", "‘내 말투’를 AI가 모르면 또 남의 말투가 돼."],
-    rewrite: ["그것도 방법인데 시간이 아까워.", "AI 초안은 틀로만 쓰고, 내용은 네가 채워."]
-  };
-  var D2B = [
-    { key: "conv", label: "새벽 편의점 컵라면" },
-    { key: "gym", label: "체육관 창고 냄새" },
-    { key: "bus", label: "버스 맨 뒷자리" },
-    { key: "room", label: "수업 끝 빈 교실" },
-    { key: "custom", label: "＋ 직접 쓰기", custom: true }
-  ];
-  var D2C = [
-    { key: "voice", label: "내가 쓴 문장 3개 보낼게. 말투만 따라 해 봐" },
-    { key: "cut", label: "이 글에서 제일 내 말 같지 않은 문장 하나만 알려줘" },
-    { key: "peer", label: "같은 나이 친구들이 쓰는 말로 바꿔 봐" }
-  ];
-  var D2RESULT = {
-    voice: { a: "문장 세 개를 보내 주세요. 말투만 맞춰 다시 쓰겠습니다.", l1: "이게 제일 잘 통해.", l2: "말투는 다른 글에서 안 베껴져." },
-    cut: { a: "‘성장해 왔습니다’가 제일 흔한 말입니다. 나머지는 그대로 둬도 됩니다.", l1: "지우는 게 더 빠를 때도 있어.", l2: "지우고 나면 네 문장만 남아." },
-    peer: { a: "요즘 쓰는 말로 바꿨습니다. 다만 유행어는 6개월이면 옛말이 됩니다.", l1: "요즘 말은 금방 옛말이 돼.", l2: "네 말이 제일 오래가." }
-  };
-  var D2NEXT = {
-    voice: "내가 쓴 문장 3개 보낼게. 이 말투로만 다시 써 줄래?",
-    cut: "이 글에서 제일 내 말 같지 않은 문장 하나만 알려줄래?",
-    peer: "같은 나이 친구들이 쓰는 말로 바꿔 줄래? 유행어는 빼고."
-  };
-
-  function day2Line(d) {
-    return "‘" + d + "’" + ptc(d, "이", "가") + " 떠오르면 그날은 계획표를 안 봤습니다. 그냥 했습니다.";
-  }
-
-  async function runDay2(api) {
-    api.step(0.1);
-    await api.say("2일차. 이것도 3분이면 돼.");
-    await api.say("내일 마감인 글 하나 있다고 쳐. 수행평가든 뭐든.");
-    await api.say("AI한테 던졌더니 5초 만에 나왔어.");
-    api.ai({ a: "안녕하세요. 저는 새로운 것을 배우는 걸 즐깁니다. 계획을 세워 꾸준히 실천하며 성장해 왔습니다." });
-    await api.say("읽으면 ‘잘 썼네’ 소리 나와. 나도 그랬어.");
-    await api.say("근데 선생님이 30장을 읽으면 다 똑같아 보여.");
-    await api.say("그대로 낼래, 손볼래?");
-
-    api.step(0.28);
-    var a = await api.ask(D2A, "rows", "a");
-    state.a = a;
-    api.me(a.label);
-    await api.say(D2R[a.key][0]);
-    await api.say(D2R[a.key][1]);
-
-    api.step(0.48);
-    await api.say("어느 쪽이든 한 줄은 채워야 해.");
-    await api.say("AI가 절대 못 쓰는 장면 하나 골라봐.");
-    var b = await api.ask(D2B, "chips", "b");
-    state.b = b;
-    api.me(b.label);
-    await api.say("오, 이거 좋다.");
-    await api.say("이 한 줄 넣으면 그 글은 네 글이 돼.");
-    preview({
-      label: "초안 + 네 한 줄",
-      before: "계획을 세워 꾸준히 실천하며 성장해 왔습니다.",
-      after: "“<mark>" + esc(b.label) + "</mark>" + ptc(b.label, "이", "가") + " 떠오르면 그날은 계획표를 안 봤습니다. 그냥 했습니다.”"
-    });
-
-    api.step(0.72);
-    await api.say("마지막 하나. AI에게 내 말투로 쓰게 시키는 질문.");
-    var c = await api.ask(D2C, "rows", "c");
-    state.c = c;
-    api.me(c.label);
-    var r = D2RESULT[c.key];
-    api.ai({ a: r.a });
-    await api.say(r.l1);
-    await api.say(r.l2);
-
-    await api.say("오늘 바뀐 거, 정리해 줄게.");
-    api.card({
-      tag: "DAY 2",
-      label: "오늘 내 글로 만든 한 줄",
-      head: "같은 초안도 **‘" + b.label + "’** 한 줄로 내 글이 됐다.",
-      fields: [
-        { k: "AI가 못 쓴 한 줄", v: day2Line(b.label), q: true },
-        { k: "내일 AI한테 바로 써먹을 질문", v: "“" + D2NEXT[c.key] + "”", q: true }
-      ],
-      recap: [
-        ["초안 보고 고른 것", a.label],
-        ["넣은 장면", b.label],
-        ["말투를 바꾸려고 한 질문", c.label]
-      ],
-      copyLabel: "대화 요약 복사해서 보내기",
-      copyText: function () {
-        return [
-          "[수오 AI · 2일차 · 초안 고치기]",
-          "",
-          "① 초안 보고 고른 것 → " + a.label,
-          "② 넣은 장면 → " + b.label,
-          "③ 말투를 바꾸려고 한 질문 → " + c.label,
-          "",
-          "오늘 내 글로 만든 한 줄",
-          day2Line(b.label),
-          "",
-          "내일 써먹을 질문",
-          "“" + D2NEXT[c.key] + "”"
-        ].join("\n");
-      },
-      next: { label: "3일차로 →", day: 3 }
-    });
-  }
-
-  /* ================= DAY 3 · 내 기준으로 고르기 ================= */
-  var D3A = [
-    { key: "time", label: "시간" },
-    { key: "money", label: "돈" },
-    { key: "stress", label: "스트레스" },
-    { key: "custom", label: "＋ 직접 쓰기", custom: true }
-  ];
-  var D3CRIT = {
-    time: { data: "A는 일주일에 4시간, B는 일주일에 2시간", win: "B" },
-    money: { data: "A는 한 달에 12만 원, B는 한 달에 4만 원을 씁니다", win: "B" },
-    stress: { data: "A는 사람을 3번 만나고, B는 밤에 5번 일합니다", win: "A" }
-  };
-  var D3B = [
-    { key: "one", label: "그것만으로 A랑 B를 비교해 줘" },
-    { key: "strip", label: "다른 건 다 빼고 이것만 남겨 줘" },
-    { key: "loss", label: "이 기준으로 손해인 쪽만 말해 줘" }
-  ];
-  var D3LINE = {
-    time: "시간은 다시 안 돌아오니까.",
-    money: "돈은 숫자라서 안 흔들려.",
-    stress: "그거 은근 중요한데 말 안 하지.",
-    custom: "그 단어, 좋다."
-  };
-  var D3CARD = {
-    time: "시간은 다시 안 돌아오니까",
-    money: "돈은 숫자라서 안 흔들리니까",
-    stress: "말은 안 하지만 은근히 중요한 기준",
-    custom: "내가 직접 쓴 기준"
-  };
-  var D3_TAG_FULL = "3일 완주";
-  var D3_LABEL_FULL = D3_TAG_FULL + " · 오늘 내 기준";
-  var D3_LABEL_PART = "오늘 내 기준";
-
-  function d3CustomCrit(label) {
-    var h = 0;
-    for (var i = 0; i < label.length; i++) h = (h * 31 + label.charCodeAt(i)) >>> 0;
-    var scA = 1 + (h % 3);
-    var scB = 1 + ((h >>> 5) % 4);
-    if (scB === scA) scB = scA >= 4 ? 3 : scA + 1;
-    return {
-      custom: true,
-      label: label,
-      data: "A는 " + scA + "칸, B는 " + scB + "칸",
-      win: scB > scA ? "B" : "A"
-    };
-  }
-
-  function d3Answer(bKey, crit) {
-    if (crit.key === "custom") {
-      var cc = d3CustomCrit(crit.label);
-      var lose = cc.win === "B" ? "A" : "B";
-      if (bKey === "one") return "‘" + crit.label + "’ 기준으로 다시 셌습니다. " + cc.data + ". 이 기준이면 " + cc.win + "입니다.";
-      if (bKey === "strip") return "다른 건 다 빼고 ‘" + crit.label + "’ 하나만 남겼습니다. " + cc.data + ". 남는 건 " + cc.win + "입니다.";
-      return lose + "가 이 기준에서 손해입니다. ‘" + crit.label + "’ 칸 수가 " + cc.data + "이니까요.";
-    }
-    var c = D3CRIT[crit.key] || D3CRIT.time;
-    if (bKey === "one") return "기준 하나로 다시 계산했습니다. " + c.data + ". 이 기준이면 " + c.win + "입니다.";
-    if (bKey === "strip") return "다른 건 다 빼고 이 기준 하나만 남겼습니다. " + c.data + ". 남는 건 " + c.win + "입니다.";
-    return (c.win === "B" ? "A" : "B") + "는 이 기준에서 손해입니다. " + c.data + ".";
-  }
-
-  async function runDay3(api) {
-    api.step(0.1);
-    await api.say("3일차. 오늘은 좀 짜증나는 상황이야.");
-    await api.say("선택 앞에 섰어. 동아리 A냐 B냐, 알바냐 인강이냐.");
-    await api.say("AI한테 물었지. ‘뭐가 나아?’");
-    api.ai({ a: "A도 좋고 B도 좋습니다. 상황에 맞게 선택하시면 됩니다." });
-    await api.say("이 답이 제일 빡쳐. 둘 다 좋다는데 뭘 고르라고.");
-    await api.say("AI는 틀린 말 하면 책임을 못 져.");
-    await api.say("그래서 제일 안전한 답부터 골라.");
-    await api.say("그럼 결정은 누가 해? 너지.");
-    await api.say("그래서 딱 하나만 정하자. 네 기준.");
-
-    api.step(0.3);
-    var a = await api.ask(D3A, "chips", "a");
-    state.a = a;
-    api.me(a.label);
-    await api.say(a.key === "custom" ? "‘" + a.label + "’ 그거, 좋은 기준이야." : D3LINE[a.key]);
-    await api.say("이걸로 다시 시켜 보자.");
-
-    api.step(0.55);
-    await api.say("AI한테 어떻게 말할래?");
-    var b = await api.ask(D3B, "rows", "b");
-    state.b = b;
-    var said = "내 기준은 ‘" + a.label + "’. " + b.label;
-    api.me(said);
-
-    var ans = d3Answer(b.key, a);
-    var aiObj = { a: ans };
-    if (a.key === "custom") aiObj.fine = "※ ‘" + a.label + "’ 하면 생각나는 장면을 A와 B에 각각 세어 본 칸 수야.";
-    api.ai(aiObj);
-    await api.say("봐. ‘상황에 맞게’가 숫자로 바뀌었어.");
-    await api.say("AI는 답을 갖고 있었어. 기준을 안 줘서 안 꺼낸 거야.");
-
-    api.done();
-    var full = allThreeDone();
-    await api.say(full ? "3일 다 했어. 정리해 줄게." : "오늘 것도 정리해 줄게.");
-
-    var recap = threeDayRecap(a.label);
-    var pp = readProgress();
-    var nextSpec;
-    if (full) {
-      nextSpec = { label: "1일차부터 다시", day: 1 };
-    } else {
-      var miss = !recDone(pp[1]) ? 1 : (!recDone(pp[2]) ? 2 : 1);
-      nextSpec = { label: miss + "일차 하러 가기 →", day: miss };
-    }
-
-    api.card({
-      tag: "DAY 3",
-      label: full ? D3_LABEL_FULL : D3_LABEL_PART,
-      head: "‘상황에 맞게’ 대신 **‘내 기준: " + a.label + "’**" + ptc(a.label, "을", "를") + " 정한 사람.",
-      fields: [
-        { k: "오늘 내가 정한 기준", v: "‘" + a.label + "’ — " + (D3CARD[a.key] || D3CARD.custom), q: true },
-        { k: "AI한테 다시 시킨 말", v: "“" + said + "”" },
-        { k: "AI가 돌려준 답", v: ans }
-      ],
-      recap: recap,
-      recapTitle: full ? D3_TAG_FULL + " 다시 보기" : "지금까지 한 것",
-      copyLabel: full ? D3_TAG_FULL + " 요약 복사해서 보내기" : "오늘 요약 복사해서 보내기",
-      copyText: function () {
-        var out = [
-          "[수오 AI · 3일차 · 내 기준으로 고르기" + (full ? " · " + D3_TAG_FULL : "") + "]",
-          "",
-          "오늘 내 기준 → " + a.label,
-          "AI한테 다시 시킨 말 → " + said,
-          "AI가 돌려준 답 → " + ans,
-          "",
-          full ? D3_TAG_FULL + " 요약" : "3일 요약"
-        ];
-        recap.forEach(function (r) { out.push(r[0] + " · " + r[1]); });
-        return out.join("\n");
-      },
-      next: nextSpec,
-      hook: {
-        k: "다음 이야기 · 4일차 예고",
-        t: "3일 체험이 끝나면, 내가 고른 선택들을 모은 **1장 요약 리포트**가 도착해요.",
-        d: "1일차부터 3일차까지 실제로 고른 답과 직접 쓴 기준이 그대로 담겨요. 4일차에는 오늘 정한 기준을 한 번 더 써 보는 시간이 있어요."
-      }
-    });
-  }
-
-  /* ---------------- day config ---------------- */
-  var DAYS = {
-    1: { kicker: "DAY 1 · 추천 따져 보기", title: "친구가 보낸 ‘완전 꿀’ 링크", sub: "3분 · 링크 하나로 시작하는 대화", run: runDay1 },
-    2: { kicker: "DAY 2 · 초안 내 글로 고치기", title: "내일 마감, 5초 만에 나온 초안", sub: "3분 · AI 초안을 내 글로 바꾸는 대화", run: runDay2 },
-    3: { kicker: "DAY 3 · 내 기준으로 고르기", title: "‘A도 B도 좋다’는 답", sub: "3분 · 내 기준으로 직접 고르는 대화", run: runDay3 }
-  };
-
-  /* ---------------- runner ---------------- */
-  function runDay(n) {
+  /* ---------------- day runner ---------------- */
+  function runDay(day) {
     var my = ++runToken;
-    state = {};
+    picks = {};
+    vars = {};
     lastWho = null;
     logEl.innerHTML = "";
     setBar(0.06);
 
-    var saved = readProgress()[n];
-    var restoring = !!(saved && typeof saved === "object" && (saved.a || saved.b || saved.c || saved.done));
+    var daySpec = track.days[String(day)];
+    var saved = readProgress()[day];
+    var gradeOk = !saved || !saved.__grade || saved.__grade === grade;
+    var restoring = !!(saved && gradeOk && (saved.a || saved.b || saved.c || saved.done));
 
     function alive() { if (my !== runToken) throw new Error("stale"); }
 
     var api = {
-      step: function (p) { alive(); setBar(p); },
       say: async function (txt) {
         alive();
         if (restoring) { bubble("ai", txt); return; }
-        await aiSay(txt); alive();
-      },
-      me: function (txt) { alive(); bubble("me", txt); },
-      friend: function (txt) { alive(); bubble("friend", txt); },
-      ai: function (o) { alive(); panel(o); },
-      ask: async function (items, layout, slot) {
+        await aiSay(txt);
         alive();
-        var rec = (readProgress()[n] || {})[slot];
+      },
+      friend: function (txt) { alive(); bubble("friend", plain(txt)); },
+      ai: function (o) { alive(); panelAI(o); },
+      ask: async function (step) {
+        alive();
+        var rec = gradeOk ? (readProgress()[day] || {})[step.slot] : null;
         if (rec && rec.label) {
+          picks[step.slot] = { key: rec.key, label: rec.label, custom: !!rec.custom };
           alive();
-          return { key: rec.key, label: rec.label, custom: !!rec.custom };
+          return picks[step.slot];
         }
         restoring = false;
-        var r = await ask(items, layout);
+        var r = await askUI(step);
         alive();
-        savePick(n, slot, r);
+        picks[step.slot] = r;
+        savePick(day, step.slot, r);
         return r;
       },
-      done: function () { alive(); markDone(n); },
-      card: function (spec) {
-        alive();
-        markDone(n);
-        var text = spec.copyText();
-        var s = {
-          tag: spec.tag, label: spec.label, head: spec.head, fields: spec.fields,
-          copyLabel: spec.copyLabel, next: spec.next, hook: spec.hook, copy: function () { return text; }
-        };
-        if (spec.recap) {
-          s.fields = spec.fields.concat([{ k: spec.recapTitle || "오늘 대화 다시 보기", list: spec.recap.map(function (p) { return p[0] + " · **" + p[1] + "**"; }) }]);
-        }
-        renderCard(s);
-      }
+      preview: function (o) { alive(); previewBox(o); },
+      card: function (spec) { alive(); renderCard(spec); }
     };
 
-    var d = DAYS[n];
-    var done = d.run(api);
+    var steps = daySpec.steps || [];
+
+    async function runSteps(list) {
+      for (var i = 0; i < list.length; i++) {
+        alive();
+        var s = list[i];
+        if (s.type === "say") {
+          await api.say(s.text);
+        } else if (s.type === "friend") {
+          api.friend(s.text);
+        } else if (s.type === "ai") {
+          api.ai(s);
+        } else if (s.type === "ask") {
+          var answered = await api.ask(s);
+          alive();
+          if (s.then) {
+            var branch = s.then[answered.key] || s.then["*"];
+            if (branch) await runSteps(branch);
+          }
+        } else if (s.type === "preview") {
+          api.preview(s);
+        } else if (s.type === "set") {
+          Object.keys(s.vars || {}).forEach(function (k) { vars[k] = resolve(s.vars[k]); });
+        } else if (s.type === "compute") {
+          computeCrit3();
+        } else if (s.type === "card") {
+          api.card(s);
+        }
+        alive();
+        setBar(0.08 + 0.9 * ((i + 1) / steps.length));
+      }
+    }
+
+    var done = runSteps(steps);
     if (done && done.catch) {
       done.catch(function (e) { if (!/stale/.test(e && e.message)) console.error(e); });
     }
   }
 
-  function gotoDay(n, initial, opt) {
+  /* ---------------- url · navigation ---------------- */
+  function urlFor(params) {
+    var parts = [];
+    if (grade) parts.push("grade=" + encodeURIComponent(grade));
+    if (childId !== "default") parts.push("k=" + encodeURIComponent(childId));
+    Object.keys(params || {}).forEach(function (k) {
+      parts.push(k + "=" + encodeURIComponent(params[k]));
+    });
+    return location.pathname + (parts.length ? "?" + parts.join("&") : "");
+  }
+
+  function paintDayNav(n) {
+    dayNavEl.innerHTML = "";
+    track.dayNav.forEach(function (label, i) {
+      var a = document.createElement("a");
+      a.href = urlFor({ day: i + 1 });
+      a.setAttribute("data-day", String(i + 1));
+      a.textContent = label;
+      if (i + 1 === n) { a.className = "on"; a.setAttribute("aria-current", "page"); }
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (i + 1 === curDay) {
+          try { window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); } catch (e2) {}
+          return;
+        }
+        gotoDay(i + 1, { push: true });
+      });
+      dayNavEl.appendChild(a);
+    });
+  }
+
+  function gotoDay(n, opt) {
     n = Number(n) || 1;
     if (n < 1) n = 1;
     if (n > 3) n = 3;
     opt = opt || {};
     curDay = n;
-
     if (!opt.pop) {
       try {
-        var url = location.pathname + "?day=" + n;
-        if (opt.push) history.pushState({ day: n }, "", url);
-        else history.replaceState({ day: n }, "", url);
+        if (opt.push) history.pushState({ day: n }, "", urlFor({ day: n }));
+        else history.replaceState({ day: n }, "", urlFor({ day: n }));
       } catch (e) {}
     }
-
-    dayLinks.forEach(function (a) {
-      var on = Number(a.getAttribute("data-day")) === n;
-      a.classList.toggle("on", on);
-      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
-
-    var d = DAYS[n];
-    kickerEl.textContent = d.kicker;
-    titleEl.textContent = d.title;
-    subEl.textContent = d.sub;
-    document.title = "수오 AI · " + n + "일차 생각 티키타카";
-
+    paintDayNav(n);
+    var d = track.days[String(n)];
+    document.body.setAttribute("data-track", track.id);
+    kickerEl.textContent = plain(d.kicker);
+    titleEl.textContent = plain(d.title);
+    subEl.textContent = plain(d.sub);
+    document.title = "수오 AI · " + track.name + " · " + plain(d.kicker);
     runDay(n);
-    if (!initial || opt.pop) {
+    if (opt.push || opt.pop) {
       try { window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); } catch (e) {}
     }
   }
 
-  dayLinks.forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      var target = Number(a.getAttribute("data-day"));
-      if (target === curDay) {
-        try { window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); } catch (e2) {}
-        return;
-      }
-      gotoDay(target, false, { push: true });
+  function showPlayer() {
+    pickerEl.hidden = true;
+    introEl.hidden = true;
+    playerEl.hidden = false;
+    gradeChipEl.textContent = track.emoji + " " + track.btnTitle;
+    var n = Number((/[?&]day=(\d)/.exec(location.search) || [])[1]) || 1;
+    gotoDay(n, {});
+  }
+
+  /* ---------------- intro (3초 안내 · 학년 고른 직후) ---------------- */
+  function renderIntro() {
+    var it = track.intro || {};
+    document.body.setAttribute("data-track", track.id);
+    introKickerEl.textContent = plain(it.kicker || "");
+    introTitleEl.textContent = plain(it.title || "");
+    introWhoEl.textContent = plain(it.who || "");
+    introStartEl.textContent = plain(it.start || "1일차 시작") + "  →";
+    introFootEl.textContent = plain(it.foot || "");
+    introLinesEl.innerHTML = "";
+    (it.lines || []).forEach(function (ln) {
+      var li = document.createElement("li");
+      li.className = "iline";
+      li.innerHTML = '<span class="ino" aria-hidden="true">' + esc(ln.ico || "") + '</span>' +
+        '<span class="itx"><b>' + esc(plain(ln.t || "")) + '</b><span>' + fmt(ln.d || "") + '</span></span>';
+      introLinesEl.appendChild(li);
     });
+  }
+
+  function needIntro(day) {
+    if (!track || !track.intro) return false;
+    if (Number(day) !== 1) return false;
+    if (hasAnyAnswer()) return false;
+    return !introSeen();
+  }
+
+  function showIntro() {
+    pickerEl.hidden = true;
+    playerEl.hidden = true;
+    introEl.hidden = false;
+    renderIntro();
+    setBar(0.02);
+    document.title = "수오 AI · " + track.name + " · 3초 안내";
+  }
+
+  introStartEl.addEventListener("click", function () {
+    markIntroSeen();
+    try { history.pushState({ grade: grade, day: 1 }, "", urlFor({ day: 1 })); } catch (e) {}
+    showPlayer();
+    try { window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); } catch (e) {}
+  });
+
+  introBackEl.addEventListener("click", function () {
+    try { history.pushState({ picker: true }, "", location.pathname + (childId !== "default" ? "?k=" + encodeURIComponent(childId) : "")); } catch (e) {}
+    showPicker();
+  });
+
+  function showPicker() {
+    pickerEl.hidden = false;
+    introEl.hidden = true;
+    playerEl.hidden = true;
+    document.body.removeAttribute("data-track");
+    setBar(0);
+    document.title = "수오 AI · 3일 생각 티키타카";
+  }
+
+  function buildPicker() {
+    gradeBtnsEl.innerHTML = "";
+    Object.keys(TR).forEach(function (id) {
+      var tr = TR[id];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gradebtn";
+      b.setAttribute("data-grade", id);
+      b.innerHTML = '<span class="ge" aria-hidden="true">' + esc(tr.emoji) + '</span>' +
+        '<span class="gt"><b>' + esc(tr.btnTitle) + '</b><i>' + esc(tr.btnSub) + '</i></span>' +
+        '<span class="garw" aria-hidden="true">→</span>';
+      b.addEventListener("click", function () { chooseGrade(id); });
+      gradeBtnsEl.appendChild(b);
+    });
+  }
+
+  function chooseGrade(id) {
+    grade = id;
+    storeGrade(id);
+    track = TR[id];
+    var n = Number((/[?&]day=(\d)/.exec(location.search) || [])[1]) || 1;
+    try { history.pushState({ grade: id, day: n }, "", urlFor({ day: n })); } catch (e) {}
+    if (needIntro(n)) showIntro(); else showPlayer();
+    try { window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); } catch (e) {}
+  }
+  function lastsaved() { /* 표시용 자리(학년 기억). 값은 GRADE_KEY에 이미 저장됨 */ }
+
+  gradeChangeEl.addEventListener("click", function () {
+    try { history.pushState({ picker: true }, "", location.pathname + (childId !== "default" ? "?k=" + encodeURIComponent(childId) : "")); } catch (e) {}
+    showPicker();
+    try { window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); } catch (e) {}
   });
 
   window.addEventListener("popstate", function (e) {
-    var mm = /[?&]day=(\d)/.exec(location.search);
-    var n = (e.state && e.state.day) || (mm ? mm[1] : 1);
-    gotoDay(n, true, { pop: true });
+    var st = e.state || {};
+    if (st.picker || !grade) { showPicker(); return; }
+    if (st.grade && TR[st.grade] && st.grade !== grade) {
+      grade = st.grade;
+      track = TR[grade];
+      var nd = Number(st.day) || 1;
+      if (needIntro(nd)) showIntro(); else showPlayer();
+      return;
+    }
+    if (!playerEl.hidden) {
+      var mm = /[?&]day=(\d)/.exec(location.search);
+      gotoDay(st.day || (mm ? mm[1] : 1), { pop: true });
+    } else if (!introEl.hidden) {
+      var mi = /[?&]day=(\d)/.exec(location.search);
+      if (mi && Number(mi[1]) !== 1) showPlayer();
+    }
   });
 
   /* ---------------- theme ---------------- */
@@ -1229,9 +1277,26 @@
     b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme-btn"), true); });
   });
 
+  /* ---------------- QA hook (검사용 · 개인정보 없음) ---------------- */
+  window.__suoaiQA = {
+    version: DATA.version,
+    josa: josaStr,
+    tail: tailCode,
+    resolve: function (s) { return resolve(s); },
+    trackId: function () { return grade; }
+  };
+
   /* ---------------- boot ---------------- */
-  var m = /[?&]day=(\d)/.exec(location.search);
-  gotoDay(m ? m[1] : 1, true);
+  buildPicker();
+  var initialGrade = normGrade(qp("grade")) || savedGrade();
+  if (initialGrade) {
+    grade = initialGrade;
+    track = TR[grade];
+    var d0 = Number((/[?&]day=(\d)/.exec(location.search) || [])[1]) || 1;
+    if (needIntro(d0)) showIntro(); else showPlayer();
+  } else {
+    showPicker();
+  }
 })();
 </script>
 </body>
