@@ -1278,11 +1278,11 @@
     const toastEl = document.getElementById("toast");
     const modalRootEl = document.getElementById("modalRoot");
 
-    /* ---------- 사운드 (v19.4 · Web Audio API 합성 — v19.3 옛날 벨 음색 그대로 + 잠금 해제·볼륨만 보강) ---------- */
+    /* ---------- 사운드 (v19.4 · Web Audio API 합성 — v19.3 순정 직결: 리미터 없이 ctx.destination 바로 연결) ---------- */
     const SOUND_KEY = STORAGE_PREFIX + "sound";
     let audioCtx = null;
-    let audioBus = null;
     let silentBuf = null;
+    let unlockPending = false;
     let soundOn = (function () { try { return lsGet(SOUND_KEY) !== "off"; } catch (e) { return true; } })();
 
     function getAudioCtx() {
@@ -1298,27 +1298,6 @@
       } catch (e) { return null; }
     }
 
-    /* 모든 합성음을 마스터 버스 → 리미터(컴프레서) → 출력으로 보내 클리핑 없이 또렷하게 */
-    function audioDest(ctx) {
-      if (audioBus) return audioBus;
-      try {
-        if (ctx.createDynamicsCompressor) {
-          const limiter = ctx.createDynamicsCompressor();
-          limiter.threshold.value = -6;
-          limiter.knee.value = 10;
-          limiter.ratio.value = 12;
-          limiter.attack.value = 0.002;
-          limiter.release.value = 0.12;
-          const bus = ctx.createGain();
-          bus.gain.value = 0.95;
-          bus.connect(limiter);
-          limiter.connect(ctx.destination);
-          audioBus = bus;
-        }
-      } catch (e) { audioBus = null; }
-      return audioBus || ctx.destination;
-    }
-
     /* v19.3 옛날 벨 엔벨로프: 0.0001 → 0.02초 어택 → dur까지 지수 감쇠(0.0001)로 맑게 떨어짐 (평평한 유지 구간 없음) */
     function playTone(ctx, freq, at, dur, type, vol) {
       try {
@@ -1327,10 +1306,10 @@
         osc.type = type || "sine";
         osc.frequency.setValueAtTime(freq, at);
         gain.gain.setValueAtTime(0.0001, at);
-        gain.gain.exponentialRampToValueAtTime(vol || 0.24, at + 0.02);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.18, at + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
         osc.connect(gain);
-        gain.connect(audioDest(ctx));
+        gain.connect(ctx.destination);
         osc.start(at);
         osc.stop(at + dur + 0.03);
       } catch (e) {}
@@ -1359,37 +1338,41 @@
       } catch (e) {}
     }
 
-    /* 정답·오답·완료만 소리 — 일반 버튼 터치음 없음(옛날과 같음). 음높이·길이·음색은 v19.3 그대로, 볼륨만 0.22~0.24로 보강 */
+    /* 정답·오답·완료만 소리 — 일반 버튼 터치음 없음(옛날과 같음). 음높이·길이·음색은 v19.3 그대로, 볼륨은 v19.3 순정에 가깝게 0.14~0.18 */
     function playCorrect() {
       playSequence([
-        { f: 659.25, d: 0.16, type: "sine", v: 0.24 },
-        { f: 987.77, d: 0.28, type: "sine", v: 0.24, at: 0.11 }
+        { f: 659.25, d: 0.16, type: "sine", v: 0.18 },
+        { f: 987.77, d: 0.28, type: "sine", v: 0.18, at: 0.11 }
       ]);
     }
     function playWrong() {
       playSequence([
-        { f: 392.0, d: 0.16, type: "triangle", v: 0.22 },
-        { f: 329.63, d: 0.22, type: "triangle", v: 0.22, at: 0.12 }
+        { f: 392.0, d: 0.16, type: "triangle", v: 0.14 },
+        { f: 329.63, d: 0.22, type: "triangle", v: 0.14, at: 0.12 }
       ]);
     }
     function playComplete() {
       playSequence([
-        { f: 523.25, d: 0.2, type: "sine", v: 0.24 },
-        { f: 659.25, d: 0.2, type: "sine", v: 0.24, at: 0.11 },
-        { f: 783.99, d: 0.2, type: "sine", v: 0.24, at: 0.22 },
-        { f: 1046.5, d: 0.2, type: "sine", v: 0.24, at: 0.33 }
+        { f: 523.25, d: 0.2, type: "sine", v: 0.18 },
+        { f: 659.25, d: 0.2, type: "sine", v: 0.18, at: 0.11 },
+        { f: 783.99, d: 0.2, type: "sine", v: 0.18, at: 0.22 },
+        { f: 1046.5, d: 0.2, type: "sine", v: 0.18, at: 0.33 }
       ]);
     }
     /* 상단 소리 토글을 켤 때 확인음 — 옛 playCorrect의 맑은 987.77Hz 짧은 벨 한 음 */
     function playDing() {
-      playSequence([{ f: 987.77, d: 0.28, type: "sine", v: 0.24 }]);
+      playSequence([{ f: 987.77, d: 0.28, type: "sine", v: 0.18 }]);
     }
 
-    /* 모바일·WebView 잠금 풀기: pointerdown·touchend·click마다 AudioContext 생성 + resume + 1샘플 무음 버퍼 재생 */
+    /* 모바일·WebView 잠금 풀기: AudioContext가 running이 아닐 때만 1샘플 무음 버퍼를 1회 재생.
+       이미 running이면 클릭(pointerdown·touchend·click)마다 무음 버퍼를 쏘지 않아 클릭 잡음 0건. */
     function unlockAudio() {
       try {
         const ctx = getAudioCtx();
         if (!ctx || ctx.state === "closed") return;
+        if (ctx.state === "running") { unlockPending = false; return; }
+        if (unlockPending) return;
+        unlockPending = true;
         try {
           if (!silentBuf) silentBuf = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
           const src = ctx.createBufferSource();
