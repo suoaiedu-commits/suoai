@@ -74,7 +74,25 @@
       white-space: nowrap;
     }
     .head-cta:active { transform: scale(.97); }
-    .reset-row { display: flex; justify-content: flex-end; margin-top: -8px; }
+    .reset-row { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: -8px; }
+    .sound-toggle {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .sound-toggle:active { transform: scale(.97); }
+    .sound-toggle[aria-pressed="false"] { background: var(--soft); opacity: .68; }
     .head-reset {
       min-height: 44px;
       padding: 0 13px;
@@ -970,7 +988,7 @@
       </div>
       <button class="head-cta" data-act="flowToggle" id="headCta">체험 시작</button>
     </header>
-    <div class="reset-row"><button class="head-reset" type="button" data-act="resetAll" id="resetAllBtn">🔄 처음부터 다시 하기</button></div>
+    <div class="reset-row"><button class="sound-toggle" type="button" data-act="soundToggle" id="soundToggle" aria-pressed="true" aria-label="소리 켜짐" title="소리 켜짐">🔊</button><button class="head-reset" type="button" data-act="resetAll" id="resetAllBtn">🔄 처음부터 다시 하기</button></div>
 
     <nav class="tabs-wrap" aria-label="연령대 선택">
       <div class="tabs" id="tabs" role="tablist"></div>
@@ -1225,6 +1243,8 @@
     function resetAll() {
       const keepBand = trackVisible(state.band) ? state.band : DEFAULT_BAND;
       clearAllProgress();
+      soundOn = lsGet(SOUND_KEY) !== "off";
+      renderSoundBtn();
       TRACKS.forEach(t => {
         t.variants.forEach(vv => { state.scenes[t.key + "__" + vv.id] = 1; });
         state.variant[t.key] = t.variants[0].id;
@@ -1258,64 +1278,160 @@
     const toastEl = document.getElementById("toast");
     const modalRootEl = document.getElementById("modalRoot");
 
-    /* ---------- 사운드 (v19.3 · Web Audio API 합성 — 외부 음원 파일 없이 동작) ---------- */
+    /* ---------- 사운드 (v19.4 · Web Audio API 합성 — 외부 음원 파일 없이 동작) ---------- */
+    const SOUND_KEY = STORAGE_PREFIX + "sound";
     let audioCtx = null;
+    let audioBus = null;
+    let silentBuf = null;
+    let soundOn = (function () { try { return lsGet(SOUND_KEY) !== "off"; } catch (e) { return true; } })();
+
     function getAudioCtx() {
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         if (!audioCtx) audioCtx = new AC();
-        if (audioCtx.state === "suspended" && audioCtx.resume) {
+        if (audioCtx.state !== "running" && audioCtx.state !== "closed" && audioCtx.resume) {
           const p = audioCtx.resume();
           if (p && p.catch) p.catch(() => {});
         }
         return audioCtx;
       } catch (e) { return null; }
     }
+
+    /* 모든 합성음을 마스터 버스 → 리미터(컴프레서) → 출력으로 보내 클리핑 없이 또렷하게 */
+    function audioDest(ctx) {
+      if (audioBus) return audioBus;
+      try {
+        if (ctx.createDynamicsCompressor) {
+          const limiter = ctx.createDynamicsCompressor();
+          limiter.threshold.value = -6;
+          limiter.knee.value = 10;
+          limiter.ratio.value = 12;
+          limiter.attack.value = 0.002;
+          limiter.release.value = 0.12;
+          const bus = ctx.createGain();
+          bus.gain.value = 0.95;
+          bus.connect(limiter);
+          limiter.connect(ctx.destination);
+          audioBus = bus;
+        }
+      } catch (e) { audioBus = null; }
+      return audioBus || ctx.destination;
+    }
+
+    /* 어택 → 짧은 유지(플래토) → 부드러운 릴리즈. 0.02초 만에 사라지지 않아 노트북·폰 내장 스피커에서도 또렷 */
     function playTone(ctx, freq, at, dur, type, vol) {
       try {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = type || "sine";
         osc.frequency.setValueAtTime(freq, at);
+        const peak = Math.max(0.0005, vol || 0.3);
+        const attack = Math.min(0.012, Math.max(0.004, dur * 0.15));
+        const hold = at + Math.max(attack + 0.02, dur * 0.62);
         gain.gain.setValueAtTime(0.0001, at);
-        gain.gain.exponentialRampToValueAtTime(vol || 0.12, at + 0.02);
+        gain.gain.exponentialRampToValueAtTime(peak, at + attack);
+        gain.gain.setValueAtTime(peak, hold);
         gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(audioDest(ctx));
         osc.start(at);
-        osc.stop(at + dur + 0.03);
+        osc.stop(at + dur + 0.05);
       } catch (e) {}
+    }
+
+    /* AudioContext가 suspended면 resume() 완료를 기다렸다가 최신 currentTime으로 재생 — 첫 클릭 씹힘 0 */
+    function playSequence(notes) {
+      if (!soundOn || !notes || !notes.length) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx || ctx.state === "closed") return;
+        const fire = (c) => {
+          try {
+            if (!soundOn || c.state === "closed") return;
+            const base = c.currentTime + 0.02;
+            notes.forEach((n) => playTone(c, n.f, base + (n.at || 0), n.d, n.type, n.v));
+          } catch (e) {}
+        };
+        if (ctx.state !== "running" && ctx.resume) {
+          const p = ctx.resume();
+          if (p && p.then) p.then(() => fire(ctx)).catch(() => {});
+          else fire(ctx);
+        } else {
+          fire(ctx);
+        }
+      } catch (e) {}
+    }
+
+    function playTap() {
+      playSequence([{ f: 1046.5, d: 0.07, type: "sine", v: 0.22 }]);
+    }
+    function playDing() {
+      playSequence([
+        { f: 659.25, d: 0.3, type: "sine", v: 0.16 },
+        { f: 1318.51, d: 0.42, type: "sine", v: 0.32 }
+      ]);
     }
     function playCorrect() {
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const t = ctx.currentTime + 0.01;
-        playTone(ctx, 659.25, t, 0.16, "sine", 0.14);
-        playTone(ctx, 987.77, t + 0.11, 0.28, "sine", 0.14);
-      } catch (e) {}
+      playSequence([
+        { f: 659.25, d: 0.18, type: "sine", v: 0.3 },
+        { f: 987.77, d: 0.36, type: "sine", v: 0.32, at: 0.12 }
+      ]);
     }
     function playWrong() {
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const t = ctx.currentTime + 0.01;
-        playTone(ctx, 392.0, t, 0.16, "triangle", 0.09);
-        playTone(ctx, 329.63, t + 0.12, 0.22, "triangle", 0.08);
-      } catch (e) {}
+      playSequence([
+        { f: 392.0, d: 0.2, type: "triangle", v: 0.3 },
+        { f: 329.63, d: 0.34, type: "triangle", v: 0.32, at: 0.14 }
+      ]);
     }
     function playComplete() {
+      playSequence([
+        { f: 523.25, d: 0.22, type: "sine", v: 0.3 },
+        { f: 659.25, d: 0.22, type: "sine", v: 0.3, at: 0.11 },
+        { f: 783.99, d: 0.22, type: "sine", v: 0.32, at: 0.22 },
+        { f: 1046.5, d: 0.42, type: "sine", v: 0.34, at: 0.33 }
+      ]);
+    }
+
+    /* 모바일·WebView 잠금 풀기: pointerdown·touchend·click마다 AudioContext 생성 + resume + 1샘플 무음 버퍼 재생 */
+    function unlockAudio() {
       try {
         const ctx = getAudioCtx();
-        if (!ctx) return;
-        const t = ctx.currentTime + 0.01;
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(ctx, f, t + i * 0.11, 0.2, "sine", 0.13));
+        if (!ctx || ctx.state === "closed") return;
+        try {
+          if (!silentBuf) silentBuf = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
+          const src = ctx.createBufferSource();
+          src.buffer = silentBuf;
+          src.connect(ctx.destination);
+          src.start(0);
+        } catch (e) {}
       } catch (e) {}
     }
     try {
-      document.addEventListener("pointerdown", () => { getAudioCtx(); }, { once: true, passive: true });
+      ["pointerdown", "touchend", "click"].forEach((ev) => {
+        document.addEventListener(ev, unlockAudio, { passive: true, capture: true });
+      });
     } catch (e) { }
+
+    /* 상단 소리 토글 (🔊/🔇 · localStorage 저장 · 기본 켜짐) */
+    function renderSoundBtn() {
+      const btn = document.getElementById("soundToggle");
+      if (!btn) return;
+      btn.textContent = soundOn ? "🔊" : "🔇";
+      btn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+      btn.setAttribute("aria-label", soundOn ? "소리 켜짐" : "소리 꺼짐");
+      btn.title = soundOn ? "소리 켜짐" : "소리 꺼짐";
+    }
+    function setSoundOn(on) {
+      soundOn = !!on;
+      lsSet(SOUND_KEY, soundOn ? "on" : "off");
+      renderSoundBtn();
+    }
+    function toggleSound() {
+      setSoundOn(!soundOn);
+      if (soundOn) playDing();
+    }
+    renderSoundBtn();
 
     /* ---------- 토스트 / 클립보드 ---------- */
     let toastTimer = null;
@@ -3167,6 +3283,8 @@
     /* ---------- 이벤트 위임 ---------- */
     let lastTapKey = "";
     let lastTapAt = 0;
+    /* 자체 소리(정답·오답·완료·확인음)를 내는 버튼은 터치음을 겹치지 않는다 */
+    const NO_TAP_ACTS = { choice: 1, practicePick: 1, holdCheck: 1, momAnswer: 1, relayAnswer: 1, aiTry: 1, kidFb: 1, soundToggle: 1 };
     document.addEventListener("click", (e) => {
       const el = e.target.closest("[data-act]");
       if (!el) return;
@@ -3183,6 +3301,7 @@
       const nowMs = Date.now();
       if (tapKey === lastTapKey && nowMs - lastTapAt < 320) { e.preventDefault(); e.stopPropagation(); return; }
       lastTapKey = tapKey; lastTapAt = nowMs;
+      if (!NO_TAP_ACTS[act] && !(act === "go" && Number(el.dataset.scene) === 4)) playTap();
       if (act === "tab") switchBand(el.dataset.band);
       else if (act === "switch") switchVariant(el.dataset.variant);
       else if (act === "nextDay") nextDay();
@@ -3225,6 +3344,7 @@
       else if (act === "practicePick") onPracticePick(Number(el.dataset.qi), Number(el.dataset.oi));
       else if (act === "practiceNext") onPracticeNext();
       else if (act === "resetAll") resetAll();
+      else if (act === "soundToggle") toggleSound();
     });
 
     document.addEventListener("input", (e) => {
