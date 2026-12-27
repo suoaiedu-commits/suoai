@@ -1402,7 +1402,8 @@
       } catch (e) {}
     }
 
-    /* 정답·오답·완료만 소리 — 일반 버튼 터치음 없음(옛날과 같음). 음높이·길이·음색은 v19.3 그대로, 볼륨은 v19.3 순정에 가깝게 0.14~0.18 */
+    /* 정답·오답·완료만 소리 — 일반 버튼 터치음 없음(옛날과 같음). 정답·완료·확인음은 0.18 그대로.
+       오답(playWrong)만 태블릿·모바일 작은 스피커에서도 또렷이 들리도록 0.28 · 440→349.23Hz(triangle)로 올림(2026-12-27) */
     function playCorrect() {
       playSequence([
         { f: 659.25, d: 0.16, type: "sine", v: 0.18 },
@@ -1411,8 +1412,8 @@
     }
     function playWrong() {
       playSequence([
-        { f: 392.0, d: 0.16, type: "triangle", v: 0.14 },
-        { f: 329.63, d: 0.22, type: "triangle", v: 0.14, at: 0.12 }
+        { f: 440.0, d: 0.18, type: "triangle", v: 0.28 },
+        { f: 349.23, d: 0.24, type: "triangle", v: 0.28, at: 0.12 }
       ]);
     }
     function playComplete() {
