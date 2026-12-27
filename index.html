@@ -1269,7 +1269,7 @@
     /* ---------- v19.6 저장 3단(IndexedDB + localStorage + 인메모리) · read-back 검증 · 스테이징 키 격리 ---------- */
     const SCHEMA_VERSION = 2;
     const IS_STAGING = (location.protocol === "file:") || /(?:^|\/)(?:suoai-day2-preview|stage|preview)(?:\/|$)/.test(location.pathname || "");
-    const STORAGE_PREFIX = IS_STAGING ? "suoai18p_" : STORAGE_PREFIX + "";
+    const STORAGE_PREFIX = IS_STAGING ? "suoai18p_" : "suoai18_";
     const memStore = {};
     let storageOK = null;
     let idbStore = null;
