@@ -2348,6 +2348,7 @@
                 <button class="chip-btn" type="button" data-act="feedback" id="reportBtn">오류 제보(기기 정보 자동)</button>
               </div>
               <p class="record-note" id="exportStatus"></p>
+              <textarea class="text-input fb-input" id="exportCode" rows="3" readonly aria-label="내보낸 기록 코드" hidden></textarea>
             </div>
           </details>
           <details class="fold" id="foldRelay">
@@ -2962,6 +2963,7 @@
           </div>
           <label class="field-label" for="feedbackText">불편한 점이나 틀린 부분을 한 줄로 적어 주세요.</label>
           <textarea class="text-input fb-input" id="feedbackText" rows="2" maxlength="200" placeholder="예: 선택지 글자가 잘려 보여요"></textarea>
+          <textarea class="text-input fb-input" id="fbPreview" rows="3" readonly aria-label="복사할 제보 내용"></textarea>
           <button class="btn" data-act="feedbackCopy" id="feedbackCopyBtn">내용 복사하기</button>
           <div class="fb-status" id="fbStatus"></div>
           <p class="fb-guide" id="fbGuide">복사한 내용을 수오 AI 오픈채팅 1:1 방이나 전용 메일로 그대로 붙여 보내 주세요. 이 미리보기 화면에서는 자동으로 전송되지 않습니다.</p>
@@ -2972,7 +2974,10 @@
       focusModalBox();
     }
     function copyFeedback() {
-      copyText(feedbackLine()).then(ok => {
+      const line = feedbackLine();
+      const pv = document.getElementById("fbPreview");
+      if (pv) pv.value = line;
+      copyText(line).then(ok => {
         const st = document.getElementById("fbStatus");
         const msg = ok ? "복사 완료! 오픈채팅 1:1 방이나 전용 메일에 붙여 보내 주세요." : "길게 눌러 직접 복사해 주세요.";
         if (st) st.textContent = msg;
@@ -3820,8 +3825,11 @@
     }
     function onExportProgress() {
       const st = document.getElementById("exportStatus");
-      copyText(exportProgress()).then(ok => {
-        const msg = ok ? "기록을 복사했어요! 다른 브라우저·기기에 붙여 넣으면 이어서 할 수 있어요." : "길게 눌러 직접 복사해 주세요.";
+      const codeEl = document.getElementById("exportCode");
+      const line = exportProgress();
+      if (codeEl) { codeEl.value = line; codeEl.hidden = false; try { codeEl.focus(); codeEl.select(); } catch (e) {} }
+      copyText(line).then(ok => {
+        const msg = ok ? "기록을 복사했어요! 다른 브라우저·기기에 붙여 넣으면 이어서 할 수 있어요." : "아래 코드를 길게 눌러 직접 복사해 주세요.";
         if (st) st.textContent = msg;
         toast(msg);
       });
@@ -3945,6 +3953,7 @@
     document.addEventListener("input", (e) => {
       if (e.target && e.target.id === "flowAlias") state.alias = e.target.value;
       if (e.target && e.target.id === "couponCustom") onCouponInput(e.target.value);
+      if (e.target && e.target.id === "feedbackText") { const pv = document.getElementById("fbPreview"); if (pv) pv.value = feedbackLine(); }
     });
 
     document.addEventListener("keydown", (e) => {
