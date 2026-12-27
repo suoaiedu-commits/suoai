@@ -1943,7 +1943,7 @@
           `<div class="ev-yt-desc"><span class="ev-yt-desc-h">설명란</span>` + (e.descLines || []).map(function (l, i) { return `<span class="ev-yt-line" data-line="${i + 1}"><i>${i + 1}</i>${escapeHtml(l)}</span>`; }).join("") + `</div>` +
           (e.descNote ? `<p class="ev-note">${escapeHtml(e.descNote)}</p>` : "");
       } else if (k === "shop") {
-        body = `<div class="ev-shop"><div class="ev-shop-thumb" aria-hidden="true">🛍️</div><div class="ev-shop-info"><b class="ev-prod">${escapeHtml(e.product || "")}</b><span class="ev-store">${escapeHtml(e.store || "")}</span><strong class="ev-price">${escapeHtml(e.price || "")}</strong><div class="ev-meta-row"><span class="ev-star">★ ${escapeHtml(e.rating || "-")}</span><span>${escapeHtml(e.reviews || "")}</span><span>${escapeHtml(e.delivery || "")}</span></div></div></div>` + (e.badge ? `<span class="ev-shop-badge">${escapeHtml(e.badge)}</span>` : "");
+        body = `<div class="ev-shop"><div class="ev-shop-thumb" aria-hidden="true">🛍️</div><div class="ev-shop-info"><b class="ev-prod">${escapeHtml(e.product || "")}</b><span class="ev-store">${escapeHtml(e.store || "")}</span><strong class="ev-price">${escapeHtml(e.price || "")}</strong><div class="ev-meta-row"><span class="ev-star">★ ${escapeHtml(e.rating || "-")}</span><span>${escapeHtml(e.reviews || "")}</span><span>${escapeHtml(e.delivery || "")}</span></div></div></div>`;
       } else if (k === "game" || k === "facts") {
         body = `<div class="ev-table">` + (e.rows || []).map(function (r) { return `<div class="ev-row"><span>${escapeHtml(r[0])}</span><b>${escapeHtml(r[1])}</b></div>`; }).join("") + `</div>` + (e.note ? `<p class="ev-note">${escapeHtml(e.note)}</p>` : "");
       } else if (k === "chat") {
@@ -1961,7 +1961,7 @@
       } else {
         body = `<div class="ev-note-list">` + (e.items || []).map(function (l) { return `<span class="ev-item">${escapeHtml(l)}</span>`; }).join("") + (e.note ? `<p class="ev-note">${escapeHtml(e.note)}</p>` : "") + `</div>`;
       }
-      return `<div class="ev-card ev-${k}" data-ev="${k}">${head}<div class="ev-body">${body}</div></div>`;
+      return `<div class="ev-card evk-${k}" data-ev="${k}">${head}<div class="ev-body">${body}</div></div>`;
     }
     function evidenceHtml(v, st) {
       const list = (st && Array.isArray(st.evidence) && st.evidence.length) ? st.evidence : ((v && v.evidence) || []);
