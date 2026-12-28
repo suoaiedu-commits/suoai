@@ -1224,6 +1224,8 @@
     .share-actions .btn { flex: 1 1 42%; min-width: 120px; text-decoration: none; }
     .share-status { min-height: 18px; margin: 4px 0; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--accent-deep); }
     .share-tip { margin: 4px 0 10px; text-align: center; font-size: 11.5px; font-weight: 600; color: #6B768C; line-height: 1.5; }
+    .share-text-fallback { margin: 0 0 6px; }
+    .share-text-fallback textarea { width: 100%; min-height: 86px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 12px; line-height: 1.5; color: var(--ink); background: #fff; resize: none; user-select: text; -webkit-user-select: text; }
     .share-btn-row { display: flex; justify-content: center; margin-top: 8px; }
     .btn-ico { vertical-align: -3px; margin-right: 5px; }
     @media (prefers-reduced-motion: reduce) { .evk-chat .ev-msg, .evk-chat .ev-chat-top, .evk-game .ev-row, .evk-facts .ev-row { animation: none !important; } }
@@ -3977,6 +3979,7 @@
               <a class="btn small-btn" id="shareDownloadLink" data-act="shareDownload" href="${url}" download="${lastShare.filename}">이미지 저장</a>
             </div>
             <p class="share-status" id="shareStatus"></p>
+            <div class="share-text-fallback" id="shareTextFallback" hidden><textarea id="shareTextArea" readonly rows="3" aria-label="공유할 결과 글"></textarea></div>
             <p class="share-tip">화면에 보이는 이미지를 길게 누르거나 오른쪽 클릭으로 저장할 수도 있어요. 앱에서 저장이 막히면 '이미지 복사'나 '결과 글 복사'를 써 보세요.</p>
             <button class="btn" data-act="closeModal" id="modalClose">닫기</button>
           </div>
@@ -3999,7 +4002,13 @@
     async function onShareTextCopy() {
       if (!lastShare) return;
       const ok = await copyText(lastShare.text);
-      shareStatus(ok ? "결과 글을 복사했어요! 붙여 넣어 보내 보세요." : "복사가 안 되면 화면의 결과 글을 길게 잡아 직접 복사해 주세요.");
+      if (ok) { shareStatus("결과 글을 복사했어요! 붙여 넣어 보내 보세요."); return; }
+      const box = document.getElementById("shareTextFallback");
+      const ta = document.getElementById("shareTextArea");
+      if (ta) ta.value = lastShare.text;
+      if (box) box.hidden = false;
+      shareStatus("자동 복사가 안 되는 기기예요. 아래 글을 길게 잡아 직접 복사해 주세요.");
+      if (ta) { try { ta.focus(); ta.select(); } catch (e) {} }
     }
     async function onShareNative() {
       if (!lastShare) return;
