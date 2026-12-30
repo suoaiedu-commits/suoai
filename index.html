@@ -8,11 +8,11 @@
   <meta http-equiv="Expires" content="0" />
   <meta name="color-scheme" content="light only" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="version" content="v20.7" />
+  <meta name="version" content="v20.8" />
   <title>또또봇 AI 체험판 · 초1~중등 4가지 체험</title>
   <script>
   /* v19.8 전역 복구 그물망 — <head> 최상단: 오류가 나도 진도를 지키고 [🔄 화면만 다시 열기]를 띄운다 */
-  window.__SUOAI_BUILD__ = "207";
+  window.__SUOAI_BUILD__ = "208";
   window.__suoaiErrShown = false;
   window.__suoaiShowRecover = function (msg) {
     try {
@@ -1532,6 +1532,68 @@
     @media (prefers-reduced-motion: reduce) {
       .collect-card, .bug-hunter .bh-banner, .principle-badge, .ev-again-body { animation: none !important; }
     }
+    /* =========================================================
+       v20.8 · MH(중등) 다크 네온 — 렌더링 실측 WCAG AA 4.5:1 명암비 전수 교정
+       (라이트 시절 흰 배경·어두운 글자색이 다크 스킨 --ink(#E9F1FF)와 충돌하던 곳)
+       ========================================================= */
+    body[data-skin="MH"] .head-cta { background: linear-gradient(180deg, #2E6BD8, #1F4FB0); }
+    body[data-skin="MH"] .step-label { color: #A9BEE4; }
+    body[data-skin="MH"] .foot-link { color: #A9BEE4; }
+    body[data-skin="MH"] .foot-copy, body[data-skin="MH"] .foot-sep { color: #B8C8E6; }
+    body[data-skin="MH"] .mh-shorts-tag { background: #C81E43; }
+    body[data-skin="MH"] .scene-1 .handword, body[data-skin="MH"] .handword.mh-handword { background: linear-gradient(transparent 62%, rgba(111, 240, 226, .28) 62%); }
+    body[data-skin="MH"] .q-title mark { color: #EAF2FF; background: linear-gradient(transparent 55%, rgba(111, 240, 226, .32) 55%); }
+    body[data-skin="MH"] .choice-btn.correct.active { background: #0F2D3E; border-color: #39D0C3; }
+    body[data-skin="MH"] .choice-btn.correct.active .tag { background: #39D0C3; color: #06231F; }
+    body[data-skin="MH"] .ev-row { background: #16244A; }
+    body[data-skin="MH"] .ev-row b { color: #EAF2FF; }
+    body[data-skin="MH"] .ev-item { color: #CFE0FF; }
+    body[data-skin="MH"] .mh-verdict strong { color: #86F0AE; }
+    body[data-skin="MH"] .hold-chip-go { color: #1D3557; }
+    body[data-skin="MH"] .practice-badge { background: #0F2D3E; color: #6FF0E2; }
+    body[data-skin="MH"] .practice-next-hint { color: #A9BEE4; }
+    body[data-skin="MH"] .btn[disabled] { background: #1A2744; color: #A9BEE4; }
+    /* AI 실용 팁 — 흰/밝은 말풍선에는 진한 글자색 명시(대충 묻기·조건 콕 짚기 공통) */
+    body[data-skin="MH"] .chat-bubble.bot { background: #fff; color: #0F172A; border-color: #C9D3E6; }
+    body[data-skin="MH"] .chat-bubble.me { background: #39D0C3; color: #06231F; }
+    body[data-skin="MH"] .practice-ai-reply { background: #13224A; border-color: #243C70; color: #E9F1FF; }
+    body[data-skin="MH"] .practice-ai-reply b { color: #6FF0E2; }
+    body[data-skin="MH"] .practice-ai-reply .ai-reply-bubble { background: #0E1932; color: #EAF2FF; border-color: #2E6BD8; }
+    body[data-skin="MH"] .practice-item.bug-hunter .practice-ai-reply { background: #1D0D3C; border-color: #6D46C9; }
+    body[data-skin="MH"] .practice-item.bug-hunter .practice-ai-reply b { color: #FFD54A; }
+    body[data-skin="MH"] .practice-item.bug-hunter .practice-ai-reply .ai-reply-bubble { background: #2C1358; color: #FFF4E0; border-color: #6D46C9; }
+    /* 돌발 확인 팝업 · 모달 */
+    body[data-skin="MH"] .modal { background: #0E1932; color: #E9F1FF; }
+    body[data-skin="MH"] .modal.alert-modal { background: #101A36; border-color: #C0392F; }
+    body[data-skin="MH"] .modal.alert-modal .modal-eyebrow { color: #FF8F8F; }
+    body[data-skin="MH"] .modal.alert-modal .pd-line { background: #16244A; border-color: #2E4C8E; }
+    body[data-skin="MH"] .modal.alert-modal .pd-line.out { background: #0F2D3E; border-color: #2E6BD8; }
+    body[data-skin="MH"] .pd-line.in .pd-who { color: #A9BEE4; }
+    body[data-skin="MH"] .popup-cut { background: #16244A; border-color: #2E4C8E; }
+    body[data-skin="MH"] .popup-cut .pc-bubble { background: #1C2F5E; border-color: #2E6BD8; }
+    body[data-skin="MH"] .popup-cut .pc-bubble p { color: #EAF2FF; }
+    body[data-skin="MH"] .popup-cut .pc-who { color: #A9BEE4; }
+    body[data-skin="MH"] .popup-cut .pc-fact { background: #0E1932; border-color: #3A5A9A; }
+    body[data-skin="MH"] .popup-cut .pc-fact .pc-who { color: #FFB86B; }
+    body[data-skin="MH"] .text-input { background: #0E1932; color: #EAF2FF; border-color: #2A4A86; }
+    body[data-skin="MH"] .text-input::placeholder { color: #93A8D0; }
+    body[data-skin="MH"] .share-text-fallback textarea { background: #0E1932; color: #EAF2FF; }
+    body[data-skin="MH"] .share-tip { color: #A9BEE4; }
+    body[data-skin="MH"] .fb-guide { color: #A9BEE4; }
+    /* 4/4 — 알림 팁·버튼·AI 역검증 */
+    body[data-skin="MH"] .notif-tip-body { color: #3A2D0A; }
+    body[data-skin="MH"] .notif-msg .notif-tip .notif-k { background: #FFE066; color: #3A2600; }
+    body[data-skin="MH"] .chip-btn { background: #16244A; border-color: #2A4A86; color: #CFE0FF; }
+    body[data-skin="MH"] .chip-btn[aria-pressed="true"] { background: #0F2D3E; border-color: #39D0C3; color: #6FF0E2; }
+    body[data-skin="MH"] .feel-btn { background: #16244A; border-color: #2A4A86; color: #CFE0FF; }
+    body[data-skin="MH"] .feel-btn[aria-pressed="true"] { background: #0F2D3E; border-color: #39D0C3; color: #6FF0E2; }
+    body[data-skin="MH"] .rc-bubble, body[data-skin="MH"] .rc-bubble.rc-ai-fixed { background: #16244A; border-color: #2E4C8E; }
+    body[data-skin="MH"] .rc-chip, body[data-skin="MH"] .rc-check { background: #16244A; color: #E9F1FF; border-color: #2E4C8E; }
+    body[data-skin="MH"] .rc-chip.on, body[data-skin="MH"] .rc-check.on { background: #0F2D3E; border-color: #39D0C3; }
+    body[data-skin="MH"] .rc-chip.on.good { background: #0E3A28; border-color: #3FD683; }
+    body[data-skin="MH"] .rc-check .rc-box { background: #0E1932; border-color: #4A6FBF; }
+    body[data-skin="MH"] .rc-check.on .rc-box { background: #146B3B; border-color: #146B3B; color: #FFFFFF; }
+    body[data-skin="MH"] .rc-done { color: #5FD98A; }
 
     /* =========================================================
        v20.6 · 1화면 1장 스텝 카드 · 채팅 아바타 확대 · 돌발 경고 1컷 · VS 명암비 · 영수증 아이콘
@@ -1616,7 +1678,7 @@
         <span class="foot-sep" aria-hidden="true">·</span>
         <button class="foot-link" data-act="feedback" id="footFeedback">오류·의견 보내기</button>
       </div>
-      <span class="foot-copy">© 수오 AI 교육연구소 · 무단 복제 및 재배포 금지 · v20.7</span>
+      <span class="foot-copy">© 수오 AI 교육연구소 · 무단 복제 및 재배포 금지 · v20.8</span>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" data-last-text=""></div>
@@ -3486,7 +3548,7 @@
       try {
         const ua = navigator.userAgent || "";
         const os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "Mac" : "기타";
-        return os + " · " + window.innerWidth + "x" + window.innerHeight + " · v20.7(b" + window.__SUOAI_BUILD__ + ")";
+        return os + " · " + window.innerWidth + "x" + window.innerHeight + " · v20.8(b" + window.__SUOAI_BUILD__ + ")";
       } catch (e) { return "기기 정보 없음"; }
     }
     function feedbackContext() {
