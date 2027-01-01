@@ -8,11 +8,11 @@
   <meta http-equiv="Expires" content="0" />
   <meta name="color-scheme" content="light only" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="version" content="v20.8" />
+  <meta name="version" content="v20.9" />
   <title>또또봇 AI 체험판 · 초1~중등 4가지 체험</title>
   <script>
   /* v19.8 전역 복구 그물망 — <head> 최상단: 오류가 나도 진도를 지키고 [🔄 화면만 다시 열기]를 띄운다 */
-  window.__SUOAI_BUILD__ = "208";
+  window.__SUOAI_BUILD__ = "209";
   window.__suoaiErrShown = false;
   window.__suoaiShowRecover = function (msg) {
     try {
@@ -1678,7 +1678,7 @@
         <span class="foot-sep" aria-hidden="true">·</span>
         <button class="foot-link" data-act="feedback" id="footFeedback">오류·의견 보내기</button>
       </div>
-      <span class="foot-copy">© 수오 AI 교육연구소 · 무단 복제 및 재배포 금지 · v20.8</span>
+      <span class="foot-copy">© 수오 AI 교육연구소 · 무단 복제 및 재배포 금지 · v20.9</span>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" data-last-text=""></div>
@@ -3043,13 +3043,12 @@
       return `
         <span class="kicker">3일 맛보기</span>
         <h2 class="flow-title">3일 맛보기를 시작할 차례입니다</h2>
-        <p class="flow-lead">방금 보신 「${escapeHtml(styleTitle(v))}」, 3일 맛보기의 ${(v && v.day) ? v.day : 1}일차입니다. 아이 학년과 성향에 맞춰 문제를 풀면서, 생각하는 힘과 AI를 쓰는 법을 함께 배웁니다. 3일이 끝나면 <b>초등 4주 완성 · 중등 2주 완성</b>으로 이어집니다. (초1~2·초3~4·초5~6 모두 초등 4주 완성(20일차) · 49,000원, 중등은 주 3회×2주=6회 '놀면서 AI 이기기' 집중 특강 49,000원)</p>
+        <p class="flow-lead">방금 보신 「${escapeHtml(styleTitle(v))}」, 3일 맛보기의 ${(v && v.day) ? v.day : 1}일차입니다. 3일이 끝나면 <b>초등 4주 완성 · 중등 2주 완성</b>으로 이어집니다. (초등 49,000원 · 중등 49,000원)</p>
         <div class="card">
           <label class="field-label" for="flowAlias">아이 별칭 <span class="field-opt">(선택)</span></label>
           <input class="text-input" id="flowAlias" type="text" maxlength="10" placeholder="예: 별이" autocomplete="off" value="${escapeHtml(state.alias)}">
           <ul class="flow-points">
-            <li>진짜 이름 말고 '별이'처럼 별명으로 적어 주세요. 이름·학교가 들어오면 가려서 보냅니다.</li>
-            <li>아이 학년과 성향에 맞춰 문제를 풀면서, 생각하는 힘과 AI를 쓰는 법을 함께 배웁니다.</li>
+            <li>진짜 이름 말고 '별이'처럼 별명으로 적어 주세요. 이름·학교가 들어오면 가립니다.</li>
             <li>3일 맛보기는 자동으로 유료로 바뀌지 않습니다.</li>
             <li>위험한 말이 오가면 잠시 멈추고 안전 안내 화면을 보여 드립니다.</li>
           </ul>
@@ -3065,9 +3064,6 @@
       const mode = state.alarmMode || defaultAlarmMode();
       const modeDef = ALARM_MODES.find(m => m.id === mode) || ALARM_MODES[0];
       const isAuto = mode === "auto";
-      const modeNote = mode === "full" ? "매일 수업을 마치면 바로, 약속 시간을 넘기면 지각 알림을 보냅니다."
-        : mode === "core" ? "매일 수업을 마치면 1줄만 보냅니다. 2일 연속 안 들어오면 그때 1통 보냅니다."
-        : "매일 알림은 보내지 않습니다. 일요일 성장 리포트에 그 주 3줄 증거 1개만 함께 보냅니다.";
       return `
         <span class="kicker">${(v && v.day) ? v.day : 1}일차 완료 알림 미리보기</span>
         <h2 class="flow-title">엄마·아빠에게 이렇게 알려드립니다</h2>
@@ -3086,7 +3082,7 @@
           </div>
           <div class="notif-status" id="notifStatus">${escapeHtml(state.notifStatus || "")}</div>
         </div>
-        <p class="flow-lead" id="modeNote">${modeDef.name} · ${modeNote}${isAuto ? " 지금 자율 모드라 위 알림은 실제로 가지 않습니다." : ""}</p>
+        <p class="flow-lead" id="modeNote">지금은 ${modeDef.name}입니다.${isAuto ? " 자율 모드라 위 알림은 실제로 가지 않습니다." : ""}</p>
         <button class="btn" data-act="flowNext">초등 4주 · 중등 2주 완성 안내 보기 →</button>
         <button class="text-link" data-act="flowBack">← 이전</button>`;
     }
@@ -3095,13 +3091,13 @@
       const isMH = track.key === "MH";
       const priceLabel = isMH ? "중등 2주 완성 · 놀면서 AI 이기기 집중 특강" : "초등 4주 완성(20일차) · 49,000원";
       const priceAmount = "49,000원";
-      const priceDesc = isMH ? "주 3회×2주=6회 · 숙제 느낌 0% 놀면서 배우는 수행평가 감점 방어 · 수료 후 심화·마스터 과정 연계"
-        : "월·수·금 본수업(하루 1~2문제) + 화·목 복습 · 초1~2·초3~4·초5~6 같은 과정 · 수료 후 심화·마스터 과정 연계(사전 대기 우선 안내)";
+      const priceDesc = isMH ? "주 3회×2주=6회 · 수행평가 감점 방어 · 수료 후 심화·마스터 과정 연계"
+        : "월·수·금 본수업(하루 1~2문제) · 화·목 복습 · 초1~2·초3~4·초5~6 같은 과정 · 수료 후 심화·마스터 과정 연계";
       const nextWord = isMH ? "중등 2주 완성 '놀면서 AI 이기기' 집중 특강으로" : "초등 4주 완성(20일차) · 49,000원으로";
       return `
         <span class="kicker">결제 안내 · 3일 맛보기</span>
         <h2 class="flow-title">3일 맛보기 뒤, 이렇게 이어집니다</h2>
-        <p class="flow-lead"><b>${nextWord}</b> 이어집니다. 아이 학년과 성향에 맞춰 문제를 풀면서, 생각하는 힘과 AI를 쓰는 법을 함께 배웁니다. 3일 맛보기는 무료이며, <b>보호자가 직접 결제할 때만</b> 유료 수업이 시작됩니다.</p>
+        <p class="flow-lead"><b>${nextWord}</b> 이어집니다. 3일 맛보기는 무료이며, <b>보호자가 직접 결제할 때만</b> 유료 수업이 시작됩니다.</p>
         <div class="price-card">
           <span class="price-label">${priceLabel}</span>
           <strong class="price-amount">${priceAmount}</strong>
@@ -3111,13 +3107,10 @@
         <div class="card refund-card">
           <div class="card-subtitle">환불 기준 · 전자상거래법과 소비자분쟁해결기준</div>
           <ul class="refund-list">
-            <li>이용 시작 전 → 결제 금액 전액</li>
-            <li>이용 시작일부터 7일 안 → 실제로 이용한 날만 빼고, 위약금 없음</li>
-            <li>초등 4주(30일) 7일이 지난 뒤 → 이용일수 금액과 남은 기간 이용요금의 10% 공제</li>
-            <li>중등 2주(14일) 7일이 지난 뒤 → 약관에 따라 위약금 없음</li>
-            <li>환급은 요청하신 날부터 3영업일 안, 늦어지면 연 15%의 지연배상금과 함께</li>
+            <li>이용 시작 전(개강 전) → 결제 금액 전액 환불</li>
+            <li>이용 시작일부터 7일 안 → 실제로 연 회차만 빼고 위약금 없이 환불</li>
           </ul>
-          <p class="refund-note" id="refundNote">환불 기준은 「전자상거래법」과 「소비자분쟁해결기준」 인터넷콘텐츠업 기준을 따릅니다. 분쟁 상담은 1372 소비자상담센터에서 받으실 수 있습니다.</p>
+          <p class="refund-note" id="refundNote">7일이 지난 뒤 기준은 아래 [이용약관 · 환불안내]에서 확인하실 수 있습니다.</p>
           <button class="text-link" data-act="terms">이용약관 · 환불안내 자세히 보기 →</button>
         </div>
         <button class="btn ghost" data-act="flowExit">처음 화면으로</button>
@@ -3150,7 +3143,7 @@
       const startNote = SCENARIO.start ? `<p class="start-note" id="startNote">📅 ${escapeHtml(SCENARIO.start)} 시작 · 오늘 열린 회차는 ${SCENARIO.unlockMax}일차까지입니다. 다음 회차는 ${escapeHtml(nextUnlockLabel())}에 열립니다.</p>` : "";
       stageEl.innerHTML = `<section class="landing" id="landing" aria-labelledby="landingTitle">
           <h2 class="landing-title" id="landingTitle">오늘은 누가 시작합니까?</h2>
-          <p class="landing-lead">아이는 바로 오늘의 문제를 풀고, 엄마·아빠는 보호자 안내에서 이유와 본수업 안내를 보실 수 있습니다.</p>
+          <p class="landing-lead">아이는 오늘의 문제를 풀고, 엄마·아빠는 보호자 안내를 봅니다.</p>
           ${startNote}
           <div class="landing-cards">
             <button class="landing-card kid" type="button" data-act="kidStart" id="kidStartBtn">
@@ -3171,7 +3164,7 @@
             </button>
           </div>
           <p class="landing-note">3일 체험은 무료이며 자동 결제되지 않습니다.</p>
-          <p class="landing-note">📲 브라우저 메뉴에서 ‘홈 화면에 추가’를 고르시면 아이콘으로 다시 열 수 있습니다.</p>
+          <p class="landing-note">📲 브라우저 메뉴에서 ‘홈 화면에 추가’를 누르면 아이콘으로 다시 열 수 있습니다.</p>
         </section>`;
     }
 
@@ -3191,30 +3184,29 @@
           <div class="card guide-why">
             <figure class="guide-art" id="guideWhyArt"><img src="./assets/art_guide_evidence_key.webp" alt="금빛 '근거' 열쇠를 내밀고 '정답' 종이를 등 뒤에 숨긴 AI 또또봇" width="1144" height="860" decoding="async" style="aspect-ratio: 1144 / 860"></figure>
             <ol class="guide-why-list">
-              <li><b>AI는 틀려도 자신 있게 말합니다.</b> 그래서 정답을 외우기 전에 틀린 말을 잡아내는 눈부터 키워야 합니다.</li>
-              <li><b>고르고 바로잡는 일은 아이 몫입니다.</b> 내가 본 것만 말하고, 조건을 붙여 묻는 연습을 합니다.</li>
-              <li><b>AI가 쓴 초안을 그대로 내지 않습니다.</b> 직접 확인하고 내 말로 고치는 습관을 기릅니다.</li>
+              <li><b>AI는 틀려도 자신 있게 말합니다.</b> 정답을 외우기 전에 틀린 말을 잡아내는 눈부터 키웁니다.</li>
+              <li><b>고르고 바로잡는 일은 아이 몫입니다.</b> 본 것만 말하고, 조건을 붙여 묻습니다.</li>
+              <li><b>AI가 쓴 초안은 그대로 내지 않습니다.</b> 확인하고 내 말로 고칩니다.</li>
             </ol>
           </div>
           <div class="card guide-block">
             <h3 class="guide-h">체험 뒤 이어지는 본수업</h3>
             <ul class="guide-list">
-              <li><b>초등 4주 완성(20일차) · 시즌 1(1개월)</b> 49,000원, 월·수·금 본수업과 화·목 복습</li>
-              <li><b>중등 2주 완성 · 놀면서 AI 이기기 집중 특강</b> 49,000원, 주 3회 2주</li>
-              <li>초1~2 · 초3~4 · 초5~6 모두 초등 4주 완성(20일차) · 49,000원 과정입니다</li>
+              <li><b>초등 4주 완성(20일차) · 시즌 1(1개월)</b> 49,000원 · 월·수·금 본수업, 화·목 복습 · 초1~2·초3~4·초5~6 모두 같은 과정</li>
+              <li><b>중등 2주 완성 · 놀면서 AI 이기기 집중 특강</b> 49,000원 · 주 3회 2주</li>
               <li>수료 뒤에는 심화·마스터 과정이 이어집니다</li>
             </ul>
           </div>
           <div class="card guide-block" id="guidePayInfo">
             <h3 class="guide-h">1월 유료 1기 · 환불 안내</h3>
             <ul class="guide-list">
-              <li>이용 시작 전 전액 환불, 시작 후 7일 안에는 이용한 날만 빼고 위약금 없이 환불</li>
-              <li>7일이 지난 뒤 환불·지연배상금 기준은 아래 [이용약관 · 환불안내]에 그대로 적혀 있습니다</li>
+              <li>이용 시작 전 전액 환불, 이용 시작일부터 7일 안에는 연 회차만 빼고 위약금 없이 환불</li>
+              <li>자세한 환불 기준은 아래 [이용약관 · 환불안내]에서 확인하실 수 있습니다.</li>
             </ul>
           </div>
           <div class="card guide-block guide-coupon" id="guideCoupon">
             <h3 class="guide-h">🎟️ 우리 집 약속 쿠폰 <span class="guide-opt">(선택)</span></h3>
-            <p class="guide-coupon-lead" id="guideCouponLead">아이가 3일 체험을 다 마치면 마지막 합격증에 함께 뜨는 우리 집 약속입니다. (사용 안 함을 골라도 진행됩니다)</p>
+            <p class="guide-coupon-lead" id="guideCouponLead">3일 체험을 마치면 합격증에 함께 뜨는 우리 집 약속입니다. (사용 안 함을 골라도 진행됩니다)</p>
             <div class="coupon-opts" role="group" aria-label="약속 쿠폰 고르기">
               ${[["none", "사용 안 함"], ["snack", "간식 1개"], ["game", "게임 30분"], ["custom", "직접 입력"]].map(([v2, lb]) => `<button class="coupon-opt" type="button" data-act="couponPick" data-option="${v2}" aria-pressed="${cPick === v2 ? "true" : "false"}">${lb}</button>`).join("")}
             </div>
@@ -3224,7 +3216,7 @@
             <h3 class="guide-h">📲 홈 화면에 바로가기 저장</h3>
             <ul class="guide-list">
               <li>휴대폰 브라우저 메뉴에서 <b>‘홈 화면에 추가’</b>를 누르면 아이콘으로 다시 열 수 있습니다.</li>
-              <li>카카오톡에서 열었다면 오른쪽 위 <b>⋯ → 브라우저로 열기</b>를 먼저 누른 다음, 브라우저에서 저장해 두시면 됩니다.</li>
+              <li>카카오톡에서 열었다면 오른쪽 위 <b>⋯ → 브라우저로 열기</b>를 누른 뒤, 브라우저에서 저장해 두시면 됩니다.</li>
             </ul>
           </div>
           <div class="guide-actions">
@@ -3467,29 +3459,34 @@
             </ul>
             <h3>환불 기준 (유료 1기 기준 · 전자상거래법과 소비자분쟁해결기준)</h3>
             <ul>
-              <li>이용 시작 전(개강 전): 언제든 결제 금액 전액을 환급합니다.</li>
-              <li>이용 시작일부터 7일 안: 실제로 이용한 날만 빼고 위약금 없이 환급합니다. 계약 내용을 적은 서면(전자문서)을 받은 날보다 이용 시작이 늦으면 이용을 시작한 날부터 7일을 셉니다.</li>
-              <li>초등 4주(이용기간 30일) 7일이 지난 뒤 해지: 해지일까지의 이용일수에 해당하는 금액과 남은 기간 이용요금의 10%를 공제하고 환급합니다. 수오 AI가 이 10%를 면제해 드릴 수 있습니다.</li>
-              <li>중등 2주(이용기간 14일) 7일이 지난 뒤 해지: 1개월 미만 과정이라 10% 공제를 적용하지 않습니다. 수오 AI 약관에 따라 위약금 없이 실제로 이용한 날만 빼고 환급합니다.</li>
-              <li>수오 AI 사정으로 해지: 남은 기간 이용요금에 그 금액의 10%를 더해 환급합니다.</li>
+              <li>이용 시작일은 개강일(이용 가능일)이며, 그날을 1일째로 셉니다. 이용 시작 전(개강 전)에는 언제든 결제 금액 전액을 환급합니다.</li>
+              <li>이 과정은 하루 1회차씩 열리는 디지털콘텐츠입니다. 회차를 열면 그 회차의 제공이 시작되어 청약철회가 제한되고, 열지 않은 회차는 청약철회하실 수 있습니다(「전자상거래법」 제17조제2항제5호). 수오 AI는 결제 전에 이 제한 사실을 알리고, 3일 무료 체험을 시험 사용 상품으로 제공합니다(같은 법 제17조제6항, 같은 법 시행령 제21조의2).</li>
+              <li>이용 시작일부터 7일 안: 실제로 연 회차만 빼고 위약금 없이 환급합니다. 열지 않은 회차는 전액 환급합니다. 계약 내용을 적은 서면(전자문서)을 받은 날보다 이용 시작이 늦으면 이용 시작일부터 7일을 셉니다.</li>
+              <li>초등 4주(이용기간 30일 · 전체 20회차) 7일이 지난 뒤 해지: 해지일까지 연 회차에 해당하는 금액과 남은 회차 이용요금의 10%를 공제하고 환급합니다. 수오 AI가 이 10%를 면제해 드릴 수 있습니다.</li>
+              <li>중등 2주(이용기간 14일) 7일이 지난 뒤 해지: 1개월 미만 과정이라 10% 공제를 적용하지 않습니다. 수오 AI 약관에 따라 위약금 없이 실제로 연 회차만 빼고 환급합니다.</li>
+              <li>전체 회차를 모두 연 경우에는 남은 회차가 없어 환급액은 0원입니다.</li>
+              <li>회차 금액은 49,000원을 전체 회차 수로 나눠 정하며 1원 미만은 반올림합니다. 초등 1회차는 2,450원(49,000원 ÷ 20회차)입니다. 하루에 여러 회차를 열어도 연 회차만큼 셉니다.</li>
+              <li>수오 AI 사정으로 해지: 남은 회차 이용요금에 그 금액의 10%를 더해 환급합니다.</li>
               <li>중복 결제: 나중에 결제한 금액을 전액 환급합니다.</li>
-              <li>환급은 청약철회 또는 해지 요청을 한 날부터 3영업일 안에 결제하신 수단으로 돌려드립니다. 늦어지면 「전자상거래법」 제18조제2항과 같은 법 시행령 제21조의3에 따라 연 15%의 지연배상금을 함께 드립니다. 신용카드로 결제한 경우에는 결제업자에게 대금 청구의 정지 또는 취소를 요청합니다.</li>
-              <li>이용일수는 그날의 회차를 실제로 연 날입니다. 열지 않은 날은 이용일수에서 뺍니다.</li>
+              <li>환급은 청약철회 또는 해지 요청을 한 날부터 3영업일 안에 결제하신 수단으로 돌려드립니다. 늦어지면 「전자상거래법」 제18조제2항과 같은 법 시행령 제21조의3에 따라 연 15%의 지연배상금을 함께 드립니다. 신용카드로 결제한 경우에는 결제업자에게 대금 청구의 정지 또는 취소를 요청합니다. 환급이 끝나면 해당 회차의 이용 링크는 닫힙니다.</li>
+              <li>이용일수는 실제로 연 회차 수(1회차 = 1일분)로 셉니다. 열지 않은 회차는 이용일수에서 뺍니다.</li>
             </ul>
             <p><b>환불 규정 안내</b> — 위 기준은 「전자상거래법」과 「소비자분쟁해결기준」 인터넷콘텐츠업 기준을 따릅니다.</p>
             <h3>청약철회 방법과 통지서</h3>
             <p>청약철회는 수오 AI 오픈채팅 1:1 방, 고객센터 전자우편 또는 아래 청약철회 통지서 양식으로 하실 수 있습니다. 서면(전자문서를 포함합니다)으로 보내면 보낸 날에 효력이 생깁니다. 콘텐츠 내용이 표시·광고나 계약 내용과 다르면 콘텐츠를 받은 날부터 3개월 안, 그 사실을 안 날이나 알 수 있었던 날부터 30일 안에 청약철회하실 수 있습니다.</p>
             <p><b>청약철회 통지서</b> — 신청자 성명(보호자): · 결제일: · 결제 금액: · 상품명(초등 4주 / 중등 2주): · 청약철회 사유: · 환급받을 수단(결제 카드·계좌): · 보낸 날짜: ※ 이 양식을 적어 오픈채팅 1:1 방이나 고객센터 전자우편으로 보내시면 보낸 날에 효력이 생깁니다.</p>
             <h3>이용 중 장애</h3>
-            <p>미리 안내하지 않은 중지·장애가 4시간 이상이면 그 시간의 3배를 이용 기간에 무료로 더해 드립니다. 미리 안내하지 않은 중지·장애가 3일 이상 이어지거나 한 달 동안 72시간을 넘으면, 원하실 때 계약을 해지하고 남은 기간의 이용료를 환급받으실 수 있습니다. 중지·장애를 24시간 이전에 안내한 경우에는 10시간을 넘는 시간만큼 이용기간을 연장합니다.</p>
+            <p>미리 안내하지 않은 중지·장애가 4시간 이상이면 그 시간의 3배를 이용 기간에 무료로 더해 드립니다. 미리 안내하지 않은 중지·장애가 3일 이상 이어지거나 한 달 동안 72시간을 넘으면, 원하실 때 계약을 해지하고 남은 회차의 이용료를 환급받으실 수 있습니다. 중지·장애를 24시간 이전에 안내한 경우에는 10시간을 넘는 시간만큼 이용기간을 연장합니다. 이 조의 중지·장애는 수오 AI의 콘텐츠·링크의 문제를 말하며, 천재지변과 보호자의 기기·인터넷 회선·브라우저 설정 문제는 포함하지 않습니다. 장애 시간은 보호자가 화면 아래 '오류·의견 보내기'나 고객센터로 알려 주신 때부터 셉니다. 중지·장애에 대한 보상은 이 조의 연장·해지·환급이며, 법령에 따른 청약철회 권리는 그대로입니다.</p>
             <h3>아이 정보와 안전</h3>
-            <p>이름·전화번호·주소는 받지 않습니다. 수업 기록만 남기며, 요청하면 24시간 안에 지웁니다. 만 14세 미만은 보호자(법정대리인)가 신청·결제합니다.</p>
+            <p>이름·전화번호·주소는 받지 않습니다. 수업 기록만 남기며, 요청하면 24시간 안에 지웁니다. 만 14세 미만은 보호자(법정대리인)가 신청·결제합니다. 법정대리인이 동의하지 않은 결제는 미성년자 본인 또는 법정대리인이 계약을 취소할 수 있고, 이 경우 결제 금액을 전액 환급합니다(「전자상거래법」 제13조제3항). 환불 신청은 결제하신 보호자 본인 또는 법정대리인이 하실 수 있습니다.</p>
             <p><b>안전 안내</b> — 위험한 말이 나오면 화면이 잠시 안내 화면("잠시 쉬어가요 · 믿을 수 있는 어른이나 1388에 이야기해 보세요")으로 바뀌고, 보호자에게 알림이 1회 갑니다. 보호자가 원클릭으로 풀거나 24시간이 지나면 자동으로 다시 열립니다.</p>
             <h3>결제와 추가 비용</h3>
             <ul>
               <li>결제는 1회 결제로 끝나며 자동 결제와 자동 갱신은 없습니다.</li>
+              <li>결제가 확인되면 24시간 안에 계약 내용(상품·이용 기간·금액·이용 시작일·청약철회 방법·통지서 양식·환불 기준)을 적은 전자문서를 결제하신 전자우편·전화번호로 보내드립니다.</li>
               <li>상품 가격 외에 소비자가 추가로 부담하는 비용은 없습니다.</li>
-              <li>약관을 위반하거나 서비스 질서를 해치는 경우 이용이 제한될 수 있으며, 이의가 있으면 고객센터로 알려 주시면 다시 확인해 드립니다.</li>
+              <li>약관을 위반하거나 질서를 해치면 이용이 제한될 수 있고, 이의가 있으면 고객센터로 알려 주시면 다시 확인해 드립니다.</li>
+              <li>결제 뒤 보내드리는 링크는 그 보호자와 아이 한 명에게만 드리는 개인 링크입니다. 다른 사람과 나누거나 여러 기기에서 동시에 쓰는 것은 허용되지 않으며, 확인되면 이용을 잠시 제한할 수 있습니다. 공유나 동시 사용이 확인되어 이용이 제한된 경우의 환급은 연 회차에 해당하는 금액을 빼고 처리합니다.</li>
               <li>이 화면은 휴대폰과 컴퓨터의 최신 브라우저에서 열립니다. 풀이 기록은 이 기기의 브라우저 저장소에 남습니다.</li>
             </ul>
             <h3>사업자 정보</h3>
@@ -3548,7 +3545,7 @@
       try {
         const ua = navigator.userAgent || "";
         const os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "Mac" : "기타";
-        return os + " · " + window.innerWidth + "x" + window.innerHeight + " · v20.8(b" + window.__SUOAI_BUILD__ + ")";
+        return os + " · " + window.innerWidth + "x" + window.innerHeight + " · v20.9(b" + window.__SUOAI_BUILD__ + ")";
       } catch (e) { return "기기 정보 없음"; }
     }
     function feedbackContext() {
@@ -3589,7 +3586,7 @@
           <textarea class="text-input fb-input" id="fbPreview" rows="3" readonly aria-label="복사할 제보 내용"></textarea>
           <button class="btn" data-act="feedbackCopy" id="feedbackCopyBtn">내용 복사하기</button>
           <div class="fb-status" id="fbStatus"></div>
-          <p class="fb-guide" id="fbGuide">복사한 내용을 수오 AI 오픈채팅 1:1 방에 그대로 붙여 보내 주세요. 여기서는 자동으로 전송되지 않습니다.</p>
+          <p class="fb-guide" id="fbGuide">복사한 내용을 수오 AI 오픈채팅 1:1 방에 붙여 보내 주세요. 여기서는 자동으로 전송되지 않습니다.</p>
           <button class="btn ghost" data-act="closeModal" id="modalClose">닫기</button>
         </div>
       </div>`;
@@ -4498,7 +4495,7 @@
             </div>
             <p class="share-status" id="shareStatus"></p>
             <div class="share-text-fallback" id="shareTextFallback" hidden><textarea id="shareTextArea" readonly rows="3" aria-label="공유할 결과 글"></textarea></div>
-            <p class="share-tip">화면에 보이는 이미지를 길게 누르거나 오른쪽 클릭으로 저장할 수도 있어요. 앱에서 저장이 막히면 '이미지 복사'나 '결과 글 복사'를 써 보세요.</p>
+            <p class="share-tip">이미지를 길게 누르거나 오른쪽 클릭으로도 저장할 수 있어요. 저장이 막히면 '이미지 복사'나 '결과 글 복사'를 쓰세요.</p>
             <button class="btn" data-act="closeModal" id="modalClose">닫기</button>
           </div>
         </div>`;
